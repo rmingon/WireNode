@@ -50,15 +50,23 @@ static void pin_af(board_pin_t p, GPIOMode_TypeDef mode)
 void board_pin_write(board_pin_t p, bool v) { GPIO_WriteBit(p.port, p.pin, v ? Bit_SET : Bit_RESET); }
 bool board_pin_read(board_pin_t p)          { return GPIO_ReadInputDataBit(p.port, p.pin) != 0; }
 
-static const board_pin_t s_leds[LED_COUNT] = {
+#if BOARD_HAS_OUT_LEDS
+#define N_LED_GPIO LED_COUNT
+#else
+#define N_LED_GPIO LED_OUT1     /* LEDs OUT câblées sur les grilles */
+#endif
+
+static const board_pin_t s_leds[N_LED_GPIO] = {
     PIN_LED_STATUS, PIN_LED_NET,
     PIN_LED_IN1, PIN_LED_IN2, PIN_LED_IN3, PIN_LED_IN4,
+#if BOARD_HAS_OUT_LEDS
     PIN_LED_OUT1, PIN_LED_OUT2,
+#endif
 };
 
 void board_led(board_led_t led, bool on)
 {
-    if (led < LED_COUNT) board_pin_write(s_leds[led], on);
+    if (led < N_LED_GPIO) board_pin_write(s_leds[led], on);
 }
 
 bool board_button_pressed(void) { return !board_pin_read(PIN_BUTTON); }
@@ -100,7 +108,11 @@ int board_console_getc(void)
 
 static void xflash_init(void)
 {
+#if BOARD_XFLASH_APB2
     RCC_APB2PeriphClockCmd(BOARD_XFLASH_RCC, ENABLE);
+#else
+    RCC_APB1PeriphClockCmd(BOARD_XFLASH_RCC, ENABLE);
+#endif
     board_pin_output(PIN_XFLASH_CS, true);
     pin_af(PIN_XFLASH_SCK, GPIO_Mode_AF_PP);
     pin_af(PIN_XFLASH_MOSI, GPIO_Mode_AF_PP);
@@ -108,7 +120,9 @@ static void xflash_init(void)
     SPI_InitTypeDef s = {
         .SPI_Direction = SPI_Direction_2Lines_FullDuplex, .SPI_Mode = SPI_Mode_Master,
         .SPI_DataSize = SPI_DataSize_8b, .SPI_CPOL = SPI_CPOL_Low, .SPI_CPHA = SPI_CPHA_1Edge,
-        .SPI_NSS = SPI_NSS_Soft, .SPI_BaudRatePrescaler = SPI_BaudRatePrescaler_4, /* 24 MHz */
+        .SPI_NSS = SPI_NSS_Soft,
+        /* SPI2 sur APB1 (48 MHz) : /2 = 24 MHz ; SPI1 sur APB2 (96 MHz) : /4 */
+        .SPI_BaudRatePrescaler = BOARD_XFLASH_APB2 ? SPI_BaudRatePrescaler_4 : SPI_BaudRatePrescaler_2,
         .SPI_FirstBit = SPI_FirstBit_MSB, .SPI_CRCPolynomial = 7,
     };
     SPI_Init(BOARD_XFLASH_SPI, &s);
@@ -130,6 +144,9 @@ uint8_t board_xflash_xfer(uint8_t b)
 static void i2c_init(void)
 {
     RCC_APB1PeriphClockCmd(BOARD_I2C_RCC, ENABLE);
+#ifdef BOARD_I2C_REMAP
+    GPIO_PinRemapConfig(BOARD_I2C_REMAP, ENABLE);
+#endif
     pin_af(PIN_I2C_SCL, GPIO_Mode_AF_OD);
     pin_af(PIN_I2C_SDA, GPIO_Mode_AF_OD);
     I2C_InitTypeDef i = {
@@ -228,7 +245,7 @@ void board_init_minimal(void)
 void board_init(void)
 {
     board_init_minimal();
-    for (int i = 0; i < LED_COUNT; i++) board_pin_output(s_leds[i], false);
+    for (int i = 0; i < N_LED_GPIO; i++) board_pin_output(s_leds[i], false);
     board_pin_input(PIN_BUTTON, true);
     RCC_AHBPeriphClockCmd(RCC_AHBPeriph_RNG, ENABLE);
     RNG_Cmd(ENABLE);

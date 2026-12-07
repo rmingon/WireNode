@@ -5,8 +5,9 @@ MQTT Discovery pour Home Assistant, page web de configuration, OTA avec
 retour arrière, bouton. Modbus RTU, comptage d'impulsions et 1-Wire sont des
 stubs dont l'interface est posée.
 
-> Le matériel n'existe pas encore : **tout le brochage est dans
-> `board/pins_wirenode_v1_proto.h`** et nulle part ailleurs. Il suivra le schéma.
+> **Tout le brochage est dans `board/pins_wirenode_v1_proto.h`** et nulle part
+> ailleurs. Il est aligné sur les schémas v1 (`hardware/kicad/README.md`,
+> « Affectation des broches »). Le matériel n'est pas encore fabriqué.
 
 ## Choix techniques
 
