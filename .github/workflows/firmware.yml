@@ -1,0 +1,55 @@
+name: firmware
+
+on:
+  push:
+    paths: ["firmware/**", ".github/workflows/firmware.yml"]
+  pull_request:
+    paths: ["firmware/**", ".github/workflows/firmware.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # git describe pour la version
+
+      - name: Toolchain RISC-V (GCC 13 + picolibc, paquets Ubuntu)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            gcc-riscv64-unknown-elf picolibc-riscv64-unknown-elf cmake ninja-build
+
+      - name: Cache des dépendances (SDK WCH, lwIP)
+        uses: actions/cache@v4
+        with:
+          path: firmware/deps
+          key: deps-${{ hashFiles('firmware/scripts/fetch_deps.sh') }}
+
+      - name: Dépendances
+        run: firmware/scripts/fetch_deps.sh
+
+      - name: Compilation
+        run: |
+          cmake -S firmware -B firmware/build -G Ninja
+          cmake --build firmware/build
+
+      - name: Test hôte (format d'image OTA)
+        run: |
+          gcc -std=gnu11 -Wall -Werror -Ifirmware/common -o test_image \
+            firmware/tests/test_image.c firmware/common/crc32.c
+          ./test_image firmware/build/wirenode-app.wnimg
+
+      - name: Artefacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: wirenode-firmware-${{ github.sha }}
+          path: |
+            firmware/build/wirenode-boot.elf
+            firmware/build/wirenode-boot.hex
+            firmware/build/wirenode-app.elf
+            firmware/build/wirenode-app.hex
+            firmware/build/wirenode-app.wnimg
+            firmware/build/wirenode-factory.bin
+            firmware/build/*.map
