@@ -1,0 +1,34 @@
+# Sources lwIP utilisées (NO_SYS=1, API raw).
+set(LWIP_SRC
+  ${LWIP_DIR}/src/core/init.c
+  ${LWIP_DIR}/src/core/def.c
+  ${LWIP_DIR}/src/core/dns.c
+  ${LWIP_DIR}/src/core/inet_chksum.c
+  ${LWIP_DIR}/src/core/ip.c
+  ${LWIP_DIR}/src/core/mem.c
+  ${LWIP_DIR}/src/core/memp.c
+  ${LWIP_DIR}/src/core/netif.c
+  ${LWIP_DIR}/src/core/pbuf.c
+  ${LWIP_DIR}/src/core/raw.c
+  ${LWIP_DIR}/src/core/stats.c
+  ${LWIP_DIR}/src/core/tcp.c
+  ${LWIP_DIR}/src/core/tcp_in.c
+  ${LWIP_DIR}/src/core/tcp_out.c
+  ${LWIP_DIR}/src/core/timeouts.c
+  ${LWIP_DIR}/src/core/udp.c
+  ${LWIP_DIR}/src/core/ipv4/acd.c
+  ${LWIP_DIR}/src/core/ipv4/dhcp.c
+  ${LWIP_DIR}/src/core/ipv4/etharp.c
+  ${LWIP_DIR}/src/core/ipv4/icmp.c
+  ${LWIP_DIR}/src/core/ipv4/igmp.c
+  ${LWIP_DIR}/src/core/ipv4/ip4.c
+  ${LWIP_DIR}/src/core/ipv4/ip4_addr.c
+  ${LWIP_DIR}/src/core/ipv4/ip4_frag.c
+  ${LWIP_DIR}/src/netif/ethernet.c
+  ${LWIP_DIR}/src/apps/mdns/mdns.c
+  ${LWIP_DIR}/src/apps/mdns/mdns_out.c
+  ${LWIP_DIR}/src/apps/mdns/mdns_domain.c
+  ${LWIP_DIR}/src/apps/sntp/sntp.c
+  ${LWIP_DIR}/src/apps/mqtt/mqtt.c
+  ${LWIP_DIR}/src/apps/http/httpd.c
+  ${LWIP_DIR}/src/apps/http/fs.c)
