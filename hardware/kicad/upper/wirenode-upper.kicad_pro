@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "filename": "wirenode-upper.kicad_pro",
+    "version": 1
+  },
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_hole_to_hole": 0.25
+      }
+    }
+  }
+}
