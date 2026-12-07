@@ -51,11 +51,11 @@ Fichiers BOM au format JLCPCB : `wirenode-v1-carte-haute-bom-jlcpcb.csv`, `wiren
 |---|---|---|---|
 | Électronique carte haute | 6,2 | ~4,8 | 3,7 |
 | Électronique carte basse | 1,9 | ~1,4 | 1,0 |
-| Boîtier CEM22-V (SOS Electronic) | 2,39 | 1,94 | 1,78 |
-| 4 × bornier ML254-5 (estimation) | ~2,4 | ~1,6 | ~1,4 |
+| Boîtier CEM22-H (SOS Electronic) | 2,50 | 2,03 | 1,82 |
+| 4 × bornier ML254-5-V-L (estimation) | ~2,4 | ~1,6 | ~1,4 |
 | 2 PCB (2 couches, à valider pour l'Ethernet) | ~1,5 | ~0,6 | ~0,3 |
 | Assemblage JLC (frais extended, joints, THT) | ~10-15 | ~1,2 | ~0,5 |
-| **Total** | **~25-30** | **~11,5** | **~8,7** |
+| **Total** | **~25-30** | **~11,6** | **~8,7** |
 
 **La cible de 10-15 € est tenue dès environ 100 unités**, boîtier et borniers compris. L'électronique seule revient à 4,8 € (1 000 u) ou ~6,2 € (100 u). Le boîtier et les borniers (~3,5 €) pèsent autant que le MCU et la flash réunis.
 
