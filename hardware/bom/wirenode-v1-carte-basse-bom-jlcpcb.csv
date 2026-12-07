@@ -1,14 +1,13 @@
 Comment,Designator,Footprint,JLCPCB Part #,Qty,Type,Unit USD (1+),Unit USD (volume),Note
 "LMR51606XDBVR buck synchrone 4-65V 0,6A -> 5V",U10,SOT-23-6,C21260865,1,Ext,0.7372,0.4096,
 Inductance 22uH 1A 4x4,L10,SMD 4x4,C83472,1,Ext,0.0556,0.0354,
-SMAJ33A TVS entree 33V,D10,SMA,C113966,1,Ext,0.0415,0.0235,crowbar + PTC en inversion
-"PTC entree mSMD050-33V 0,5A hold / 1A trip, 33V",F10,1812,C70112,1,Ext,0.0557,0.0287,
-SS34 Schottky 40V 3A inversion polarite,D11,SMA,C8678,1,Basic,0.0345,0.0163,
+SS34 Schottky 40V 3A inversion polarite (apres VIN_P du header),D11,SMA,C8678,1,Basic,0.0345,0.0163,
 10uF 50V X5R 1206 (entree buck),"C10,C11",1206,C13585,2,Basic,0.0833,0.0502,
 22uF 10V 0805 (sortie buck),"C12,C13",0805,(basic),2,Basic,0.02,0.01,estimation
-"EL357N(C) optocoupleur 3,75kV",U11-U14,SOP-4,C42379244,4,Ext,0.0546,0.0325,
+"EL357N(C) optocoupleur 3,75kV",U11-U14,SOP-4 P2.54,C42379244,4,Ext,0.0546,0.0325,
 SD24C ESD bidir entrees,D12-D15,SOD-323,C502536,4,Ext,0.0381,0.0225,
 "WST6066A N-MOSFET 60V 2,1A 120mR@2,5V","Q1,Q2",SOT-23,C148352,2,Ext,0.1709,0.0831,
 M7 diode roue libre 1A 1000V (vers V_IN),"D16,D17",SMA,C115218,2,Ext,0.0091,0.0055,
+1N4148WS diode antiparallele LED opto (inversion entree),D20-D23,SOD-323,C2128,4,Basic,0.01,0.005,estimation prix
 "Passifs (~25 R/C, R entree 1206)",-,0603/1206,(basic),1,Basic,0.12,0.06,estimation
-"Header male 2x6 2,54 PZ254-2-06-Z-L13.8 (pin 12 retiree)",J10,THT 2x6,C3010532,1,Ext,0.1716,0.0964,"insertion ~3,9mm vs 5,1 prevu avec un 15mm absent de JLC"
+"Header male 2x6 2,54 PZ254-2-06-Z-L13.8 (pin 12 retiree)",J5,THT 2x6,C3010532,1,Ext,0.1716,0.0964,"insertion ~3,9mm vs 5,1 prevu avec un 15mm absent de JLC"
