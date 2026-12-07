@@ -121,8 +121,9 @@ static void xflash_init(void)
         .SPI_Direction = SPI_Direction_2Lines_FullDuplex, .SPI_Mode = SPI_Mode_Master,
         .SPI_DataSize = SPI_DataSize_8b, .SPI_CPOL = SPI_CPOL_Low, .SPI_CPHA = SPI_CPHA_1Edge,
         .SPI_NSS = SPI_NSS_Soft,
-        /* SPI2 sur APB1 (48 MHz) : /2 = 24 MHz ; SPI1 sur APB2 (96 MHz) : /4 */
-        .SPI_BaudRatePrescaler = BOARD_XFLASH_APB2 ? SPI_BaudRatePrescaler_4 : SPI_BaudRatePrescaler_2,
+        /* SYSCLK 144 MHz : SPI2 sur APB1 (72 MHz) /4 = 18 MHz,
+         * SPI1 sur APB2 (144 MHz) /8 = 18 MHz. W25Q16 : READ 03h ≤ 50 MHz. */
+        .SPI_BaudRatePrescaler = BOARD_XFLASH_APB2 ? SPI_BaudRatePrescaler_8 : SPI_BaudRatePrescaler_4,
         .SPI_FirstBit = SPI_FirstBit_MSB, .SPI_CRCPolynomial = 7,
     };
     SPI_Init(BOARD_XFLASH_SPI, &s);

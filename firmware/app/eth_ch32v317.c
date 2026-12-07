@@ -18,6 +18,22 @@
 #include "board.h"
 
 #define PHY_ADDR     1
+
+/* MDC ≤ 2,5 MHz. Le SDK ne définit que /42, /16, /26 (HCLK ≤ 100 MHz).
+ * À 144 MHz on utilise CR = 001 → HCLK/62 = 2,3 MHz (codage du MAC Synopsys
+ * dont dérive celui de WCH ; à confirmer dans le RM CH32FV2x_V3x). */
+#ifndef ETH_MACMIIAR_CR_Div62
+#define ETH_MACMIIAR_CR_Div62  ((uint32_t)0x00000004)
+#endif
+
+static uint32_t mdc_divider(void)
+{
+    uint32_t hclk = SystemCoreClock;
+    if (hclk > 100000000u) return ETH_MACMIIAR_CR_Div62;   /* 100-150 MHz */
+    if (hclk > 60000000u)  return ETH_MACMIIAR_CR_Div42;   /* 60-100 MHz */
+    if (hclk > 35000000u)  return ETH_MACMIIAR_CR_Div26;
+    return ETH_MACMIIAR_CR_Div16;
+}
 #define RX_DESC_NB   4
 #define TX_DESC_NB   2
 
@@ -86,7 +102,7 @@ void eth_hw_init(const uint8_t mac[6])
     while (ETH->DMABMR & ETH_DMABMR_SR)
         if (board_millis() - t0 > 100) { printf("eth: reset DMA bloqué\n"); break; }
 
-    ETH->MACMIIAR = ETH_MACMIIAR_CR_Div42;   /* MDC = 96 MHz / 42 = 2,3 MHz */
+    ETH->MACMIIAR = mdc_divider();           /* 144 MHz / 62 = 2,3 MHz */
     ETH->MACCR = ETH_Watchdog_Enable | ETH_Jabber_Enable | ETH_InterFrameGap_96Bit
                | ETH_ChecksumOffload_Disable | ETH_AutomaticPadCRCStrip_Disable
                | ETH_LoopbackMode_Disable | (1u << 9);   /* bit 9 : retry disable (WCH) */

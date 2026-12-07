@@ -11,6 +11,7 @@ DEPS="${DEPS_DIR:-$HERE/deps}"
 
 WCH_REPO="https://github.com/openwch/ch32v307.git"
 WCH_REV="8b3699d9e4eafc3102e382b74266a1165a2bb584"   # 2026-10-19
+WCH_PATCH="sysclk144"   # changer cette valeur force une nouvelle récupération
 LWIP_REPO="https://github.com/lwip-tcpip/lwip.git"
 LWIP_REV="STABLE-2_2_1_RELEASE"
 
@@ -18,7 +19,7 @@ mkdir -p "$DEPS"
 
 fetch_wch() {
   local dst="$DEPS/wch-ch32v30x"
-  if [ -f "$dst/.rev" ] && [ "$(cat "$dst/.rev")" = "$WCH_REV" ]; then
+  if [ -f "$dst/.rev" ] && [ "$(cat "$dst/.rev")" = "$WCH_REV+$WCH_PATCH" ]; then
     echo "SDK WCH déjà présent ($WCH_REV)"; return
   fi
   rm -rf "$dst" "$DEPS/.wch-tmp"
@@ -35,11 +36,15 @@ SP
   git -C "$DEPS/.wch-tmp" checkout -q FETCH_HEAD
   mkdir -p "$dst/system"
   cp -r "$DEPS/.wch-tmp/EVT/EXAM/SRC/Core" "$DEPS/.wch-tmp/EVT/EXAM/SRC/Peripheral" "$dst/"
-  # system_ch32v30x.c de l'exemple Ethernet : HSE 8 MHz -> SYSCLK 96 MHz
-  # (MDC = HCLK/42 = 2,3 MHz < 2,5 MHz ; à 144 MHz il faudrait un autre diviseur)
+  # system_ch32v30x.c de l'exemple Ethernet, passé de 96 à 144 MHz
+  # (HSE 8 MHz x 18) : fréquence requise pour l'Ethernet du V317.
   cp "$DEPS/.wch-tmp/EVT/EXAM/ETH/MAC_RAW/User/system_ch32v30x."[ch] "$dst/system/"
+  sed -i -e 's|^#define SYSCLK_FREQ_96MHz_HSE|//#define SYSCLK_FREQ_96MHz_HSE|' \
+         -e 's|^//#define SYSCLK_FREQ_144MHz_HSE|#define SYSCLK_FREQ_144MHz_HSE|' "$dst/system/system_ch32v30x.c"
+  grep -q '^#define SYSCLK_FREQ_144MHz_HSE' "$dst/system/system_ch32v30x.c" \
+    || { echo "patch SYSCLK 144 MHz impossible" >&2; exit 1; }
   rm -rf "$DEPS/.wch-tmp"
-  echo "$WCH_REV" > "$dst/.rev"
+  echo "$WCH_REV+$WCH_PATCH" > "$dst/.rev"
   echo "SDK WCH récupéré ($WCH_REV)"
 }
 
