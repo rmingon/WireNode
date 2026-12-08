@@ -1132,18 +1132,18 @@
           (effects
             (font
               (size 1.27 1.27)))))))
-  (symbol "Conn_01x04"
+  (symbol "Conn_01x02"
     (pin_names
       (offset 1.016) hide)
     (in_bom yes)
     (on_board yes)
     (property "Reference" "J"
-      (at 0 5.08 0)
+      (at 0 2.54 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "Conn_01x04"
-      (at 0 -7.62 0)
+    (property "Value" "Conn_01x02"
+      (at 0 -5.08 0)
       (effects
         (font
           (size 1.27 1.27))))
@@ -1162,7 +1162,7 @@
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "ki_description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+    (property "ki_description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
       (at 0 0 0)
       (effects
         (font
@@ -1172,15 +1172,7 @@
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (symbol "Conn_01x04_1_1"
-      (rectangle
-        (start -1.27 -4.953)
-        (end 0 -5.207)
-        (stroke
-          (width 0.1524)
-          (type default))
-        (fill
-          (type none)))
+    (symbol "Conn_01x02_1_1"
       (rectangle
         (start -1.27 -2.413)
         (end 0 -2.667)
@@ -1198,23 +1190,15 @@
         (fill
           (type none)))
       (rectangle
-        (start -1.27 2.667)
-        (end 0 2.413)
-        (stroke
-          (width 0.1524)
-          (type default))
-        (fill
-          (type none)))
-      (rectangle
-        (start -1.27 3.81)
-        (end 1.27 -6.35)
+        (start -1.27 1.27)
+        (end 1.27 -3.81)
         (stroke
           (width 0.254)
           (type default))
         (fill
           (type background)))
       (pin passive line
-        (at -5.08 2.54 0)
+        (at -5.08 0 0)
         (length 3.81)
         (name "Pin_1"
           (effects
@@ -1225,35 +1209,13 @@
             (font
               (size 1.27 1.27)))))
       (pin passive line
-        (at -5.08 0 0)
+        (at -5.08 -2.54 0)
         (length 3.81)
         (name "Pin_2"
           (effects
             (font
               (size 1.27 1.27))))
         (number "2"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin passive line
-        (at -5.08 -2.54 0)
-        (length 3.81)
-        (name "Pin_3"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number "3"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin passive line
-        (at -5.08 -5.08 0)
-        (length 3.81)
-        (name "Pin_4"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number "4"
           (effects
             (font
               (size 1.27 1.27)))))))
@@ -2357,222 +2319,6 @@
           (effects
             (font
               (size 1.27 1.27)))))))
-  (symbol "H1102NL"
-    (in_bom yes)
-    (on_board yes)
-    (property "Reference" "T"
-      (at -7.62 16.51 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "H1102NLT"
-      (at -7.62 -16.51 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" "Transformer_SMD:Transformer_Pulse_H1100NL"
-      (at 0 0 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" "https://productfinder.pulseelectronics.com/api/open/part-attachments/datasheet/H1102NL"
-      (at 0 0 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "ki_description" "Transformateur LAN 10/100 1CT:1CT (clone DEXU H1102NLT)"
-      (at 0 0 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (symbol "H1102NL_0_1"
-      (rectangle
-        (start -7.62 15.24)
-        (end 7.62 -15.24)
-        (stroke
-          (width 0.254)
-          (type default))
-        (fill
-          (type background))))
-    (symbol "H1102NL_1_1"
-      (pin passive line
-        (at -10.16 12.7 0)
-        (length 2.54)
-        (name "TD+"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number "1"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin passive line
-        (at -10.16 10.16 0)
-        (length 2.54)
-        (name "TDCT"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number "2"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin passive line
-        (at -10.16 7.62 0)
-        (length 2.54)
-        (name "TD-"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number "3"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin passive line
-        (at -10.16 2.54 0)
-        (length 2.54)
-        (name "RD+"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number "6"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin passive line
-        (at -10.16 0 0)
-        (length 2.54)
-        (name "RDCT"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number "7"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin passive line
-        (at -10.16 -2.54 0)
-        (length 2.54)
-        (name "RD-"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number "8"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin passive line
-        (at -10.16 -7.62 0)
-        (length 2.54)
-        (name "NC"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number "4"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin passive line
-        (at -10.16 -10.16 0)
-        (length 2.54)
-        (name "NC"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number "5"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin passive line
-        (at 10.16 12.7 180)
-        (length 2.54)
-        (name "TX+"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number "16"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin passive line
-        (at 10.16 10.16 180)
-        (length 2.54)
-        (name "CMT"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number "15"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin passive line
-        (at 10.16 7.62 180)
-        (length 2.54)
-        (name "TX-"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number "14"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin passive line
-        (at 10.16 2.54 180)
-        (length 2.54)
-        (name "RX+"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number "11"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin passive line
-        (at 10.16 0 180)
-        (length 2.54)
-        (name "CMR"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number "10"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin passive line
-        (at 10.16 -2.54 180)
-        (length 2.54)
-        (name "RX-"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number "9"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin passive line
-        (at 10.16 -7.62 180)
-        (length 2.54)
-        (name "NC"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number "13"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin passive line
-        (at 10.16 -10.16 180)
-        (length 2.54)
-        (name "NC"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number "12"
-          (effects
-            (font
-              (size 1.27 1.27)))))))
   (symbol "L"
     (pin_numbers hide)
     (pin_names
@@ -2895,6 +2641,211 @@
             (font
               (size 1.27 1.27))))
         (number "3"
+          (effects
+            (font
+              (size 1.27 1.27)))))))
+  (symbol "LPJD1155BDNL"
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "J"
+      (at -20.32 16.51 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "LPJD1155BDNL"
+      (at -20.32 -16.51 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "WireNode:RJ45_LINKPP_LPJD1155BDNL_Vertical"
+      (at 0 0 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "https://atta.szlcsc.com/upload/public/pdf/source/20250709/80751FB9B1AF059C67481E426409E1A4.pdf"
+      (at 0 0 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "ki_description" "RJ45 vertical 1x1 a magnetiques integres 10/100 PoE (PW+/PW- = points milieux ligne), terminaison Bob Smith interne, LED jaune (11-12) et verte (13-14), LINK-PP LPJD1155BDNL"
+      (at 0 0 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (symbol "LPJD1155BDNL_0_1"
+      (rectangle
+        (start -20.32 15.24)
+        (end 20.32 -15.24)
+        (stroke
+          (width 0.254)
+          (type default))
+        (fill
+          (type background))))
+    (symbol "LPJD1155BDNL_1_1"
+      (pin passive line
+        (at -22.86 12.7 0)
+        (length 2.54)
+        (name "TD+"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "1"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at -22.86 10.16 0)
+        (length 2.54)
+        (name "TD-"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "2"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at -22.86 7.62 0)
+        (length 2.54)
+        (name "TCT"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "3"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at -22.86 2.54 0)
+        (length 2.54)
+        (name "RD+"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "4"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at -22.86 0 0)
+        (length 2.54)
+        (name "RD-"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "5"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at -22.86 -2.54 0)
+        (length 2.54)
+        (name "RCT"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "7"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at -22.86 -7.62 0)
+        (length 2.54)
+        (name "GND (Bob Smith)"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "6"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin no_connect line
+        (at -22.86 -10.16 0)
+        (length 2.54)
+        (name "NC"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "8"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at 22.86 12.7 180)
+        (length 2.54)
+        (name "LEDY_A"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "11"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at 22.86 10.16 180)
+        (length 2.54)
+        (name "LEDY_K"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "12"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at 22.86 7.62 180)
+        (length 2.54)
+        (name "LEDG_A"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "13"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at 22.86 5.08 180)
+        (length 2.54)
+        (name "LEDG_K"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "14"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at 22.86 0 180)
+        (length 2.54)
+        (name "PW+"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "9"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at 22.86 -2.54 180)
+        (length 2.54)
+        (name "PW-"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "10"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at 22.86 -7.62 180)
+        (length 2.54)
+        (name "SHIELD"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "SH"
           (effects
             (font
               (size 1.27 1.27)))))))
@@ -3717,189 +3668,6 @@
             (font
               (size 1.27 1.27))))
         (number "2"
-          (effects
-            (font
-              (size 1.27 1.27)))))))
-  (symbol "RJ45_8P8C_LED"
-    (in_bom yes)
-    (on_board yes)
-    (property "Reference" "J"
-      (at -10.16 13.97 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "RJ45 vertical LED"
-      (at -10.16 -13.97 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" "WireNode:RJ45_Hanxia_5216-LED_Vertical"
-      (at 0 0 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" ""
-      (at 0 0 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "ki_description" "RJ45 vertical (top-entry) 8P8C sans magnétiques, LED1 jaune (gauche), LED2 verte (droite)"
-      (at 0 0 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (symbol "RJ45_8P8C_LED_0_1"
-      (rectangle
-        (start -10.16 12.7)
-        (end 10.16 -12.7)
-        (stroke
-          (width 0.254)
-          (type default))
-        (fill
-          (type background))))
-    (symbol "RJ45_8P8C_LED_1_1"
-      (pin passive line
-        (at -12.7 10.16 0)
-        (length 2.54)
-        (name "1 TX+"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number "1"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin passive line
-        (at -12.7 7.62 0)
-        (length 2.54)
-        (name "2 TX-"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number "2"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin passive line
-        (at -12.7 5.08 0)
-        (length 2.54)
-        (name "3 RX+"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number "3"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin passive line
-        (at -12.7 2.54 0)
-        (length 2.54)
-        (name "6 RX-"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number "6"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin passive line
-        (at -12.7 -2.54 0)
-        (length 2.54)
-        (name "4"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number "4"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin passive line
-        (at -12.7 -5.08 0)
-        (length 2.54)
-        (name "5"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number "5"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin passive line
-        (at -12.7 -7.62 0)
-        (length 2.54)
-        (name "7"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number "7"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin passive line
-        (at -12.7 -10.16 0)
-        (length 2.54)
-        (name "8"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number "8"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin passive line
-        (at 12.7 10.16 180)
-        (length 2.54)
-        (name "LED1_A"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number "9"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin passive line
-        (at 12.7 7.62 180)
-        (length 2.54)
-        (name "LED1_K"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number "10"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin passive line
-        (at 12.7 5.08 180)
-        (length 2.54)
-        (name "LED2_A"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number "11"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin passive line
-        (at 12.7 2.54 180)
-        (length 2.54)
-        (name "LED2_K"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number "12"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin passive line
-        (at 12.7 -2.54 180)
-        (length 2.54)
-        (name "SHIELD"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number "SH"
           (effects
             (font
               (size 1.27 1.27)))))))

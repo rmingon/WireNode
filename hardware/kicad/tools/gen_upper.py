@@ -38,22 +38,15 @@ make_ic("CH32V317WCU6", "U", value="CH32V317WCU6",
         datasheet="https://www.wch-ic.com/products/CH32V307.html",
         description="MCU RISC-V 144 MHz, MAC + PHY Ethernet 10/100 intégré, QFN-68 8x8")
 
-make_ic("H1102NL", "T", value="H1102NLT",
-        left=[("1", "TD+", PS), ("2", "TDCT", PS), ("3", "TD-", PS), None, ("6", "RD+", PS), ("7", "RDCT", PS),
-              ("8", "RD-", PS), None, ("4", "NC", PS), ("5", "NC", PS)],
-        right=[("16", "TX+", PS), ("15", "CMT", PS), ("14", "TX-", PS), None, ("11", "RX+", PS), ("10", "CMR", PS),
-               ("9", "RX-", PS), None, ("13", "NC", PS), ("12", "NC", PS)],
-        footprint="Transformer_SMD:Transformer_Pulse_H1100NL",
-        datasheet="https://productfinder.pulseelectronics.com/api/open/part-attachments/datasheet/H1102NL",
-        description="Transformateur LAN 10/100 1CT:1CT (clone DEXU H1102NLT)")
-
-make_ic("RJ45_8P8C_LED", "J", value="RJ45 vertical LED",
-        left=[("1", "1 TX+", PS), ("2", "2 TX-", PS), ("3", "3 RX+", PS), ("6", "6 RX-", PS), None,
-              ("4", "4", PS), ("5", "5", PS), ("7", "7", PS), ("8", "8", PS)],
-        right=[("9", "LED1_A", PS), ("10", "LED1_K", PS), ("11", "LED2_A", PS), ("12", "LED2_K", PS), None,
-               ("SH", "SHIELD", PS)],
-        footprint="WireNode:RJ45_Hanxia_5216-LED_Vertical",
-        description="RJ45 vertical (top-entry) 8P8C sans magnétiques, LED1 jaune (gauche), LED2 verte (droite)")
+make_ic("LPJD1155BDNL", "J", value="LPJD1155BDNL",
+        left=[("1", "TD+", PS), ("2", "TD-", PS), ("3", "TCT", PS), None, ("4", "RD+", PS), ("5", "RD-", PS),
+              ("7", "RCT", PS), None, ("6", "GND (Bob Smith)", PS), ("8", "NC", "no_connect")],
+        right=[("11", "LEDY_A", PS), ("12", "LEDY_K", PS), ("13", "LEDG_A", PS), ("14", "LEDG_K", PS), None,
+               ("9", "PW+", PS), ("10", "PW-", PS), None, ("SH", "SHIELD", PS)],
+        footprint="WireNode:RJ45_LINKPP_LPJD1155BDNL_Vertical",
+        datasheet="https://atta.szlcsc.com/upload/public/pdf/source/20250709/80751FB9B1AF059C67481E426409E1A4.pdf",
+        description="RJ45 vertical 1x1 a magnetiques integres 10/100 PoE (PW+/PW- = points milieux ligne), "
+                    "terminaison Bob Smith interne, LED jaune (11-12) et verte (13-14), LINK-PP LPJD1155BDNL")
 
 make_ic("ME6211C33M5G", "U", value="ME6211C33M5G",
         left=[("1", "VIN", PI), ("3", "CE", IN)], right=[("5", "VOUT", PO), ("4", "NC", "no_connect")],
@@ -164,8 +157,8 @@ def build(path):
            "A4": "VBUS", "A9": "VBUS", "B4": "VBUS", "B9": "VBUS",
            "A5": "USB_CC1", "B5": "USB_CC2", "A6": "USB_DP", "B6": "USB_DP", "A7": "USB_DM", "B7": "USB_DM",
            "A8": None, "B8": None, "S1": "GND"}
-    s.comp("J2", "Connector:USB_C_Receptacle_USB2.0_16P", "USB-C 16P", (45, 255), usb,
-           fp="Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12", lcsc="C5178539")
+    s.comp("J2", "Connector:USB_C_Receptacle_USB2.0_16P", "USB-C 16P vertical", (45, 255), usb,
+           fp="WireNode:USB_C_Receptacle_Hanxia_HX-TYPE-C-16P-180-LT_Vertical", lcsc="C49261569")
     s.comp("R42", "Device:R", "5k1", (95, 255), {"1": "USB_CC1", "2": "GND"}, fp=FP_R0402)
     s.comp("R43", "Device:R", "5k1", (110, 255), {"1": "USB_CC2", "2": "GND"}, fp=FP_R0402)
     s.comp("J9", "Connector_Generic:Conn_01x06", "Debug (WCH-LinkE)", (170, 255),
@@ -194,34 +187,22 @@ def build(path):
 
     # ================================================= Ethernet
     s.box("Ethernet 10/100 : transfo 1CT:1CT discret + RJ45 vertical (PoE-ready)", 465, 15, 760, 175)
-    s.comp("T1", "WireNode:H1102NL", "H1102NLT", (540, 70),
-           {"1": "MDITP", "2": "ETH_TCT", "3": "MDITN", "6": "MDIRP", "7": "ETH_RCT", "8": "MDIRN",
-            "4": None, "5": None, "16": "ETH_TX+", "15": "POE_CT12", "14": "ETH_TX-",
-            "11": "ETH_RX+", "10": "POE_CT36", "9": "ETH_RX-", "13": None, "12": None},
-           fp="Transformer_SMD:Transformer_Pulse_H1100NL", lcsc="C20623173")
     s.comp("C50", "Device:C", "1u", (490, 115), {"1": "ETH_TCT", "2": "GND"}, fp=FP_C0402)
     s.comp("C51", "Device:C", "1u", (505, 115), {"1": "ETH_RCT", "2": "GND"}, fp=FP_C0402)
-    s.text("Points milieux côté PHY : chacun à la masse par 1 µF, sans alimentation ni 49,9 R", (470, 140))
+    s.text("Points milieux côté PHY (TCT/RCT) : chacun à la masse par 1 µF, sans alimentation ni 49,9 R", (470, 140))
     s.text("(PHY WCH en mode tension, terminaison 50 R interne : note d'application CH182, même famille).", (470, 145))
-    s.comp("J7", "WireNode:RJ45_8P8C_LED", "RJ45 vertical LED", (700, 70),
-           {"1": "ETH_TX+", "2": "ETH_TX-", "3": "ETH_RX+", "6": "ETH_RX-", "4": "POE_SP45", "5": "POE_SP45",
-            "7": "POE_SP78", "8": "POE_SP78", "9": "RJ_LED1_A", "10": "ETH_LED0", "11": "RJ_LED2_A",
-            "12": "ETH_LED1", "SH": "GND"},
-           fp="WireNode:RJ45_Hanxia_5216-LED_Vertical", lcsc="C25168874")
-    s.comp("R52", "Device:R", "1k", (745, 45), {"1": "+3V3", "2": "RJ_LED1_A"}, fp=FP_R0402)
-    s.comp("R53", "Device:R", "1k", (755, 45), {"1": "+3V3", "2": "RJ_LED2_A"}, fp=FP_R0402)
-    # Bob Smith compatible PoE : 75R + 10 nF par paire, 1 nF 2 kV commun
-    for i, net in enumerate(["POE_CT12", "POE_CT36", "POE_SP45", "POE_SP78"]):
-        xx = 590 + i * 14
-        s.comp("R%d" % (54 + i), "Device:R", "75R", (xx, 115), {"1": net, "2": "BS%d" % (i + 1)}, fp=FP_R0603)
-        s.comp("C%d" % (52 + i), "Device:C", "10n 100V", (xx, 145), {"1": "BS%d" % (i + 1), "2": "ETH_BS"},
-               fp=FP_C0603)
-    s.comp("C56", "Device:C", "1n 2kV", (655, 145), {"1": "ETH_BS", "2": "GND"}, fp=FP_C1206)
-    s.comp("J8", "Connector_Generic:Conn_01x04", "Zone PoE v2 (NC)", (720, 130),
-           {"1": "POE_CT12", "2": "POE_CT36", "3": "POE_SP45", "4": "POE_SP78"},
-           fp="WireNode:TestPads_1x04_P1.27mm_SMD", dnp=True)
-    s.text("Terminaison Bob Smith découplée (10 nF par paire) : compatible avec un PD 802.3af en v2.", (470, 160))
-    s.text("Points milieux ligne et paires libres routés vers J8 (zone PD non peuplée).", (470, 165))
+    s.comp("J7", "WireNode:LPJD1155BDNL", "LPJD1155BDNL", (620, 70),
+           {"1": "MDITP", "2": "MDITN", "3": "ETH_TCT", "4": "MDIRP", "5": "MDIRN", "7": "ETH_RCT", "6": "GND",
+            "8": None, "9": "POE_VP", "10": "POE_VN", "11": "RJ_LED1_A", "12": "ETH_LED0", "13": "RJ_LED2_A",
+            "14": "ETH_LED1", "SH": "GND"},
+           fp="WireNode:RJ45_LINKPP_LPJD1155BDNL_Vertical", lcsc="C49274797")
+    s.comp("R52", "Device:R", "1k", (700, 45), {"1": "+3V3", "2": "RJ_LED1_A"}, fp=FP_R0402)
+    s.comp("R53", "Device:R", "1k", (712, 45), {"1": "+3V3", "2": "RJ_LED2_A"}, fp=FP_R0402)
+    s.comp("J8", "Connector_Generic:Conn_01x02", "Zone PoE v2 (NC)", (720, 120),
+           {"1": "POE_VP", "2": "POE_VN"}, fp="WireNode:TestPads_1x02_P1.27mm_SMD", dnp=True)
+    s.text("Magjack LPJD1155BDNL : transfo 1CT:1CT et terminaison Bob Smith (75 R + 1 nF 2 kV) intégrés.", (470, 155))
+    s.text("Points milieux ligne PW+/PW- (P9/P10) routés vers J8 (zone PD 802.3af non peuplée, v2).", (470, 160))
+    s.text("LEDs : polarité 11/13 = anodes d'après la librairie LCSC, à confirmer à réception.", (470, 165))
 
     # ================================================= RS485
     s.box("RS485 (Modbus RTU maître)", 465, 185, 760, 265)

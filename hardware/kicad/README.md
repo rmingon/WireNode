@@ -70,16 +70,16 @@ Vue de dessus de la carte basse. La broche 12 est retirée sur le mâle et l'alv
 
 - F10 (PTC) et D10 (TVS SMAJ33A) passent de la carte basse à la carte haute.
 - Ajout de 4 × 1N4148WS (D20-D23, basic) en antiparallèle des LEDs des optos. Elles empêchent une tension inverse de 24 V aux bornes de la LED (V_R max 6 V).
-- Ajout de 2 ferrites 0603 (FB1, FB2) et de la terminaison Bob Smith découplée (4 × 75 Ω + 10 nF 100 V, 1 nF 2 kV). Elle reste compatible avec un PD PoE en v2 : un Bob Smith classique (75 Ω vers un nœud commun) court-circuiterait la tension PoE entre les paires.
+- Ajout de 2 ferrites 0603 (FB1, FB2). La terminaison Bob Smith discrète a été retirée le 08/12 : elle est intégrée au magjack (voir plus bas).
 - Repères alignés sur les gabarits PCB : header J5 (bas) / J6 (haut), RJ45 J7.
 
 ## Points de schéma tranchés (08/12/2026)
 
 1. **Points milieux du PHY** : chacun à la masse par 1 µF, sans alimentation ni 49,9 Ω. Le PHY WCH fonctionne en mode tension avec une terminaison 50 Ω interne. Source : note d'application du CH182 (PHY 10/100 WCH de la même famille) : « 中心抽头分别通过电容接地，不要接任何电源 ». R50/R51 sont supprimées. À confirmer sur l'EVT CH32V317 si WCH le publie.
-2. **RJ45 C25168874** (Hanxia HX-RJ45 180 5216-1x1 LED) : empreinte `WireNode:RJ45_Hanxia_5216-LED_Vertical`, dessinée d'après le plan constructeur 5216-LED-SC. LED1 jaune à gauche (9 = A, 10 = K), LED2 verte à droite (11 = A, 12 = K). Hauteur 16,65 mm, sous les 19 mm disponibles. La position du corps par rapport aux trous est approximative.
+2. *(remplacé le 08/12, voir « Magjack et USB-C verticaux »)* **RJ45 C25168874** (Hanxia HX-RJ45 180 5216-1x1 LED) : empreinte `WireNode:RJ45_Hanxia_5216-LED_Vertical`, dessinée d'après le plan constructeur 5216-LED-SC. LED1 jaune à gauche (9 = A, 10 = K), LED2 verte à droite (11 = A, 12 = K). Hauteur 16,65 mm, sous les 19 mm disponibles. La position du corps par rapport aux trous est approximative.
 3. **Pad exposé du QFN-68** : le plan WCH donne 6,2 (+0,3/−1,2) mm. Le pad de 5,2 × 5,2 de l'empreinte KiCad est donc conservé.
 4. **Inductance du buck** : passage à 47 µH SWPA4030S470MT (C54731, même boîtier 4 × 4). Ripple ≈ 0,22 A crête-crête sous 30 V.
-5. **USB-C C5178539** (Hanxia 16P) : même plan de pastilles que le HRO TYPE-C-31-M-12 (8,65 / 5,78), donc empreinte KiCad HRO conservée.
+5. *(remplacé le 08/12)* **USB-C C5178539** (Hanxia 16P) : même plan de pastilles que le HRO TYPE-C-31-M-12 (8,65 / 5,78), donc empreinte KiCad HRO conservée.
 
 Restent ouverts : l'empreinte TS-1187A (TL3342 en attendant) et les condensateurs du quartz (30 pF, à ajuster).
 
@@ -92,7 +92,7 @@ Gabarit mécanique : `hardware/mechanical` (contour, borniers ML254-5-V-L, heade
 | Basse | 2 (1,0 mm) | placée, routée 100 %, plans GND F/B, pas de coulée côté terrain des optos | 0 erreur électrique, 0 non connecté, parité OK |
 | Haute | 4 : F / In1 GND plein / In2 signaux + 3V3 + remplissage GND / B | placée (98 pièces), **à router à la main** | 176 liaisons non routées (normal) |
 
-Placement de la carte haute : RJ45 J7 côté J3, transformateur T1 au-dessus du MCU U1 (U1 en face dessous, broches MDI vers T1), bouton et LEDs sur la bande supérieure, USB-C J2 vers le bord (débord ~1 mm à valider), protection d'entrée F10/D10 en dessous entre les ergots du RJ45, flash U2 et RS485 U4 en dessous au-dessus de J6. La face dessous est aussi utilisée sous les corps de borniers (seules leurs pastilles gênent). Freerouting n'aboutit pas (≈ 50 liaisons restantes en 4 comme en 6 couches) : la densité, pas le nombre de couches, bloque.
+Placement de la carte haute (08/12, après passage au magjack) : magjack J7 côté J3 (rot. 90°, broches signal vers +x), MCU U1 en face dessous juste à droite, broches MDI vers J7, bouton et LEDs sur la bande supérieure, USB-C vertical J2 sur la bande inférieure au-dessus de J6, protection d'entrée F10/D10 en dessous entre les ergots du magjack, flash U2 et RS485 U4 en dessous au-dessus de J6. La face dessous est aussi utilisée sous les corps de borniers (seules leurs pastilles gênent). Freerouting laisse encore ≈ 50 liaisons autour du MCU : la carte est livrée placée, à router à la main (choix de Ronan).
 
 Écarts DRC connus : `lib_footprint_mismatch` (librairies KiCad 9 contre 7) ; parité « Do not populate » sur J8, J9, R61, R62 et « Exclude from BOM » sur JP1/JP2 (le format KiCad 7 n'a pas l'attribut DNP d'empreinte). `fab.py` lit le DNP dans le schéma et exclut ces pièces du BOM et du CPL.
 
@@ -101,3 +101,10 @@ Placement de la carte haute : RJ45 J7 côté J3, transformateur T1 au-dessus du 
 - `make_pcb.py <lower|upper>` : netlist (kicad-cli 7), placement `gen_<carte>_pcb.py`, export DSN, Freerouting 2.6 (Java 25 en conteneur, réseau coupé), import SES, plans de masse, DRC. `make_pcb.py <carte> finish` réimporte un SES existant. **Écrase le PCB** : ne plus le lancer sur une carte routée à la main.
 - `fab.py <lower|upper>` : `<carte>/fab/` avec Gerbers + perçage (zip), `*-bom-jlc.csv` (Comment, Designator, Footprint, JLCPCB Part #) et `*-cpl-jlc.csv` (Designator, Mid X, Mid Y, Layer, Rotation). Non assemblés par JLC : borniers Euroclamp, J8/J9, cavaliers JP1/JP2 et pièces DNP. Rotations CPL brutes KiCad : à contrôler dans l'aperçu JLC.
 - Restent sans réf. LCSC : R30 (115k 1 %) et R31 (22k1 1 %) du diviseur du buck. LEDs : toutes vertes 0603 C72043 en attendant le choix des couleurs.
+
+## Magjack et USB-C verticaux (décision du 08/12/2026)
+
+- **J7 = LINK-PP LPJD1155BDNL (C49274797)**, empreinte `WireNode:RJ45_LINKPP_LPJD1155BDNL_Vertical` (implantation de la librairie EasyEDA de LCSC, brochage du plan LP14031316). Broches : 1 TD+, 2 TD-, 3 TCT, 4 RD+, 5 RD-, 6 GND (Bob Smith), 7 RCT, 8 NC, 9 PW+, 10 PW-, 11/12 LED jaune, 13/14 LED verte, blindage SH. Corps 16 × 21,7 mm vu de dessus.
+- PoE-ready : les points milieux côté ligne sortent sur PW+/PW- (P9/P10) et vont vers J8 (2 pastilles non peuplées) pour un PD 802.3af en v2. Le transfo T1 (H1102NLT) et la terminaison Bob Smith discrète (R54-R57, C52-C56) sont supprimés. TCT/RCT restent à la masse par C50/C51 (1 µF).
+- **À vérifier à réception** : hauteur du magjack sous le capot (21 mm), polarité des LEDs (11 et 13 pris comme anodes d'après la librairie LCSC, dont le symbole est incohérent avec l'empreinte), stock LCSC (185 pièces le 08/12).
+- **J2 = USB-C 2.0 vertical CMS Hanxia HX-TYPE-C 16P 180 LT H10.0 (C49261569)**, empreinte `WireNode:USB_C_Receptacle_Hanxia_HX-TYPE-C-16P-180-LT_Vertical` (librairie LCSC, pastilles de blindage agrandies car au même potentiel GND que A1/A12/B1/B12). Hauteur 10 mm.

@@ -15,8 +15,8 @@ Fichiers BOM au format JLCPCB : `wirenode-v1-carte-haute-bom-jlcpcb.csv`, `wiren
 | Fonction | Réf. retenue | LCSC | Type | $ 1+ / vol. | Pourquoi |
 |---|---|---|---|---|---|
 | MCU | CH32V317WCU6 | C49188393 | Ext | 2,97 / 1,94 | décidé |
-| Magnétiques | H1102NLT (DEXU) | C20623173 | Ext | 0,22 / 0,13 | Aucun magjack vertical trouvé sur JLC. Un transfo discret donne des centre-taps accessibles, donc PoE-ready. HX1188NL (PoE) au même brochage pour la v2, à vérifier. |
-| RJ45 | RJ45 180° avec LED (hanxia) | C25168874 | Ext | 0,63 / 0,39 | Vertical et pas cher. Alt. CMS : XUNPU RJ45-408-050-11 **C7421421** (1,07 / 0,68). |
+| Magnétiques | intégrés au magjack (voir RJ45) | - | - | - | **08/12/2026** : Ronan passe au magjack vertical. Le transfo discret H1102NLT (C20623173) est retiré. |
+| RJ45 | Magjack vertical LINK-PP LPJD1155BDNL | C49274797 | Ext | ~3,6 (« à partir de ») | 08/12/2026. Magnétiques et Bob Smith intégrés, points milieux ligne PW+/PW- sur P9/P10, donc PoE-ready. 185 en stock seulement. Remplace le RJ45 nu C25168874 + H1102NLT. |
 | Buck 9-30 V → 5 V | **LMR51606XDBVR** | C21260865 | Ext | 0,74 / 0,41 | Synchrone, 4-65 V, 0,6 A, SOT-23-6. Tient le clamp du TVS (53 V). AP64060 (40 V) écarté pour cette raison. |
 | Inductance | SWPA4030S220MT 22 µH | C83472 | Ext | 0,056 / 0,035 | 400 kHz |
 | TVS entrée | SMAJ33A | C113966 | Ext | 0,042 / 0,024 | Clamp 53 V < 65 V. Fait aussi crowbar avec la PTC en cas d'inversion. |
@@ -34,7 +34,7 @@ Fichiers BOM au format JLCPCB : `wirenode-v1-carte-haute-bom-jlcpcb.csv`, `wiren
 | EEPROM MAC | 24AA02E48T-I/OT | C38987 | Ext | 0,58 / 0,32 | décidé |
 | Flash SPI | W25Q16JVSNIQ 16 Mbit | C2456211 | Ext | 1,12 / 0,66 | 2 Mo suffisent pour deux images + les assets web. W25Q32 C179173 : 1,50 / 0,94. |
 | Quartz | **8 MHz** 20 pF ±10 ppm, 5032 | C115962 | **Basic** | 0,25 / 0,14 | DS : HSE 3-25 MHz, 8 MHz typique, tolérance ≤ 40 ppm sur le V317. Le nanoCH32V317 (Ethernet 100M actif) tourne en HSE 8 MHz. Pas de 8 MHz basic en 3225. |
-| USB-C | 16P SMD | C5178539 | Ext | 0,075 / 0,044 | |
+| USB-C | 16P vertical SMD H10 (Hanxia) | C49261569 | Ext | 0,20 | 08/12/2026, remplace le C5178539 horizontal. |
 | Bouton | TS-1187A | C318884 | **Basic** | 0,02 / 0,011 | |
 | Liaison cartes | femelle 2×6 H 8,5 mm + mâle PZ254-2-06-Z-L13.8 | C2897407 + C3010532 | Ext | 0,26 + 0,17 / 0,17 + 0,10 | Le mâle de 15 mm prévu au gabarit n'existe pas chez JLC. Avec le 13,8 mm, l'insertion tombe à ~3,9 mm au lieu de 5,1 (longueur à vérifier sur la fiche). Sinon, un mâle de 15 mm acheté à part et soudé main. |
 
@@ -55,9 +55,9 @@ Fichiers BOM au format JLCPCB : `wirenode-v1-carte-haute-bom-jlcpcb.csv`, `wiren
 | 4 × bornier ML254-5-V-L (prix du ML254-5-S-LCS, même gamme 4 pôles, SOS) | 2,75 | 2,24 | 2,06 |
 | 2 PCB (2 couches, à valider pour l'Ethernet) | ~1,5 | ~0,6 | ~0,3 |
 | Assemblage JLC (frais extended, joints, THT) | ~10-15 | ~1,2 | ~0,5 |
-| **Total** | **~25-30** | **~12,4** | **~9,5** |
+| **Total** | **~25-30** | **~15,0** (12,4 avant magjack) | **~12,5** (9,5 avant magjack) |
 
-**La cible de 10-15 € est tenue dès environ 100 unités (≈ 12,4 €)**, boîtier et borniers compris. L'électronique seule revient à 4,8 € (1 000 u) ou ~6,3 € (100 u). Le boîtier et les borniers (~4,3 € à 100 u) coûtent plus que le MCU et la flash réunis.
+**Depuis le passage au magjack (08/12/2026, ≈ +2,6 € à 100 u et +3 € à 1 000 u, estimation), la cible de 10-15 € est tout juste tenue à 100 unités (≈ 15 €)**, boîtier et borniers compris. L'électronique seule revient à 4,8 € (1 000 u) ou ~6,3 € (100 u). Le boîtier et les borniers (~4,3 € à 100 u) coûtent plus que le MCU et la flash réunis.
 
 ### Leviers d'économie
 

@@ -5,21 +5,19 @@ import pcbgen
 X0, X1 = 78.1, 121.9          # entre les deux borniers
 def build(netfile):
     b = pcbgen.Board("upper", netfile, layers=int(__import__("os").environ.get("LAYERS", "4")))
-    # RJ45 vertical côté J3, broches signal vers le transformateur
-    b.place("J7", 86.9, 100.0, 90)
-    # transformateur : côté ligne (9-16) vers le RJ45, côté puce (1-8) vers +x
-    b.place("T1", 101.0, 100.0, 180)
-    # MCU dessous, sous T1 : on choisit la rotation qui met les broches MDI (31-34) vers +x
+    # magjack vertical côté J3, broches signal vers +x (vers le MCU)
+    b.place("J7", 87.4, 100.0, 90)
+    # MCU dessous, à droite du magjack : rotation qui met les broches MDI (31-34) vers -x
     best = None
     for rot in (0, 90, 180, 270):
         b.place("U1", 100.6, 100.0, rot, "B")
         xs = [p.GetPosition().x / 1e6 for p in b.fps["U1"].Pads() if p.GetNumber() in ("31", "32", "33", "34")]
         m = sum(xs) / 4
-        if best is None or m > best[0]:
+        if best is None or m < best[0]:
             best = (m, rot)
     b.place("U1", 100.6, 100.0, best[1], "B")
-    # USB-C interne, ouverture vers le bord +y (débord ~1 mm, à valider)
-    b.place("J2", 113.0, 107.4, 0)
+    # USB-C vertical, au-dessus de la bande du header J6
+    b.place("J2", 114.0, 106.4, 0)
     # bouton et LEDs sur la bande haute (face avant)
     b.place("SW1", 110.8, 93.5, 0)
     leds = ["D5", "D6", "D7", "D8", "D9", "D13", "D14", "D15"]
@@ -28,7 +26,7 @@ def build(netfile):
         y = 91.9 if i < 4 else 95.2
         b.place(r, x, y, 90)
     # protection d'entrée au plus près de J3 (V+ broche 1), dessous, entre les ergots du RJ45
-    b.place("F10", 83.6, 100.0, 90, "B")
+    b.place("F10", 83.9, 100.0, 90, "B")
     b.place("D10", 88.0, 100.0, 90, "B")
     # SOIC dessous, bande au-dessus du header J6
     b.place("U4", 110.0, 93.3, 0, "B")
@@ -50,7 +48,6 @@ def build(netfile):
     u1nets = {p.GetNetname() for p in b.fps["U1"].Pads()} - {"GND", ""}
     near = [r for r in rest if len(b.fps[r].Pads()) == 2 and r[0] in "CRL"
             and any(p.GetNetname() in u1nets for p in b.fps[r].Pads())]
-    near += ["C56", "C52", "C53", "C54", "C55", "R54", "R55", "R56", "R57"]
     failed = b.auto_place(near, regions, step=0.25, margin=0.05)
     # 2) gros boîtiers, un par un ; 3) le reste
     rest = [r for r in rest if r not in near]
@@ -62,7 +59,7 @@ def build(netfile):
         failed = b.auto_place(failed, regions, step=0.2, margin=0.0)
     print("non placés :", failed)
     for r, f in b.fps.items():
-        if r in b.placed and b.overlaps(r, margin=0.0) and r not in ("J2", "J3", "J4", "J6", "J7", "T1"):
+        if r in b.placed and b.overlaps(r, margin=0.0) and r not in ("J3", "J4", "J6", "J7"):
             print("chevauchement", r)
     return b
 

@@ -8,12 +8,15 @@ import pcbgen, route
 KICAD = pcbgen.KICAD
 POWER = {
     "lower": ["GND", "/VIN_P", "/VIN", "+5V", "/SW", "/TOUT1", "/TOUT2"],
-    "upper": ["GND", "/VIN_P", "/TV+", "+5V", "/+5V_HDR", "/VBUS", "+3V3", "/+3V3_ETH", "/+3V3A"],
+    "upper": ["/VIN_P", "/TV+", "+5V", "/+5V_HDR", "/VBUS"],
 }
 
 # Côté terrain des optos : isolation fonctionnelle, 1 mm de dégagement
-CLASSES = {"lower": [("Iso", 1.0, 0.3)]}
-PATTERNS = {"lower": [("Iso", "/COM_ISO"), ("Iso", "/TIN*"), ("Iso", "/A?")]}
+# Carte haute : 3,3 V et masse en 0,25 mm, compatibles avec les broches au pas de 0,4 mm du QFN-68
+CLASSES = {"lower": [("Iso", 1.0, 0.3)], "upper": [("Pwr3V3", 0.15, 0.25)]}
+PATTERNS = {"lower": [("Iso", "/COM_ISO"), ("Iso", "/TIN*"), ("Iso", "/A?")],
+            "upper": [("Pwr3V3", "GND"), ("Pwr3V3", "+3V3"), ("Pwr3V3", "/+3V3_ETH"), ("Pwr3V3", "/+3V3A"),
+                      ("Pwr3V3", "/VDDK")]}
 KEEPOUTS = {"lower": [(56.0, 89.0, 86.0, 111.0)]}
 
 def main(name):

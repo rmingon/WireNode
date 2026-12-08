@@ -1143,18 +1143,18 @@
             (effects
               (font
                 (size 1.27 1.27)))))))
-    (symbol "WireNode:Conn_01x04"
+    (symbol "WireNode:Conn_01x02"
       (pin_names
         (offset 1.016) hide)
       (in_bom yes)
       (on_board yes)
       (property "Reference" "J"
-        (at 0 5.08 0)
+        (at 0 2.54 0)
         (effects
           (font
             (size 1.27 1.27))))
-      (property "Value" "Conn_01x04"
-        (at 0 -7.62 0)
+      (property "Value" "Conn_01x02"
+        (at 0 -5.08 0)
         (effects
           (font
             (size 1.27 1.27))))
@@ -1173,7 +1173,7 @@
         (effects
           (font
             (size 1.27 1.27)) hide))
-      (property "ki_description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+      (property "ki_description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
         (at 0 0 0)
         (effects
           (font
@@ -1183,15 +1183,7 @@
         (effects
           (font
             (size 1.27 1.27)) hide))
-      (symbol "Conn_01x04_1_1"
-        (rectangle
-          (start -1.27 -4.953)
-          (end 0 -5.207)
-          (stroke
-            (width 0.1524)
-            (type default))
-          (fill
-            (type none)))
+      (symbol "Conn_01x02_1_1"
         (rectangle
           (start -1.27 -2.413)
           (end 0 -2.667)
@@ -1209,23 +1201,15 @@
           (fill
             (type none)))
         (rectangle
-          (start -1.27 2.667)
-          (end 0 2.413)
-          (stroke
-            (width 0.1524)
-            (type default))
-          (fill
-            (type none)))
-        (rectangle
-          (start -1.27 3.81)
-          (end 1.27 -6.35)
+          (start -1.27 1.27)
+          (end 1.27 -3.81)
           (stroke
             (width 0.254)
             (type default))
           (fill
             (type background)))
         (pin passive line
-          (at -5.08 2.54 0)
+          (at -5.08 0 0)
           (length 3.81)
           (name "Pin_1"
             (effects
@@ -1236,35 +1220,13 @@
               (font
                 (size 1.27 1.27)))))
         (pin passive line
-          (at -5.08 0 0)
+          (at -5.08 -2.54 0)
           (length 3.81)
           (name "Pin_2"
             (effects
               (font
                 (size 1.27 1.27))))
           (number "2"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at -5.08 -2.54 0)
-          (length 3.81)
-          (name "Pin_3"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "3"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at -5.08 -5.08 0)
-          (length 3.81)
-          (name "Pin_4"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "4"
             (effects
               (font
                 (size 1.27 1.27)))))))
@@ -2167,222 +2129,6 @@
             (effects
               (font
                 (size 1.27 1.27)))))))
-    (symbol "WireNode:H1102NL"
-      (in_bom yes)
-      (on_board yes)
-      (property "Reference" "T"
-        (at -7.62 16.51 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (justify left)))
-      (property "Value" "H1102NLT"
-        (at -7.62 -16.51 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (justify left)))
-      (property "Footprint" "Transformer_SMD:Transformer_Pulse_H1100NL"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
-      (property "Datasheet" "https://productfinder.pulseelectronics.com/api/open/part-attachments/datasheet/H1102NL"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
-      (property "ki_description" "Transformateur LAN 10/100 1CT:1CT (clone DEXU H1102NLT)"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
-      (symbol "H1102NL_0_1"
-        (rectangle
-          (start -7.62 15.24)
-          (end 7.62 -15.24)
-          (stroke
-            (width 0.254)
-            (type default))
-          (fill
-            (type background))))
-      (symbol "H1102NL_1_1"
-        (pin passive line
-          (at -10.16 12.7 0)
-          (length 2.54)
-          (name "TD+"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "1"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at -10.16 10.16 0)
-          (length 2.54)
-          (name "TDCT"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "2"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at -10.16 7.62 0)
-          (length 2.54)
-          (name "TD-"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "3"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at -10.16 2.54 0)
-          (length 2.54)
-          (name "RD+"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "6"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at -10.16 0 0)
-          (length 2.54)
-          (name "RDCT"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "7"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at -10.16 -2.54 0)
-          (length 2.54)
-          (name "RD-"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "8"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at -10.16 -7.62 0)
-          (length 2.54)
-          (name "NC"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "4"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at -10.16 -10.16 0)
-          (length 2.54)
-          (name "NC"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "5"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at 10.16 12.7 180)
-          (length 2.54)
-          (name "TX+"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "16"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at 10.16 10.16 180)
-          (length 2.54)
-          (name "CMT"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "15"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at 10.16 7.62 180)
-          (length 2.54)
-          (name "TX-"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "14"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at 10.16 2.54 180)
-          (length 2.54)
-          (name "RX+"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "11"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at 10.16 0 180)
-          (length 2.54)
-          (name "CMR"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "10"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at 10.16 -2.54 180)
-          (length 2.54)
-          (name "RX-"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "9"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at 10.16 -7.62 180)
-          (length 2.54)
-          (name "NC"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "13"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at 10.16 -10.16 180)
-          (length 2.54)
-          (name "NC"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "12"
-            (effects
-              (font
-                (size 1.27 1.27)))))))
     (symbol "WireNode:LED"
       (pin_numbers hide)
       (pin_names
@@ -2498,6 +2244,211 @@
               (font
                 (size 1.27 1.27))))
           (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "WireNode:LPJD1155BDNL"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J"
+        (at -20.32 16.51 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Value" "LPJD1155BDNL"
+        (at -20.32 -16.51 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Footprint" "WireNode:RJ45_LINKPP_LPJD1155BDNL_Vertical"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "https://atta.szlcsc.com/upload/public/pdf/source/20250709/80751FB9B1AF059C67481E426409E1A4.pdf"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "RJ45 vertical 1x1 a magnetiques integres 10/100 PoE (PW+/PW- = points milieux ligne), terminaison Bob Smith interne, LED jaune (11-12) et verte (13-14), LINK-PP LPJD1155BDNL"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "LPJD1155BDNL_0_1"
+        (rectangle
+          (start -20.32 15.24)
+          (end 20.32 -15.24)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "LPJD1155BDNL_1_1"
+        (pin passive line
+          (at -22.86 12.7 0)
+          (length 2.54)
+          (name "TD+"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -22.86 10.16 0)
+          (length 2.54)
+          (name "TD-"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -22.86 7.62 0)
+          (length 2.54)
+          (name "TCT"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -22.86 2.54 0)
+          (length 2.54)
+          (name "RD+"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -22.86 0 0)
+          (length 2.54)
+          (name "RD-"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "5"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -22.86 -2.54 0)
+          (length 2.54)
+          (name "RCT"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "7"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -22.86 -7.62 0)
+          (length 2.54)
+          (name "GND (Bob Smith)"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "6"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at -22.86 -10.16 0)
+          (length 2.54)
+          (name "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "8"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 22.86 12.7 180)
+          (length 2.54)
+          (name "LEDY_A"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "11"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 22.86 10.16 180)
+          (length 2.54)
+          (name "LEDY_K"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "12"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 22.86 7.62 180)
+          (length 2.54)
+          (name "LEDG_A"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "13"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 22.86 5.08 180)
+          (length 2.54)
+          (name "LEDG_K"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "14"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 22.86 0 180)
+          (length 2.54)
+          (name "PW+"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "9"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 22.86 -2.54 180)
+          (length 2.54)
+          (name "PW-"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "10"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 22.86 -7.62 180)
+          (length 2.54)
+          (name "SHIELD"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "SH"
             (effects
               (font
                 (size 1.27 1.27)))))))
@@ -2896,189 +2847,6 @@
               (font
                 (size 1.27 1.27))))
           (number "2"
-            (effects
-              (font
-                (size 1.27 1.27)))))))
-    (symbol "WireNode:RJ45_8P8C_LED"
-      (in_bom yes)
-      (on_board yes)
-      (property "Reference" "J"
-        (at -10.16 13.97 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (justify left)))
-      (property "Value" "RJ45 vertical LED"
-        (at -10.16 -13.97 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (justify left)))
-      (property "Footprint" "WireNode:RJ45_Hanxia_5216-LED_Vertical"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
-      (property "Datasheet" ""
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
-      (property "ki_description" "RJ45 vertical (top-entry) 8P8C sans magnétiques, LED1 jaune (gauche), LED2 verte (droite)"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
-      (symbol "RJ45_8P8C_LED_0_1"
-        (rectangle
-          (start -10.16 12.7)
-          (end 10.16 -12.7)
-          (stroke
-            (width 0.254)
-            (type default))
-          (fill
-            (type background))))
-      (symbol "RJ45_8P8C_LED_1_1"
-        (pin passive line
-          (at -12.7 10.16 0)
-          (length 2.54)
-          (name "1 TX+"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "1"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at -12.7 7.62 0)
-          (length 2.54)
-          (name "2 TX-"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "2"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at -12.7 5.08 0)
-          (length 2.54)
-          (name "3 RX+"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "3"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at -12.7 2.54 0)
-          (length 2.54)
-          (name "6 RX-"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "6"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at -12.7 -2.54 0)
-          (length 2.54)
-          (name "4"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "4"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at -12.7 -5.08 0)
-          (length 2.54)
-          (name "5"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "5"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at -12.7 -7.62 0)
-          (length 2.54)
-          (name "7"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "7"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at -12.7 -10.16 0)
-          (length 2.54)
-          (name "8"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "8"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at 12.7 10.16 180)
-          (length 2.54)
-          (name "LED1_A"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "9"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at 12.7 7.62 180)
-          (length 2.54)
-          (name "LED1_K"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "10"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at 12.7 5.08 180)
-          (length 2.54)
-          (name "LED2_A"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "11"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at 12.7 2.54 180)
-          (length 2.54)
-          (name "LED2_K"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "12"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at 12.7 -2.54 180)
-          (length 2.54)
-          (name "SHIELD"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "SH"
             (effects
               (font
                 (size 1.27 1.27)))))))
@@ -9636,12 +9404,12 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "USB-C 16P"
+    (property "Value" "USB-C 16P vertical"
       (at 44.45 235.585 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12"
+    (property "Footprint" "WireNode:USB_C_Receptacle_Hanxia_HX-TYPE-C-16P-180-LT_Vertical"
       (at 48.26 255.27 0)
       (effects
         (font
@@ -9651,7 +9419,7 @@
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "LCSC" "C5178539"
+    (property "LCSC" "C49261569"
       (at 44.45 255.27 0)
       (effects
         (font
@@ -11460,270 +11228,6 @@
       (justify left bottom))
     (uuid 01cdd033-5379-586b-84a2-179b817c8629))
   (symbol
-    (lib_id "WireNode:H1102NL")
-    (at 539.75 69.85 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid c83ba5f8-1f32-5c04-a343-94ff7c69da69)
-    (property "Reference" "T1"
-      (at 532.13 53.34 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "H1102NLT"
-      (at 532.13 86.36 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" "Transformer_SMD:Transformer_Pulse_H1100NL"
-      (at 539.75 69.85 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" "https://productfinder.pulseelectronics.com/api/open/part-attachments/datasheet/H1102NL"
-      (at 539.75 69.85 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "LCSC" "C20623173"
-      (at 539.75 69.85 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid 1e6d0a91-5add-5742-8758-7b647ba43c2c))
-    (pin "2"
-      (uuid 93defff6-ff47-51a9-aa17-86a7d0384cbd))
-    (pin "3"
-      (uuid afbd8517-781b-57ed-84e7-889c23ae15b2))
-    (pin "6"
-      (uuid c20360e5-951c-5069-a40f-2c07ecc1e95e))
-    (pin "7"
-      (uuid b5bb1c9b-b42b-5105-b9cd-8300b844d010))
-    (pin "8"
-      (uuid 5f7ee5db-39f8-53c9-b83e-80c968be37bb))
-    (pin "4"
-      (uuid 2fcc1c57-6ec0-57c1-b302-88a08ddcb169))
-    (pin "5"
-      (uuid 2db0e5d7-edfb-574b-b76d-565fcdf0b657))
-    (pin "16"
-      (uuid 2240063d-5222-586f-a454-ccf9b0cb78a2))
-    (pin "15"
-      (uuid 89cbb1f4-2680-5212-af6f-40538531bc8e))
-    (pin "14"
-      (uuid 182f9c70-d99d-5b92-ae21-d5c77dd1fc6c))
-    (pin "11"
-      (uuid 936e9bfd-e867-5617-a4dc-16212002c01d))
-    (pin "10"
-      (uuid 6f0e5915-d3e0-5c75-b84d-4c8ee90e2ada))
-    (pin "9"
-      (uuid b2e0b7d8-4bb6-54fb-8f49-df5759871911))
-    (pin "13"
-      (uuid 771f63f0-334d-5dba-ab46-a1db2aa7f5b2))
-    (pin "12"
-      (uuid 1b9e2e92-22b5-59d7-bf8b-54db1b9491db))
-    (instances
-      (project "wirenode-upper"
-        (path "/58f55d77-2dc8-5684-b894-349f732d9a19"
-          (reference "T1")
-          (unit 1)))))
-  (wire
-    (pts
-      (xy 529.59 57.15)
-      (xy 527.05 57.15))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 41ff0b9d-083c-5be8-8701-c043dd272188))
-  (label "MDITP"
-    (at 527.05 57.15 180)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid 44af4c66-b5a3-5c37-bf00-4609eb94ba03))
-  (wire
-    (pts
-      (xy 529.59 59.69)
-      (xy 527.05 59.69))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid bc69cabc-3423-5037-a96a-741b459c63ba))
-  (label "ETH_TCT"
-    (at 527.05 59.69 180)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid fcaa519a-38cb-564d-bc3c-d2811be33c19))
-  (wire
-    (pts
-      (xy 529.59 62.23)
-      (xy 527.05 62.23))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid edf44fc7-288b-54e5-9561-fbfb66d8c43a))
-  (label "MDITN"
-    (at 527.05 62.23 180)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid b83af396-9bde-58d6-93a3-847deb1982f2))
-  (wire
-    (pts
-      (xy 529.59 67.31)
-      (xy 527.05 67.31))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 5a82cb78-d11a-55c9-a777-05ade0fe410f))
-  (label "MDIRP"
-    (at 527.05 67.31 180)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid cc28ddaf-2216-5e92-b0f1-68e9697636b4))
-  (wire
-    (pts
-      (xy 529.59 69.85)
-      (xy 527.05 69.85))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid bbfed1ae-8211-5f99-99f5-a76f68950ed9))
-  (label "ETH_RCT"
-    (at 527.05 69.85 180)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid becd1668-3c58-53f9-938d-2ccc5b3c41cb))
-  (wire
-    (pts
-      (xy 529.59 72.39)
-      (xy 527.05 72.39))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 04c857a4-1482-5a6c-a0a8-8ffad1fbbbb8))
-  (label "MDIRN"
-    (at 527.05 72.39 180)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid c985156e-6ee0-5a4b-9309-53385ade7a69))
-  (no_connect
-    (at 529.59 77.47)
-    (uuid a8ef0c8b-d13f-5fa7-a61a-e7219b8e9f24))
-  (no_connect
-    (at 529.59 80.01)
-    (uuid 3fecbe24-36dc-5dc5-b1fa-c7df3fd7631f))
-  (wire
-    (pts
-      (xy 549.91 57.15)
-      (xy 552.45 57.15))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 9a22d40f-f3e5-5656-a5e1-99f0fb3eb12e))
-  (label "ETH_TX+"
-    (at 552.45 57.15 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid 0c61235e-4c68-588a-a22f-85607e5708a9))
-  (wire
-    (pts
-      (xy 549.91 59.69)
-      (xy 552.45 59.69))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 447a6059-89b2-52dd-bdb7-1e0aa76d63e4))
-  (label "POE_CT12"
-    (at 552.45 59.69 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid faca84ad-151d-5608-a067-91993998407c))
-  (wire
-    (pts
-      (xy 549.91 62.23)
-      (xy 552.45 62.23))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 85ebb233-4863-5b38-9341-1435938afbfe))
-  (label "ETH_TX-"
-    (at 552.45 62.23 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid 94a0dab5-d8e9-53d3-aeb3-76bbfa89a47d))
-  (wire
-    (pts
-      (xy 549.91 67.31)
-      (xy 552.45 67.31))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 986d895a-f23d-5534-8127-c9525204b76f))
-  (label "ETH_RX+"
-    (at 552.45 67.31 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid e73e08ec-c576-523e-a82e-c39b1b86e103))
-  (wire
-    (pts
-      (xy 549.91 69.85)
-      (xy 552.45 69.85))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid a14b395c-d0dd-5089-a962-4bad5dc28c7b))
-  (label "POE_CT36"
-    (at 552.45 69.85 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid 708fc701-4301-540d-be4d-0671c94f7362))
-  (wire
-    (pts
-      (xy 549.91 72.39)
-      (xy 552.45 72.39))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid d9c7a3a1-c305-57e1-8e57-4ac50b83d9d4))
-  (label "ETH_RX-"
-    (at 552.45 72.39 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid fecc99b9-f651-56c4-a471-15473d9802e6))
-  (no_connect
-    (at 549.91 77.47)
-    (uuid b001e402-de9a-5cfc-9cf9-3e2012e058c0))
-  (no_connect
-    (at 549.91 80.01)
-    (uuid 794dfdfe-06a4-5211-8c29-4f94685b184b))
-  (symbol
     (lib_id "WireNode:C")
     (at 490.22 115.57 0)
     (unit 1)
@@ -11917,13 +11421,13 @@
         (path "/58f55d77-2dc8-5684-b894-349f732d9a19"
           (reference "#PWR073")
           (unit 1)))))
-  (text "Points milieux côté PHY : chacun à la masse par 1 µF, sans alimentation ni 49,9 R"
+  (text "Points milieux côté PHY (TCT/RCT) : chacun à la masse par 1 µF, sans alimentation ni 49,9 R"
     (at 470 140 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid 7d8b3edf-9f27-5e39-a7c3-af79158c5a3b))
+    (uuid 217c2c27-61b3-55bd-8774-b4fd6b06e0c6))
   (text "(PHY WCH en mode tension, terminaison 50 R interne : note d'application CH182, même famille)."
     (at 470 145 0)
     (effects
@@ -11932,66 +11436,70 @@
       (justify left bottom))
     (uuid d8dd84db-5528-562a-883f-d43164c93065))
   (symbol
-    (lib_id "WireNode:RJ45_8P8C_LED")
-    (at 699.77 69.85 0)
+    (lib_id "WireNode:LPJD1155BDNL")
+    (at 619.76 69.85 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid a819ef98-0e7b-5765-866c-4a964747587c)
+    (uuid 3d86812a-5b35-59a3-861a-2ac6b512dcf7)
     (property "Reference" "J7"
-      (at 689.61 55.88 0)
+      (at 599.44 53.34 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Value" "RJ45 vertical LED"
-      (at 689.61 83.82 0)
+    (property "Value" "LPJD1155BDNL"
+      (at 599.44 86.36 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "WireNode:RJ45_Hanxia_5216-LED_Vertical"
-      (at 699.77 69.85 0)
+    (property "Footprint" "WireNode:RJ45_LINKPP_LPJD1155BDNL_Vertical"
+      (at 619.76 69.85 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "Datasheet" ""
-      (at 699.77 69.85 0)
+    (property "Datasheet" "https://atta.szlcsc.com/upload/public/pdf/source/20250709/80751FB9B1AF059C67481E426409E1A4.pdf"
+      (at 619.76 69.85 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "LCSC" "C25168874"
-      (at 699.77 69.85 0)
+    (property "LCSC" "C49274797"
+      (at 619.76 69.85 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid d655b5d2-de74-5749-817c-ae1b93f81ffc))
+      (uuid 7d6f92d8-406f-5eba-8ac1-89feb7e48d5d))
     (pin "2"
-      (uuid dbcf3de8-89f8-5ee7-ad77-4f20fb864fcd))
+      (uuid af3e6743-ad55-5635-a8c9-ccee6b9f9998))
     (pin "3"
-      (uuid f5ef85bf-d83d-52c2-9f07-a72de06a7672))
-    (pin "6"
-      (uuid 84428c60-a6e1-50b2-bfe7-c064422d6de7))
+      (uuid adef4735-4c85-5028-96b9-45e5befec1c2))
     (pin "4"
-      (uuid 0bb1ffc3-7801-5f66-848c-c9725fd7c9b3))
+      (uuid 8b63f31c-d2fa-5bb3-af26-d8954f8e4ba9))
     (pin "5"
-      (uuid 715ad2fa-1660-5cfe-8909-f6baacba0ecc))
+      (uuid 04fc5c06-341c-5d83-bc9e-920e9f62d7f7))
     (pin "7"
-      (uuid 91af0059-eac0-585d-81cf-0216fc565867))
+      (uuid 56285815-2dfa-595e-a5a0-f1ab92fabe47))
+    (pin "6"
+      (uuid 05104080-f2dc-5da6-a2a9-b251673270fd))
     (pin "8"
-      (uuid 34434e85-0fab-52b6-b6cd-88d9a16d42f8))
-    (pin "9"
-      (uuid afdfe36c-95d1-5219-ad4e-a6147f8aa706))
-    (pin "10"
-      (uuid 11f184e3-fd2d-588b-ad9d-e3af6f57f59a))
+      (uuid defb0083-2227-5250-984a-f76471adb160))
     (pin "11"
-      (uuid c40ae929-e7de-5ec6-a6e8-bb8ab4be6eeb))
+      (uuid 57f7246d-242d-5ae9-a0c0-c8e3fddb47a5))
     (pin "12"
-      (uuid 9f5e16d6-e511-5777-8771-5957d4eda548))
+      (uuid 72cc209d-ab5e-560d-be69-545e2357faed))
+    (pin "13"
+      (uuid da6ed588-3040-51c4-83e0-0b9c629e6928))
+    (pin "14"
+      (uuid 41455742-eb88-5b39-9d01-a28328d281ce))
+    (pin "9"
+      (uuid 0b066031-c0c7-520f-9e67-48d3c60ab699))
+    (pin "10"
+      (uuid 30427aa9-5e47-5efb-8fe6-2c90ef6b4706))
     (pin "SH"
-      (uuid ee6d52d2-7ff4-5c3f-b4cc-4779389e38b7))
+      (uuid 22483b62-6317-50e7-9c5c-472f8a13190a))
     (instances
       (project "wirenode-upper"
         (path "/58f55d77-2dc8-5684-b894-349f732d9a19"
@@ -11999,217 +11507,228 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 687.07 59.69)
-      (xy 684.53 59.69))
+      (xy 596.9 57.15)
+      (xy 594.36 57.15))
     (stroke
       (width 0)
       (type default))
-    (uuid 19a68153-e27f-506d-a5aa-d7e72bb1bd7f))
-  (label "ETH_TX+"
-    (at 684.53 59.69 180)
+    (uuid 811329aa-ad55-5e60-b102-034bb99dc156))
+  (label "MDITP"
+    (at 594.36 57.15 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid 752ae8b1-03b5-5d54-9fa0-d211f086d1f0))
+    (uuid 9d62e358-c57b-5857-8dc8-0a0c14c86ca5))
   (wire
     (pts
-      (xy 687.07 62.23)
-      (xy 684.53 62.23))
+      (xy 596.9 59.69)
+      (xy 594.36 59.69))
     (stroke
       (width 0)
       (type default))
-    (uuid 627c4e82-0019-5fa7-a78f-3e84f18fdedf))
-  (label "ETH_TX-"
-    (at 684.53 62.23 180)
+    (uuid 455465aa-b684-57fb-896f-84229168d20a))
+  (label "MDITN"
+    (at 594.36 59.69 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid 1c7e9dab-401e-5e7f-9f43-cf335d219962))
+    (uuid 98fe3325-043d-5214-b991-c7a8752bbd7f))
   (wire
     (pts
-      (xy 687.07 64.77)
-      (xy 684.53 64.77))
+      (xy 596.9 62.23)
+      (xy 594.36 62.23))
     (stroke
       (width 0)
       (type default))
-    (uuid 4213ccd2-6301-558c-8ed8-6858c503533c))
-  (label "ETH_RX+"
-    (at 684.53 64.77 180)
+    (uuid 589a669a-9fa2-5827-b875-bfa429cedf14))
+  (label "ETH_TCT"
+    (at 594.36 62.23 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid 16968442-61e7-5ee3-ae69-54fd5403d6f4))
+    (uuid 118816c3-a0d5-5115-a291-4eb2518193e5))
   (wire
     (pts
-      (xy 687.07 67.31)
-      (xy 684.53 67.31))
+      (xy 596.9 67.31)
+      (xy 594.36 67.31))
     (stroke
       (width 0)
       (type default))
-    (uuid ad46996e-d3b3-55b0-bbff-40e3d12f49bb))
-  (label "ETH_RX-"
-    (at 684.53 67.31 180)
+    (uuid 64ee5dc4-0a5a-5309-819e-732d78595e84))
+  (label "MDIRP"
+    (at 594.36 67.31 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid a1fb38a5-8345-5685-989d-acb0d885b6de))
+    (uuid 7c9a97a9-a773-52f4-bf21-9969fbe653b9))
   (wire
     (pts
-      (xy 687.07 72.39)
-      (xy 684.53 72.39))
+      (xy 596.9 69.85)
+      (xy 594.36 69.85))
     (stroke
       (width 0)
       (type default))
-    (uuid 4eadfad8-a755-58c8-9fb4-3555e1f559f5))
-  (label "POE_SP45"
-    (at 684.53 72.39 180)
+    (uuid cc458947-bd6d-5c1b-8e3b-f9563dfe4990))
+  (label "MDIRN"
+    (at 594.36 69.85 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid cbe1e809-bc0b-5d2b-952c-97620f52b92d))
+    (uuid aa33b3d5-0dc1-535a-8570-692fe5672742))
   (wire
     (pts
-      (xy 687.07 74.93)
-      (xy 684.53 74.93))
+      (xy 596.9 72.39)
+      (xy 594.36 72.39))
     (stroke
       (width 0)
       (type default))
-    (uuid a35334ce-29f0-5888-9a0c-c47cb3792e2c))
-  (label "POE_SP45"
-    (at 684.53 74.93 180)
+    (uuid 338254c4-030a-5a12-be44-4912d973e886))
+  (label "ETH_RCT"
+    (at 594.36 72.39 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid 4ccbf6e9-14ce-5ac3-8718-5b720fc8bf4c))
+    (uuid c87ca677-b325-5d82-95fe-671e517af946))
   (wire
     (pts
-      (xy 687.07 77.47)
-      (xy 684.53 77.47))
+      (xy 596.9 77.47)
+      (xy 594.36 77.47))
     (stroke
       (width 0)
       (type default))
-    (uuid 7b054cd0-b58f-5ddb-a86e-22504508c73f))
-  (label "POE_SP78"
-    (at 684.53 77.47 180)
+    (uuid 80ab47ab-5b98-5f1a-9073-1a90c8ade512))
+  (no_connect
+    (at 596.9 80.01)
+    (uuid f2b8aefe-2152-52f5-8ac9-d016dd007557))
+  (wire
+    (pts
+      (xy 642.62 69.85)
+      (xy 645.16 69.85))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 2c3ecf79-ec56-5bc5-ae0b-c885c5ab863d))
+  (label "POE_VP"
+    (at 645.16 69.85 0)
     (effects
       (font
         (size 1.27 1.27))
-      (justify right bottom))
-    (uuid aa71bb2c-b254-59ca-bdbe-e821b8c33761))
+      (justify left bottom))
+    (uuid 35c19b2a-a810-5ffb-843f-f1eaf64c2f11))
   (wire
     (pts
-      (xy 687.07 80.01)
-      (xy 684.53 80.01))
+      (xy 642.62 72.39)
+      (xy 645.16 72.39))
     (stroke
       (width 0)
       (type default))
-    (uuid e38f036e-0db8-5608-a743-5268b797965a))
-  (label "POE_SP78"
-    (at 684.53 80.01 180)
+    (uuid 5f647cd0-1c8c-5d55-a842-62e3c4d6b7ed))
+  (label "POE_VN"
+    (at 645.16 72.39 0)
     (effects
       (font
         (size 1.27 1.27))
-      (justify right bottom))
-    (uuid ab8cfc9e-e919-5878-8e79-dfd9a4ed73db))
+      (justify left bottom))
+    (uuid fbd1f5d9-91ed-55cd-b7d4-f45c4ce1bcae))
   (wire
     (pts
-      (xy 712.47 59.69)
-      (xy 715.01 59.69))
+      (xy 642.62 57.15)
+      (xy 645.16 57.15))
     (stroke
       (width 0)
       (type default))
-    (uuid bc1b893c-ac0e-580a-8570-8b3d9dc96456))
+    (uuid 99b84d9a-ee12-559a-8808-013c624e19ac))
   (label "RJ_LED1_A"
-    (at 715.01 59.69 0)
+    (at 645.16 57.15 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid 0f787022-fa51-5055-a29d-fe2c8164faf3))
+    (uuid f8d77c1c-e5fc-5f9c-aa20-9bde1d63fd66))
   (wire
     (pts
-      (xy 712.47 62.23)
-      (xy 715.01 62.23))
+      (xy 642.62 59.69)
+      (xy 645.16 59.69))
     (stroke
       (width 0)
       (type default))
-    (uuid b38851dd-8cca-576c-af31-9cb2bbdee983))
+    (uuid 850af9c8-76fd-5dda-8a0a-7391cf27ec4c))
   (label "ETH_LED0"
-    (at 715.01 62.23 0)
+    (at 645.16 59.69 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid dbc8b27d-9b12-5d63-bbd2-e327f5847b9f))
+    (uuid 73fbfee4-38f0-5686-8622-ced410550ba3))
   (wire
     (pts
-      (xy 712.47 64.77)
-      (xy 715.01 64.77))
+      (xy 642.62 62.23)
+      (xy 645.16 62.23))
     (stroke
       (width 0)
       (type default))
-    (uuid 394bcf73-f5cc-57a3-afa7-7f8cc2bc28b2))
+    (uuid 08da449c-5c9f-5716-b74b-988c5561b051))
   (label "RJ_LED2_A"
-    (at 715.01 64.77 0)
+    (at 645.16 62.23 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid 0e6240bf-cccc-59c1-87cf-093f07385830))
+    (uuid 86dc6827-b117-5e97-b4c4-5d52ad6c2d51))
   (wire
     (pts
-      (xy 712.47 67.31)
-      (xy 715.01 67.31))
+      (xy 642.62 64.77)
+      (xy 645.16 64.77))
     (stroke
       (width 0)
       (type default))
-    (uuid 578d2048-193f-5c5e-a763-4789defdb24d))
+    (uuid a4c89319-9db3-5619-8191-faa07342825a))
   (label "ETH_LED1"
-    (at 715.01 67.31 0)
+    (at 645.16 64.77 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid 43be8a0c-cc59-57f3-a2f1-869e7fe69d51))
+    (uuid 621f46b2-a255-5b14-8cce-ae63f2e62698))
   (wire
     (pts
-      (xy 712.47 72.39)
-      (xy 715.01 72.39))
+      (xy 642.62 77.47)
+      (xy 645.16 77.47))
     (stroke
       (width 0)
       (type default))
-    (uuid 12bbc1ff-0680-539a-876e-044d59213265))
+    (uuid 3fd839ec-dd58-50e2-a2aa-8e40b0d50575))
   (symbol
     (lib_id "WireNode:GND")
-    (at 715.01 72.39 90)
+    (at 594.36 77.47 270)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid e69cceba-3dad-5f8a-a20f-c48f6f86beb3)
     (property "Reference" "#PWR074"
-      (at 721.36 72.39 90)
+      (at 588.01 77.47 90)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Value" "GND"
-      (at 718.82 72.39 90)
+      (at 590.55 77.47 90)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 715.01 72.39 90)
+      (at 594.36 77.47 90)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 715.01 72.39 90)
+      (at 594.36 77.47 90)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -12221,32 +11740,67 @@
           (reference "#PWR074")
           (unit 1)))))
   (symbol
+    (lib_id "WireNode:GND")
+    (at 645.16 77.47 90)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 41fb35c3-bd4e-5b13-8552-f0bf48dfd178)
+    (property "Reference" "#PWR075"
+      (at 651.51 77.47 90)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 648.97 77.47 90)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 645.16 77.47 90)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 645.16 77.47 90)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid 54bc1df6-db4e-5883-af2c-7159d946f844))
+    (instances
+      (project "wirenode-upper"
+        (path "/58f55d77-2dc8-5684-b894-349f732d9a19"
+          (reference "#PWR075")
+          (unit 1)))))
+  (symbol
     (lib_id "WireNode:R")
-    (at 745.49 44.45 0)
+    (at 699.77 44.45 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid 311351f5-bb41-5ed5-b68c-c2f67f13cd97)
     (property "Reference" "R52"
-      (at 748.03 43.18 0)
+      (at 702.31 43.18 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "1k"
-      (at 748.03 45.72 0)
+      (at 702.31 45.72 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-      (at 743.712 44.45 0)
+      (at 697.992 44.45 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" "~"
-      (at 745.49 44.45 0)
+      (at 699.77 44.45 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -12261,89 +11815,89 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 745.49 40.64)
-      (xy 745.49 38.1))
+      (xy 699.77 40.64)
+      (xy 699.77 38.1))
     (stroke
       (width 0)
       (type default))
-    (uuid c45202c7-e705-5798-af28-20d9a040df5a))
+    (uuid f68a1990-b328-5382-9999-905e23a18194))
   (wire
     (pts
-      (xy 745.49 48.26)
-      (xy 745.49 50.8))
+      (xy 699.77 48.26)
+      (xy 699.77 50.8))
     (stroke
       (width 0)
       (type default))
-    (uuid 61c01333-0c1a-5efa-a00e-49731e5099bd))
+    (uuid a866216a-11cf-5f71-b7cb-82e34412de2f))
   (label "RJ_LED1_A"
-    (at 745.49 50.8 270)
+    (at 699.77 50.8 270)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid bf2b587e-e52f-5687-a1bd-68488fe986f7))
+    (uuid dff4972e-6faf-5da6-a7ed-86e4a9b9f7a4))
   (symbol
     (lib_id "WireNode:+3V3")
-    (at 745.49 38.1 0)
+    (at 699.77 38.1 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid b214f467-a3c9-538e-9d41-081e118c2c58)
-    (property "Reference" "#PWR075"
-      (at 745.49 41.91 0)
+    (uuid b2556e75-adf9-50b8-94e4-f3dd24fb390b)
+    (property "Reference" "#PWR076"
+      (at 699.77 41.91 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Value" "+3V3"
-      (at 745.49 34.544 0)
+      (at 699.77 34.544 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 745.49 38.1 0)
+      (at 699.77 38.1 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 745.49 38.1 0)
+      (at 699.77 38.1 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid 2d4105ac-4fd7-5ee1-ab96-000a6fdb8391))
+      (uuid ac23f920-1804-52d1-aab5-3846e722cfe9))
     (instances
       (project "wirenode-upper"
         (path "/58f55d77-2dc8-5684-b894-349f732d9a19"
-          (reference "#PWR075")
+          (reference "#PWR076")
           (unit 1)))))
   (symbol
     (lib_id "WireNode:R")
-    (at 754.38 44.45 0)
+    (at 712.47 44.45 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid 89c16e47-bcf3-5bb8-9d03-f4eaa7a4a6c1)
     (property "Reference" "R53"
-      (at 756.92 43.18 0)
+      (at 715.01 43.18 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "1k"
-      (at 756.92 45.72 0)
+      (at 715.01 45.72 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-      (at 752.602 44.45 0)
+      (at 710.692 44.45 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" "~"
-      (at 754.38 44.45 0)
+      (at 712.47 44.45 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -12358,747 +11912,96 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 754.38 40.64)
-      (xy 754.38 38.1))
+      (xy 712.47 40.64)
+      (xy 712.47 38.1))
     (stroke
       (width 0)
       (type default))
-    (uuid 6228c1d1-6742-582f-aacc-ffb879088833))
+    (uuid 97db193b-036c-590a-9555-d5acdf6d3e9a))
   (wire
     (pts
-      (xy 754.38 48.26)
-      (xy 754.38 50.8))
+      (xy 712.47 48.26)
+      (xy 712.47 50.8))
     (stroke
       (width 0)
       (type default))
-    (uuid edcf63df-3c52-537d-bff5-d72f3fd941c9))
+    (uuid f396d804-519a-5599-81cf-2a74259ae5f7))
   (label "RJ_LED2_A"
-    (at 754.38 50.8 270)
+    (at 712.47 50.8 270)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid c996659e-92db-593b-bec7-3c3901923068))
+    (uuid bf2cca9a-e32f-562f-82ef-b2201c3906fc))
   (symbol
     (lib_id "WireNode:+3V3")
-    (at 754.38 38.1 0)
+    (at 712.47 38.1 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid b2556e75-adf9-50b8-94e4-f3dd24fb390b)
-    (property "Reference" "#PWR076"
-      (at 754.38 41.91 0)
+    (uuid 08d0b354-d108-5848-82f9-741027226f4a)
+    (property "Reference" "#PWR077"
+      (at 712.47 41.91 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Value" "+3V3"
-      (at 754.38 34.544 0)
+      (at 712.47 34.544 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 754.38 38.1 0)
+      (at 712.47 38.1 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 754.38 38.1 0)
+      (at 712.47 38.1 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid ac23f920-1804-52d1-aab5-3846e722cfe9))
-    (instances
-      (project "wirenode-upper"
-        (path "/58f55d77-2dc8-5684-b894-349f732d9a19"
-          (reference "#PWR076")
-          (unit 1)))))
-  (symbol
-    (lib_id "WireNode:R")
-    (at 590.55 115.57 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 11566667-20c9-573c-b1fe-f2203f10f774)
-    (property "Reference" "R54"
-      (at 593.09 114.3 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "75R"
-      (at 593.09 116.84 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 588.772 115.57 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" "~"
-      (at 590.55 115.57 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid aa96a018-3183-517d-a88a-37cebd39644c))
-    (pin "2"
-      (uuid 491f9a0b-26e0-5dea-b51d-f84a10a9c3aa))
-    (instances
-      (project "wirenode-upper"
-        (path "/58f55d77-2dc8-5684-b894-349f732d9a19"
-          (reference "R54")
-          (unit 1)))))
-  (wire
-    (pts
-      (xy 590.55 111.76)
-      (xy 590.55 109.22))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 60bfc6eb-f8f6-52f5-8c20-93fd330f6260))
-  (label "POE_CT12"
-    (at 590.55 109.22 90)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid 630bd5d8-7733-5317-be95-848b311bb192))
-  (wire
-    (pts
-      (xy 590.55 119.38)
-      (xy 590.55 121.92))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 2f8f1ca6-b0d5-5722-97a3-d516a47c2e6d))
-  (label "BS1"
-    (at 590.55 121.92 270)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid e2529241-036a-5103-af6d-de7050811541))
-  (symbol
-    (lib_id "WireNode:C")
-    (at 590.55 144.78 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 2c8a9277-98ae-56b1-9d1e-9f08aee3da20)
-    (property "Reference" "C52"
-      (at 593.09 143.51 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "10n 100V"
-      (at 593.09 146.05 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-      (at 591.515 148.59 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" "~"
-      (at 590.55 144.78 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid 760642d5-82de-5e16-b426-695a549f3fff))
-    (pin "2"
-      (uuid 5d362388-4ca0-5377-8f68-fd448062a042))
-    (instances
-      (project "wirenode-upper"
-        (path "/58f55d77-2dc8-5684-b894-349f732d9a19"
-          (reference "C52")
-          (unit 1)))))
-  (wire
-    (pts
-      (xy 590.55 140.97)
-      (xy 590.55 138.43))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 2d254968-17ae-54d5-9492-cc82b00484a4))
-  (label "BS1"
-    (at 590.55 138.43 90)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid 434ecec8-d4d6-5d86-a566-8c748ceb69ea))
-  (wire
-    (pts
-      (xy 590.55 148.59)
-      (xy 590.55 151.13))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 704e2dc5-4148-5b2e-a476-0c138bf5ef3b))
-  (label "ETH_BS"
-    (at 590.55 151.13 270)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid 723bb813-3e9c-54fd-88b5-dddecccf38a3))
-  (symbol
-    (lib_id "WireNode:R")
-    (at 604.52 115.57 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid ed06b817-561d-5ed8-b06d-4735c8d0e951)
-    (property "Reference" "R55"
-      (at 607.06 114.3 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "75R"
-      (at 607.06 116.84 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 602.742 115.57 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" "~"
-      (at 604.52 115.57 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid 25538208-c63f-5962-96de-8c229c75189f))
-    (pin "2"
-      (uuid 49bdf878-b4af-5489-9e3e-3c54ecc5a3f6))
-    (instances
-      (project "wirenode-upper"
-        (path "/58f55d77-2dc8-5684-b894-349f732d9a19"
-          (reference "R55")
-          (unit 1)))))
-  (wire
-    (pts
-      (xy 604.52 111.76)
-      (xy 604.52 109.22))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 7dedadde-0076-5fcd-a2ef-25cb1419e362))
-  (label "POE_CT36"
-    (at 604.52 109.22 90)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid 2eb48940-11c1-5227-bad4-7fc93def815a))
-  (wire
-    (pts
-      (xy 604.52 119.38)
-      (xy 604.52 121.92))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 514c8d3d-d7b7-5cab-afa9-77d20d8345b7))
-  (label "BS2"
-    (at 604.52 121.92 270)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid ecef915d-4360-5592-9c11-61cb473e7c8e))
-  (symbol
-    (lib_id "WireNode:C")
-    (at 604.52 144.78 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid bb7bf9b5-5751-5a00-9695-872e7f396526)
-    (property "Reference" "C53"
-      (at 607.06 143.51 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "10n 100V"
-      (at 607.06 146.05 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-      (at 605.485 148.59 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" "~"
-      (at 604.52 144.78 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid 1cb368cc-4360-5a60-a5eb-4aa7c5508db5))
-    (pin "2"
-      (uuid 384a56c5-e52b-5be6-a0f8-b82328e39099))
-    (instances
-      (project "wirenode-upper"
-        (path "/58f55d77-2dc8-5684-b894-349f732d9a19"
-          (reference "C53")
-          (unit 1)))))
-  (wire
-    (pts
-      (xy 604.52 140.97)
-      (xy 604.52 138.43))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 9552ad45-7942-545d-ab11-25ab666b8c11))
-  (label "BS2"
-    (at 604.52 138.43 90)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid 65299579-9034-587e-be1f-92966f4eb803))
-  (wire
-    (pts
-      (xy 604.52 148.59)
-      (xy 604.52 151.13))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid ee5acc39-77f5-5f1a-968b-472341bbaeb4))
-  (label "ETH_BS"
-    (at 604.52 151.13 270)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid a4d77c51-982d-5f84-b3a3-bc39d2868072))
-  (symbol
-    (lib_id "WireNode:R")
-    (at 618.49 115.57 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 5053ce1d-40b8-5ebb-9629-e1f781d0c07c)
-    (property "Reference" "R56"
-      (at 621.03 114.3 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "75R"
-      (at 621.03 116.84 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 616.712 115.57 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" "~"
-      (at 618.49 115.57 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid 8c4c92fd-3566-57cc-8b49-3796b2e4c8a9))
-    (pin "2"
-      (uuid 477dc064-9ead-574a-82a3-f9280556e506))
-    (instances
-      (project "wirenode-upper"
-        (path "/58f55d77-2dc8-5684-b894-349f732d9a19"
-          (reference "R56")
-          (unit 1)))))
-  (wire
-    (pts
-      (xy 618.49 111.76)
-      (xy 618.49 109.22))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 81caea37-034c-5f0f-a9d5-51b3839e6b99))
-  (label "POE_SP45"
-    (at 618.49 109.22 90)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid 5c149d5a-e985-5686-a373-1917870f1d8f))
-  (wire
-    (pts
-      (xy 618.49 119.38)
-      (xy 618.49 121.92))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 91de5011-5fe9-5a35-9417-966b6bf6c56b))
-  (label "BS3"
-    (at 618.49 121.92 270)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid 6f2b2212-a321-58d0-ab66-0b839fd9c55f))
-  (symbol
-    (lib_id "WireNode:C")
-    (at 618.49 144.78 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 058931c3-8dac-5a13-8260-26c05ccff1e7)
-    (property "Reference" "C54"
-      (at 621.03 143.51 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "10n 100V"
-      (at 621.03 146.05 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-      (at 619.455 148.59 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" "~"
-      (at 618.49 144.78 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid 2ef7913b-42fb-59f8-9308-17614ffe18ef))
-    (pin "2"
-      (uuid bf32f783-47c6-5a14-b27b-8f07cc15f0e4))
-    (instances
-      (project "wirenode-upper"
-        (path "/58f55d77-2dc8-5684-b894-349f732d9a19"
-          (reference "C54")
-          (unit 1)))))
-  (wire
-    (pts
-      (xy 618.49 140.97)
-      (xy 618.49 138.43))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 19da6d09-c95b-5eda-aac4-1cd8d5b1bb7c))
-  (label "BS3"
-    (at 618.49 138.43 90)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid f0c54d05-2ebe-5fe1-ab76-78459f3f33d4))
-  (wire
-    (pts
-      (xy 618.49 148.59)
-      (xy 618.49 151.13))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid ee5904a8-844a-5c8b-b74f-9e37019a533a))
-  (label "ETH_BS"
-    (at 618.49 151.13 270)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid bea022ca-49f1-5e9f-92cb-50c34a06c46b))
-  (symbol
-    (lib_id "WireNode:R")
-    (at 632.46 115.57 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 95516514-f510-5322-900f-f9f787ad8a59)
-    (property "Reference" "R57"
-      (at 635 114.3 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "75R"
-      (at 635 116.84 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 630.682 115.57 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" "~"
-      (at 632.46 115.57 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid 776b739d-37bc-50ef-a739-53c6d6af7681))
-    (pin "2"
-      (uuid 0cb9f334-00e4-5707-a822-fa01b35a8ac0))
-    (instances
-      (project "wirenode-upper"
-        (path "/58f55d77-2dc8-5684-b894-349f732d9a19"
-          (reference "R57")
-          (unit 1)))))
-  (wire
-    (pts
-      (xy 632.46 111.76)
-      (xy 632.46 109.22))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 28ddb763-8d3c-5442-a345-837ad9c03f6d))
-  (label "POE_SP78"
-    (at 632.46 109.22 90)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid e5967c98-6050-5046-aff3-cce9a1fde057))
-  (wire
-    (pts
-      (xy 632.46 119.38)
-      (xy 632.46 121.92))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid c82caf18-88dc-5ffa-b66e-7a966e7b5006))
-  (label "BS4"
-    (at 632.46 121.92 270)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid fa4e395f-6380-5daf-b58c-d337feda8df0))
-  (symbol
-    (lib_id "WireNode:C")
-    (at 632.46 144.78 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 2408fdcf-acec-5b8d-abb3-33fda6990c81)
-    (property "Reference" "C55"
-      (at 635 143.51 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "10n 100V"
-      (at 635 146.05 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-      (at 633.425 148.59 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" "~"
-      (at 632.46 144.78 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid 376a140f-4b3f-57d0-8803-47ccb8263250))
-    (pin "2"
-      (uuid 512685a9-8c4f-51a3-b9db-8f63e66af4fb))
-    (instances
-      (project "wirenode-upper"
-        (path "/58f55d77-2dc8-5684-b894-349f732d9a19"
-          (reference "C55")
-          (unit 1)))))
-  (wire
-    (pts
-      (xy 632.46 140.97)
-      (xy 632.46 138.43))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid e5806268-4d11-5bfb-9540-9d9cbd36dfb9))
-  (label "BS4"
-    (at 632.46 138.43 90)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid 890d4478-46e6-5708-b525-e9cc27c6e91d))
-  (wire
-    (pts
-      (xy 632.46 148.59)
-      (xy 632.46 151.13))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid ef9db18f-0a29-5253-9620-8fea2d95908d))
-  (label "ETH_BS"
-    (at 632.46 151.13 270)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid faf6ff3b-e828-5890-abe7-4cb706ce7d52))
-  (symbol
-    (lib_id "WireNode:C")
-    (at 655.32 144.78 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 79f943c5-cb10-55e7-a6f6-f070a3c076e8)
-    (property "Reference" "C56"
-      (at 657.86 143.51 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "1n 2kV"
-      (at 657.86 146.05 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
-      (at 656.285 148.59 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" "~"
-      (at 655.32 144.78 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid 5e4655f3-448f-5fc9-9cb1-8ef6ff44936d))
-    (pin "2"
-      (uuid 726754fc-7ada-5331-bfac-c47b4f847069))
-    (instances
-      (project "wirenode-upper"
-        (path "/58f55d77-2dc8-5684-b894-349f732d9a19"
-          (reference "C56")
-          (unit 1)))))
-  (wire
-    (pts
-      (xy 655.32 140.97)
-      (xy 655.32 138.43))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid fedc7cea-82fc-51de-a025-60be415bdc5f))
-  (label "ETH_BS"
-    (at 655.32 138.43 90)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid 0221cb02-a71b-5d9b-8793-e7216c9f561d))
-  (wire
-    (pts
-      (xy 655.32 148.59)
-      (xy 655.32 151.13))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 2c602c58-501f-552e-aba2-a6adda96449e))
-  (symbol
-    (lib_id "WireNode:GND")
-    (at 655.32 151.13 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 88d60897-d750-54ef-b44c-e6e4eaeb3b55)
-    (property "Reference" "#PWR077"
-      (at 655.32 157.48 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Value" "GND"
-      (at 655.32 154.94 0)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Footprint" ""
-      (at 655.32 151.13 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" ""
-      (at 655.32 151.13 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid 9d3c8453-b1cd-520a-a99e-b0a10680e914))
+      (uuid 93bb6fba-80fb-59b5-ae88-ee75284e8163))
     (instances
       (project "wirenode-upper"
         (path "/58f55d77-2dc8-5684-b894-349f732d9a19"
           (reference "#PWR077")
           (unit 1)))))
   (symbol
-    (lib_id "WireNode:Conn_01x04")
-    (at 720.09 129.54 0)
+    (lib_id "WireNode:Conn_01x02")
+    (at 720.09 119.38 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp yes)
-    (uuid 45d020c9-97a0-57ab-8842-343297248c0a)
+    (uuid 7637089c-b537-524d-b150-843491e1590b)
     (property "Reference" "J8"
-      (at 720.09 124.46 0)
+      (at 722.63 118.11 0)
       (effects
         (font
-          (size 1.27 1.27))))
+          (size 1.27 1.27))
+        (justify left)))
     (property "Value" "Zone PoE v2 (NC)"
-      (at 720.09 137.16 0)
+      (at 722.63 120.65 0)
       (effects
         (font
-          (size 1.27 1.27))))
-    (property "Footprint" "WireNode:TestPads_1x04_P1.27mm_SMD"
-      (at 720.09 129.54 0)
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "WireNode:TestPads_1x02_P1.27mm_SMD"
+      (at 720.09 119.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" "~"
-      (at 720.09 129.54 0)
+      (at 720.09 119.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid 8b39fd79-821c-54ca-8417-b6be40fe8fbd))
+      (uuid fc6b2b1e-e0b4-595b-9406-9e130fb63190))
     (pin "2"
-      (uuid 9c18d4d7-b202-55a1-b152-37e23b6d6d05))
-    (pin "3"
-      (uuid 51d8cab9-56b4-56d2-b6bf-39fb0b33925a))
-    (pin "4"
-      (uuid e1c6f61d-f038-5a47-a6be-acbf79ab8951))
+      (uuid 30b0d833-6ea6-5461-8b32-eff43d6e658d))
     (instances
       (project "wirenode-upper"
         (path "/58f55d77-2dc8-5684-b894-349f732d9a19"
@@ -13106,78 +12009,55 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 715.01 127)
-      (xy 712.47 127))
+      (xy 715.01 119.38)
+      (xy 712.47 119.38))
     (stroke
       (width 0)
       (type default))
-    (uuid 6aabfb36-d03d-5609-a2eb-6faa09110558))
-  (label "POE_CT12"
-    (at 712.47 127 180)
+    (uuid d356523e-eb1c-54cc-822c-c6bd14810108))
+  (label "POE_VP"
+    (at 712.47 119.38 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid 1e385cb6-bbf8-5346-a722-1260d93ed6b2))
+    (uuid 1831b6ce-bebc-5bcd-b752-34a3d3b806b0))
   (wire
     (pts
-      (xy 715.01 129.54)
-      (xy 712.47 129.54))
+      (xy 715.01 121.92)
+      (xy 712.47 121.92))
     (stroke
       (width 0)
       (type default))
-    (uuid 1ec415c3-a665-5e88-a757-c4c851774c16))
-  (label "POE_CT36"
-    (at 712.47 129.54 180)
+    (uuid 9a438baa-3d67-564c-ae5e-fb50bac94cf9))
+  (label "POE_VN"
+    (at 712.47 121.92 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid 89c9b0eb-5e75-57eb-a0ac-8b148706e69f))
-  (wire
-    (pts
-      (xy 715.01 132.08)
-      (xy 712.47 132.08))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid f4197442-f101-5d54-9e32-4f15c98a6f85))
-  (label "POE_SP45"
-    (at 712.47 132.08 180)
+    (uuid 690fc3fa-fcbf-590f-a5fe-20721e9bd1f2))
+  (text "Magjack LPJD1155BDNL : transfo 1CT:1CT et terminaison Bob Smith (75 R + 1 nF 2 kV) intégrés."
+    (at 470 155 0)
     (effects
       (font
         (size 1.27 1.27))
-      (justify right bottom))
-    (uuid 5b022985-1c89-5bd2-a945-84985dab9f4d))
-  (wire
-    (pts
-      (xy 715.01 134.62)
-      (xy 712.47 134.62))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 05978a4a-fe00-5a59-a485-459f86bda343))
-  (label "POE_SP78"
-    (at 712.47 134.62 180)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid e463df3d-0b78-507b-9e0d-581d00c11302))
-  (text "Terminaison Bob Smith découplée (10 nF par paire) : compatible avec un PD 802.3af en v2."
+      (justify left bottom))
+    (uuid 9615fd2f-82d4-5548-9845-494212c692c0))
+  (text "Points milieux ligne PW+/PW- (P9/P10) routés vers J8 (zone PD 802.3af non peuplée, v2)."
     (at 470 160 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid 2ef202b8-2bc4-5bad-940b-0b9c036984af))
-  (text "Points milieux ligne et paires libres routés vers J8 (zone PD non peuplée)."
+    (uuid c509d909-51cc-503d-9c43-afc410e3354d))
+  (text "LEDs : polarité 11/13 = anodes d'après la librairie LCSC, à confirmer à réception."
     (at 470 165 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid b85c176d-66c9-5212-9940-3286986ef754))
+    (uuid b8349327-5dd9-51bd-8c67-34d79c72b107))
   (rectangle
     (start 465 185)
     (end 760 265)

@@ -2,8 +2,7 @@ Comment,Designator,Footprint,JLCPCB Part #,Qty,Type,Unit USD (1+),Unit USD (volu
 "PTC entree mSMD050-33V 0,5A hold / 1A trip, 33V",F10,1812,C70112,1,Ext,0.0557,0.0287,sur carte haute (bornier alim J3)
 SMAJ33A TVS entree 33V,D10,SMA,C113966,1,Ext,0.0415,0.0235,crowbar + PTC en inversion ; sur carte haute (bornier alim J3)
 "CH32V317WCU6 MCU RISC-V 144MHz, MAC+PHY 10/100",U1,QFN-68 8x8,C49188393,1,Ext,2.9684,1.9396,
-H1102NLT transfo LAN 10/100 1:1 (centre-taps -> zone PoE),T1,SMD-16P 12.7x9.5,C20623173,1,Ext,0.2222,0.1273,"DEXU, clone H1102NL"
-"RJ45 vertical 180deg avec LED, sans magnetiques",J7,RJ45 THT vertical,C25168874,1,Ext,0.6291,0.385,hauteur a valider vs capot
+"Magjack RJ45 vertical 10/100 PoE (PW+/PW- sortis), LED jaune/verte, Bob Smith integre",J7,RJ45 THT vertical 16x21.7,C49274797,1,Ext,3.6061,3.6061,"LINK-PP LPJD1155BDNL ; prix LCSC 'a partir de', 185 en stock le 08/12/2026 ; hauteur a valider vs capot"
 "Quartz 8MHz 20pF +/-10ppm 5032 (HSE, comme nanoCH32V317)",Y1,SMD5032-2P,C115962,1,Basic,0.2472,0.1395,"DS: HSE 3-25MHz, typ 8MHz, tol <=40ppm"
 W25Q16JVSNIQ flash SPI 16Mbit (OTA A/B + assets web),U2,SOIC-8,C2456211,1,Ext,1.1173,0.657,
 24AA02E48T-I/OT EEPROM EUI-48,U3,SOT-23-5,C38987,1,Ext,0.5767,0.3244,
@@ -11,11 +10,11 @@ W25Q16JVSNIQ flash SPI 16Mbit (OTA A/B + assets web),U2,SOIC-8,C2456211,1,Ext,1.
 PSM712 TVS RS485 -7/+12V,D1,SOT-23,C32677,1,Basic,0.3395,0.1816,
 "ME6211C33M5G LDO 3,3V 500mA",U5,SOT-23-5,C82942,1,Ext,0.0541,0.0312,
 B5819W Schottky 40V 1A (OR-ing 5V_EXT / VBUS),"D2,D3",SOD-123,C8598,2,Basic,0.0236,0.0131,
-USB-C 16P femelle SMD (dev/flash/console),J2,USB-C 16P,C5178539,1,Ext,0.0752,0.0438,
+USB-C 16P femelle verticale SMD H10 (dev/flash/console),J2,USB-C 16P vertical,C49261569,1,Ext,0.2006,0.2006,Hanxia HX-TYPE-C 16P 180 LT H10.0
 SRV05-4 ESD 4 voies (1-Wire DQ + 3V3),D4,SOT-23-6,C13612,1,Ext,0.1562,0.0834,
 PTC 50mA/60V sortie 3V3 1-Wire,F1,1206,C20797,1,Ext,0.0748,0.0382,
 "Bouton tactile 5,1x5,1",SW1,SMD-4P,C318884,1,Basic,0.0197,0.0111,
 "LED 0603 (etat, link, 4 entrees, 2 sorties)","D5-D9,D13-D15",0603,(basic 0603),8,Basic,0.008,0.004,estimation
 "Barrette femelle 2x6 2,54 hauteur 8,5mm",J6,THT 2x6,C2897407,1,Ext,0.2581,0.1688,
 "Ferrite 600R@100MHz 0603 (VDDA, VDD_ETH)","FB1,FB2",0603,(basic),2,Basic,0.01,0.005,estimation
-Passifs 0402/0603 (~60 R/C) + Bob-Smith 4x 75R/10nF 100V + 1nF 2kV,-,0402/1206,(basic),1,Basic,0.25,0.12,estimation
+Passifs 0402/0603 (~60 R/C),-,0402/0603,(basic),1,Basic,0.25,0.12,estimation
