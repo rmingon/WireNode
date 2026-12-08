@@ -47,15 +47,19 @@ def prepare(name, bd, pro):
     """Classes de nets et, en 4 couches, plan GND plein sur In1 (déclaré avant l'export DSN :
     Freerouting relie la masse par vias) ; In2 reste une couche signal (+3V3 routé)."""
     pcbgen.apply_netclasses(bd, pro)
-    if bd.GetCopperLayerCount() == 4:
+    n = bd.GetCopperLayerCount()
+    if n >= 4:
         pb = pcbgen.Board.__new__(pcbgen.Board)
         pb.bd = bd
         e = bd.GetBoardEdgesBoundingBox()
         pb.edge = (e.GetLeft() / 1e6, e.GetTop() / 1e6, e.GetRight() / 1e6, e.GetBottom() / 1e6)
         pb.netinfo = {"GND": bd.GetNetsByName()["GND"]}
-        pb.zone("GND", pcbnew.In1_Cu)
-        bd.SetLayerType(pcbnew.In1_Cu, pcbnew.LT_POWER)
-        bd.SetLayerType(pcbnew.In2_Cu, pcbnew.LT_SIGNAL)
+        planes = [pcbnew.In1_Cu] + ([pcbnew.In4_Cu] if n == 6 else [])
+        for l in planes:
+            pb.zone("GND", l)
+            bd.SetLayerType(l, pcbnew.LT_POWER)
+        for l in ([pcbnew.In2_Cu] if n == 4 else [pcbnew.In2_Cu, pcbnew.In3_Cu]):
+            bd.SetLayerType(l, pcbnew.LT_SIGNAL)
 
 
 def finish(name, bd=None):
@@ -75,8 +79,8 @@ def finish(name, bd=None):
     zb.netinfo = {"GND": bd.GetNetsByName()["GND"]}
     for l in [pcbnew.F_Cu, pcbnew.B_Cu]:
         zb.zone("GND", l)
-    if bd.GetCopperLayerCount() == 4:
-        zb.zone("GND", pcbnew.In2_Cu)          # remplissage masse des vides de In2
+    for l in {4: [pcbnew.In2_Cu], 6: [pcbnew.In2_Cu, pcbnew.In3_Cu]}.get(bd.GetCopperLayerCount(), []):
+        zb.zone("GND", l)                      # remplissage masse des vides des couches signal internes
     for k in KEEPOUTS.get(name, []):
         zb.keepout_pour(*k)
     zb.fill()

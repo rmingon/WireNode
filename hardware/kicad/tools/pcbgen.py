@@ -50,7 +50,7 @@ class Board:
         if layers != self.bd.GetCopperLayerCount():
             self.bd.SetCopperLayerCount(layers)
             ls = self.bd.GetEnabledLayers()
-            for l in (pcbnew.In1_Cu, pcbnew.In2_Cu)[:layers - 2]:
+            for l in (pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.In3_Cu, pcbnew.In4_Cu)[:layers - 2]:
                 ls.AddLayer(l)
             self.bd.SetEnabledLayers(ls)
             self.bd.SetVisibleLayers(ls)
@@ -249,7 +249,8 @@ class Board:
         z.SetDoNotAllowFootprints(False)
         ls = pcbnew.LSET()
         for l in layers:
-            ls.AddLayer({"F": pcbnew.F_Cu, "B": pcbnew.B_Cu, "1": pcbnew.In1_Cu, "2": pcbnew.In2_Cu}[l])
+            ls.AddLayer({"F": pcbnew.F_Cu, "B": pcbnew.B_Cu, "1": pcbnew.In1_Cu, "2": pcbnew.In2_Cu,
+                        "3": pcbnew.In3_Cu, "4": pcbnew.In4_Cu}[l])
         z.SetLayerSet(ls)
         o = z.Outline(); o.NewOutline()
         for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):

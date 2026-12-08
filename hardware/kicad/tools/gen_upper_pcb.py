@@ -1,10 +1,10 @@
-"""Placement de la carte haute WireNode v1 (4 couches : F, In1 GND, In2 +3V3, B)."""
+"""Placement de la carte haute WireNode v1 (4 couches par défaut, LAYERS=6 pour 6 couches)."""
 import sys
 import pcbgen
 
 X0, X1 = 78.1, 121.9          # entre les deux borniers
 def build(netfile):
-    b = pcbgen.Board("upper", netfile, layers=4)
+    b = pcbgen.Board("upper", netfile, layers=int(__import__("os").environ.get("LAYERS", "4")))
     # RJ45 vertical côté J3, broches signal vers le transformateur
     b.place("J7", 86.9, 100.0, 90)
     # transformateur : côté ligne (9-16) vers le RJ45, côté puce (1-8) vers +x
