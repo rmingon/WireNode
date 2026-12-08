@@ -43,6 +43,16 @@ def known_codes(name):
                 k[d] = code
     return k
 
+def dnp_refs(sch):
+    """Références marquées DNP dans le schéma (le netlist de kicad-cli 7 ne le transmet pas)."""
+    s = open(sch, encoding="utf-8").read()
+    out = set()
+    for blk in s.split("\n  (symbol\n")[1:]:
+        m = re.search(r'\(property "Reference" "([^"]+)"', blk)
+        if m and "(dnp yes)" in blk[:blk.find("(property")]:
+            out.add(m.group(1))
+    return out
+
 def natkey(r):
     m = re.match(r"([A-Z]+)(\d+)", r)
     return (m.group(1), int(m.group(2))) if m else (r, 0)
@@ -68,11 +78,12 @@ def main(name):
         for f in sorted(os.listdir(g)):
             z.write(os.path.join(g, f), f)
     codes = known_codes(name)
+    dnp = dnp_refs(os.path.join(d, "wirenode-%s.kicad_sch" % name))
     groups, cpl, manque = {}, [], []
     for fp in bd.GetFootprints():
         ref = fp.GetReference()
         attr = fp.GetAttributes()
-        if SKIP.match(ref) or attr & pcbnew.FP_EXCLUDE_FROM_BOM or attr & pcbnew.FP_BOARD_ONLY:
+        if ref in dnp or SKIP.match(ref) or attr & pcbnew.FP_EXCLUDE_FROM_BOM or attr & pcbnew.FP_BOARD_ONLY:
             continue
         val = fp.GetValue()
         fpn = fp.GetFPID().GetLibItemName().wx_str()
@@ -94,6 +105,7 @@ def main(name):
         w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
         for row in sorted(cpl, key=lambda r: natkey(r[0])):
             w.writerow(row)
+    print("DNP exclus :", sorted(dnp, key=natkey))
     print(name, "gerbers:", len(os.listdir(g)), "bom lignes:", len(groups), "cpl:", len(cpl), "sans LCSC:", manque)
 
 if __name__ == "__main__":

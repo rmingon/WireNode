@@ -82,3 +82,22 @@ Vue de dessus de la carte basse. La broche 12 est retirée sur le mâle et l'alv
 5. **USB-C C5178539** (Hanxia 16P) : même plan de pastilles que le HRO TYPE-C-31-M-12 (8,65 / 5,78), donc empreinte KiCad HRO conservée.
 
 Restent ouverts : l'empreinte TS-1187A (TL3342 en attendant) et les condensateurs du quartz (30 pF, à ajuster).
+
+## PCB (08/12/2026)
+
+Gabarit mécanique : `hardware/mechanical` (contour, borniers ML254-5-V-L, header J5/J6). Largeur provisoire **20 mm**, à reprendre après mesure d'un CEM22-H. Règles JLCPCB dans chaque `.kicad_pro` : isolement 0,15 mm, piste 0,15 mm min, via 0,6/0,3 mm, 0,3 mm au bord. Classes : `Power` (piste 0,5 mm, via 0,8/0,4) et, sur la carte basse, `Iso` (1 mm d'isolement côté terrain des optos).
+
+| Carte | Couches | État | DRC kicad-cli 9 |
+|---|---|---|---|
+| Basse | 2 (1,0 mm) | placée, routée 100 %, plans GND F/B, pas de coulée côté terrain des optos | 0 erreur électrique, 0 non connecté, parité OK |
+| Haute | 4 : F / In1 GND plein / In2 signaux + 3V3 + remplissage GND / B | placée (98 pièces), **à router à la main** | 176 liaisons non routées (normal) |
+
+Placement de la carte haute : RJ45 J7 côté J3, transformateur T1 au-dessus du MCU U1 (U1 en face dessous, broches MDI vers T1), bouton et LEDs sur la bande supérieure, USB-C J2 vers le bord (débord ~1 mm à valider), protection d'entrée F10/D10 en dessous entre les ergots du RJ45, flash U2 et RS485 U4 en dessous au-dessus de J6. La face dessous est aussi utilisée sous les corps de borniers (seules leurs pastilles gênent). Freerouting n'aboutit pas (≈ 50 liaisons restantes en 4 comme en 6 couches) : la densité, pas le nombre de couches, bloque.
+
+Écarts DRC connus : `lib_footprint_mismatch` (librairies KiCad 9 contre 7) ; parité « Do not populate » sur J8, J9, R61, R62 et « Exclude from BOM » sur JP1/JP2 (le format KiCad 7 n'a pas l'attribut DNP d'empreinte). `fab.py` lit le DNP dans le schéma et exclut ces pièces du BOM et du CPL.
+
+### Outillage (`tools/`)
+
+- `make_pcb.py <lower|upper>` : netlist (kicad-cli 7), placement `gen_<carte>_pcb.py`, export DSN, Freerouting 2.6 (Java 25 en conteneur, réseau coupé), import SES, plans de masse, DRC. `make_pcb.py <carte> finish` réimporte un SES existant. **Écrase le PCB** : ne plus le lancer sur une carte routée à la main.
+- `fab.py <lower|upper>` : `<carte>/fab/` avec Gerbers + perçage (zip), `*-bom-jlc.csv` (Comment, Designator, Footprint, JLCPCB Part #) et `*-cpl-jlc.csv` (Designator, Mid X, Mid Y, Layer, Rotation). Non assemblés par JLC : borniers Euroclamp, J8/J9, cavaliers JP1/JP2 et pièces DNP. Rotations CPL brutes KiCad : à contrôler dans l'aperçu JLC.
+- Restent sans réf. LCSC : R30 (115k 1 %) et R31 (22k1 1 %) du diviseur du buck. LEDs : toutes vertes 0603 C72043 en attendant le choix des couleurs.
