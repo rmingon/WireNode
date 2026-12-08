@@ -170,7 +170,7 @@ def build(path):
     s.comp("R43", "Device:R", "5k1", (110, 255), {"1": "USB_CC2", "2": "GND"}, fp=FP_R0402)
     s.comp("J9", "Connector_Generic:Conn_01x06", "Debug (WCH-LinkE)", (170, 255),
            {"1": "+3V3", "2": "SWDIO", "3": "SWCLK", "4": "DBG_TX", "5": "DBG_RX", "6": "GND"},
-           fp="Connector_PinHeader_1.27mm:PinHeader_1x06_P1.27mm_Vertical", dnp=True)
+           fp="WireNode:TestPads_1x06_P1.27mm_SMD", dnp=True)
     s.text("USB-C interne : pas d'ESD (connecteur non accessible boîtier fermé).", (20, 315))
     s.text("J9 non peuplé : pastilles pour pogo / WCH-LinkE.", (130, 290))
 
@@ -219,7 +219,7 @@ def build(path):
     s.comp("C56", "Device:C", "1n 2kV", (655, 145), {"1": "ETH_BS", "2": "GND"}, fp=FP_C1206)
     s.comp("J8", "Connector_Generic:Conn_01x04", "Zone PoE v2 (NC)", (720, 130),
            {"1": "POE_CT12", "2": "POE_CT36", "3": "POE_SP45", "4": "POE_SP78"},
-           fp="Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical", dnp=True)
+           fp="WireNode:TestPads_1x04_P1.27mm_SMD", dnp=True)
     s.text("Terminaison Bob Smith découplée (10 nF par paire) : compatible avec un PD 802.3af en v2.", (470, 160))
     s.text("Points milieux ligne et paires libres routés vers J8 (zone PD non peuplée).", (470, 165))
 
