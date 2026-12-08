@@ -5,8 +5,9 @@ MQTT Discovery pour Home Assistant, page web de configuration, OTA avec
 retour arrière, bouton. Modbus RTU, comptage d'impulsions et 1-Wire sont des
 stubs dont l'interface est posée.
 
-> Le matériel n'existe pas encore : **tout le brochage est dans
-> `board/pins_wirenode_v1_proto.h`** et nulle part ailleurs. Il suivra le schéma.
+> **Tout le brochage est dans `board/pins_wirenode_v1_proto.h`** et nulle part
+> ailleurs. Il est aligné sur les schémas v1 (`hardware/kicad/README.md`,
+> « Affectation des broches »). Le matériel n'est pas encore fabriqué.
 
 ## Choix techniques
 
@@ -18,7 +19,7 @@ stubs dont l'interface est posée.
 | SDK | StdPeriph WCH (`openwch/ch32v307`, révision figée) | Seul SDK officiel couvrant le V317. Récupéré au build par `scripts/fetch_deps.sh`, **pas copié dans le dépôt** : sa licence (« used for microcontroller manufactured by WCH ») n'est pas OSI. |
 | Pile TCP/IP | **lwIP 2.2.1** (NO_SYS, API raw) | Voir ci-dessous. |
 | RTOS | Aucun : boucle coopérative | Suffisant pour la v1, RAM préservée. |
-| Horloge | HSE 8 MHz → SYSCLK 96 MHz | Le PHY exige HSE 8 MHz (PLL3 ×12,5 = 100 MHz). 96 MHz comme les exemples Ethernet WCH : MDC = 96/42 = 2,3 MHz (< 2,5 MHz). |
+| Horloge | HSE 8 MHz → **SYSCLK 144 MHz** (HCLK 144, APB2 144, APB1 72) | Requis pour l'Ethernet du V317. Le PHY exige HSE 8 MHz (PLL3 ×12,5 = 100 MHz). MDC = 144/62 = 2,3 MHz (< 2,5 MHz). Flash SPI à 18 MHz. Effacement/programmation de la flash interne avec HCLK/2 (règle WCH > 120 MHz). |
 
 ### lwIP plutôt que WCHNET
 
@@ -162,3 +163,6 @@ Autre carte / brochage : `-DWIRENODE_BOARD=<nom>` → `board/pins_<nom>.h`.
   d'inversion de polarité P/N (`WCHNET_AccelerateLink`) non reprise ici.
 - Temps d'effacement de la W25Q16 pendant l'upload (bloquant, watchdog nourri).
 - Octets utilisateur SRAM_CODE_MODE réellement à 256K/64K.
+- Diviseur MDC /62 (CR = 001) : absent du SDK, codage Synopsys à confirmer dans le RM.
+- I2C1 avec PCLK1 = 72 MHz : le SDK plafonne le champ FREQ à 60 MHz. À vérifier
+  dans le RM ; sinon passer APB1 à /4 (36 MHz).
