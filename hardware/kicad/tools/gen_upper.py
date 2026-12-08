@@ -52,8 +52,8 @@ make_ic("RJ45_8P8C_LED", "J", value="RJ45 vertical LED",
               ("4", "4", PS), ("5", "5", PS), ("7", "7", PS), ("8", "8", PS)],
         right=[("9", "LED1_A", PS), ("10", "LED1_K", PS), ("11", "LED2_A", PS), ("12", "LED2_K", PS), None,
                ("SH", "SHIELD", PS)],
-        footprint="WireNode:RJ45_Vertical_Envelope",
-        description="RJ45 vertical (top-entry) 8P8C sans magnétiques, 2 LED. Brochage LED à vérifier (C25168874)")
+        footprint="WireNode:RJ45_Hanxia_5216-LED_Vertical",
+        description="RJ45 vertical (top-entry) 8P8C sans magnétiques, LED1 jaune (gauche), LED2 verte (droite)")
 
 make_ic("ME6211C33M5G", "U", value="ME6211C33M5G",
         left=[("1", "VIN", PI), ("3", "CE", IN)], right=[("5", "VOUT", PO), ("4", "NC", "no_connect")],
@@ -75,7 +75,7 @@ def build(path):
               paper="A1", comments=(
                   "Bornes carte haute : J3 = V+, GND, RS485 A, RS485 B ; J4 = GND (RS485), 1W 3V3, 1W DQ, GND",
                   "VIN_P (protégé PTC + TVS) descend vers la carte basse ; +5V_HDR remonte du buck",
-                  "Points à valider : terminaisons PHY (EVT WCH), brochage LED du RJ45, empreinte J7"))
+                  "RJ45 HX-RJ45 180 5216 (C25168874) : LED1 jaune, LED2 verte ; USB-C hanxia C5178539 = empreinte HRO TYPE-C-31-M-12"))
 
     # ================================================= alimentation
     s.box("Entrée 9-30 V (bornier J3) + protections, OR-ing 5 V, LDO 3,3 V", 15, 15, 235, 115)
@@ -199,17 +199,15 @@ def build(path):
             "4": None, "5": None, "16": "ETH_TX+", "15": "POE_CT12", "14": "ETH_TX-",
             "11": "ETH_RX+", "10": "POE_CT36", "9": "ETH_RX-", "13": None, "12": None},
            fp="Transformer_SMD:Transformer_Pulse_H1100NL", lcsc="C20623173")
-    s.comp("C50", "Device:C", "100n", (485, 115), {"1": "ETH_TCT", "2": "GND"}, fp=FP_C0402)
-    s.comp("C51", "Device:C", "100n", (495, 115), {"1": "ETH_RCT", "2": "GND"}, fp=FP_C0402)
-    s.comp("R50", "Device:R", "0R", (510, 115), {"1": "+3V3_ETH", "2": "ETH_TCT"}, fp=FP_R0402, dnp=True)
-    s.comp("R51", "Device:R", "0R", (520, 115), {"1": "+3V3_ETH", "2": "ETH_RCT"}, fp=FP_R0402, dnp=True)
-    s.text("Points milieux côté PHY : 100 nF à la masse. R50/R51 (NC) si le PHY WCH demande", (470, 140))
-    s.text("une polarisation 3V3 (driver en mode courant) : à valider sur l'EVT CH32V317.", (470, 145))
+    s.comp("C50", "Device:C", "1u", (490, 115), {"1": "ETH_TCT", "2": "GND"}, fp=FP_C0402)
+    s.comp("C51", "Device:C", "1u", (505, 115), {"1": "ETH_RCT", "2": "GND"}, fp=FP_C0402)
+    s.text("Points milieux côté PHY : chacun à la masse par 1 µF, sans alimentation ni 49,9 R", (470, 140))
+    s.text("(PHY WCH en mode tension, terminaison 50 R interne : note d'application CH182, même famille).", (470, 145))
     s.comp("J7", "WireNode:RJ45_8P8C_LED", "RJ45 vertical LED", (700, 70),
            {"1": "ETH_TX+", "2": "ETH_TX-", "3": "ETH_RX+", "6": "ETH_RX-", "4": "POE_SP45", "5": "POE_SP45",
             "7": "POE_SP78", "8": "POE_SP78", "9": "RJ_LED1_A", "10": "ETH_LED0", "11": "RJ_LED2_A",
             "12": "ETH_LED1", "SH": "GND"},
-           fp="WireNode:RJ45_Vertical_Envelope", lcsc="C25168874")
+           fp="WireNode:RJ45_Hanxia_5216-LED_Vertical", lcsc="C25168874")
     s.comp("R52", "Device:R", "1k", (745, 45), {"1": "+3V3", "2": "RJ_LED1_A"}, fp=FP_R0402)
     s.comp("R53", "Device:R", "1k", (755, 45), {"1": "+3V3", "2": "RJ_LED2_A"}, fp=FP_R0402)
     # Bob Smith compatible PoE : 75R + 10 nF par paire, 1 nF 2 kV commun

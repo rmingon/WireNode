@@ -49,8 +49,8 @@ def build(path):
            {"5": "VIN", "4": "EN", "2": "GND", "1": "CB", "6": "SW", "3": "FB"},
            fp="Package_TO_SOT_SMD:SOT-23-6", lcsc="C21260865")
     s.comp("C14", "Device:C", "100n 16V", (255, 35), {"1": "CB", "2": "SW"}, rot=90, fp=FP_C0603)
-    s.comp("L10", "Device:L", "22u 1A", (255, 50), {"1": "SW", "2": "+5V"}, rot=90,
-           fp="Inductor_SMD:L_Sunlord_SWPA4030S", lcsc="C83472")
+    s.comp("L10", "Device:L", "47u SWPA4030S470MT", (255, 50), {"1": "SW", "2": "+5V"}, rot=90,
+           fp="Inductor_SMD:L_Sunlord_SWPA4030S", lcsc="C54731")
     s.comp("R30", "Device:R", "115k 1%", (268, 64), {"1": "+5V", "2": "FB"}, fp=FP_R0603)
     s.comp("R31", "Device:R", "22k1 1%", (268, 84), {"1": "FB", "2": "GND"}, fp=FP_R0603)
     s.comp("C12", "Device:C", "22u 10V", (278, 50), {"1": "+5V", "2": "GND"}, fp=FP_C0805)

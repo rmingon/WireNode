@@ -73,11 +73,12 @@ Vue de dessus de la carte basse. La broche 12 est retirée sur le mâle et l'alv
 - Ajout de 2 ferrites 0603 (FB1, FB2) et de la terminaison Bob Smith découplée (4 × 75 Ω + 10 nF 100 V, 1 nF 2 kV). Elle reste compatible avec un PD PoE en v2 : un Bob Smith classique (75 Ω vers un nœud commun) court-circuiterait la tension PoE entre les paires.
 - Repères alignés sur les gabarits PCB : header J5 (bas) / J6 (haut), RJ45 J7.
 
-## Points à valider avant routage
+## Points de schéma tranchés (08/12/2026)
 
-1. **Terminaison du PHY du CH32V317.** Les points milieux côté puce sont découplés à la masse (100 nF). R50/R51 (0 Ω, NC) permettent de les polariser à 3V3 si le PHY a un driver en mode courant. À vérifier sur le schéma de l'EVT WCH. La datasheet V3.6 n'en dit rien.
-2. **Brochage des LEDs du RJ45 C25168874** (anode/cathode, pins 9-12) et polarité des sorties LED0/LED1 du PHY. Le câblage actuel suppose des sorties actives à l'état bas. Il manque aussi l'empreinte réelle : `RJ45_Vertical_Envelope` n'est qu'une enveloppe.
-3. **Pad exposé du QFN-68.** L'empreinte KiCad EP 5,2 × 5,2 est à confirmer sur le dessin du boîtier WCH.
-4. **Empreinte du bouton** : TL3342 (5,2 × 5,2) en attendant celle du TS-1187A.
-5. **Condensateurs du quartz** : 30 pF calculés pour CL = 20 pF, à ajuster à la mise au point.
-6. **Inductance du buck** : 22 µH (BOM) avec un courant de sortie réel d'environ 0,2 A. La datasheet TI donne environ 55 µH pour 0,6 A à 400 kHz. Ça suffit pour la charge actuelle, mais le ripple est élevé sous 30 V (≈ 0,47 A crête-crête).
+1. **Points milieux du PHY** : chacun à la masse par 1 µF, sans alimentation ni 49,9 Ω. Le PHY WCH fonctionne en mode tension avec une terminaison 50 Ω interne. Source : note d'application du CH182 (PHY 10/100 WCH de la même famille) : « 中心抽头分别通过电容接地，不要接任何电源 ». R50/R51 sont supprimées. À confirmer sur l'EVT CH32V317 si WCH le publie.
+2. **RJ45 C25168874** (Hanxia HX-RJ45 180 5216-1x1 LED) : empreinte `WireNode:RJ45_Hanxia_5216-LED_Vertical`, dessinée d'après le plan constructeur 5216-LED-SC. LED1 jaune à gauche (9 = A, 10 = K), LED2 verte à droite (11 = A, 12 = K). Hauteur 16,65 mm, sous les 19 mm disponibles. La position du corps par rapport aux trous est approximative.
+3. **Pad exposé du QFN-68** : le plan WCH donne 6,2 (+0,3/−1,2) mm. Le pad de 5,2 × 5,2 de l'empreinte KiCad est donc conservé.
+4. **Inductance du buck** : passage à 47 µH SWPA4030S470MT (C54731, même boîtier 4 × 4). Ripple ≈ 0,22 A crête-crête sous 30 V.
+5. **USB-C C5178539** (Hanxia 16P) : même plan de pastilles que le HRO TYPE-C-31-M-12 (8,65 / 5,78), donc empreinte KiCad HRO conservée.
+
+Restent ouverts : l'empreinte TS-1187A (TL3342 en attendant) et les condensateurs du quartz (30 pF, à ajuster).

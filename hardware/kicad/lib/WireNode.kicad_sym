@@ -3735,7 +3735,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "WireNode:RJ45_Vertical_Envelope"
+    (property "Footprint" "WireNode:RJ45_Hanxia_5216-LED_Vertical"
       (at 0 0 0)
       (effects
         (font
@@ -3745,7 +3745,7 @@
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "ki_description" "RJ45 vertical (top-entry) 8P8C sans magnétiques, 2 LED. Brochage LED à vérifier (C25168874)"
+    (property "ki_description" "RJ45 vertical (top-entry) 8P8C sans magnétiques, LED1 jaune (gauche), LED2 verte (droite)"
       (at 0 0 0)
       (effects
         (font

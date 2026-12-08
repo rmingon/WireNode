@@ -10,7 +10,7 @@
     (company "WireNode — open hardware")
     (comment 1 "Bornes carte haute : J3 = V+, GND, RS485 A, RS485 B ; J4 = GND (RS485), 1W 3V3, 1W DQ, GND")
     (comment 2 "VIN_P (protégé PTC + TVS) descend vers la carte basse ; +5V_HDR remonte du buck")
-    (comment 3 "Points à valider : terminaisons PHY (EVT WCH), brochage LED du RJ45, empreinte J7"))
+    (comment 3 "RJ45 HX-RJ45 180 5216 (C25168874) : LED1 jaune, LED2 verte ; USB-C hanxia C5178539 = empreinte HRO TYPE-C-31-M-12"))
   (lib_symbols
     (symbol "WireNode:+3V3"
       (power)
@@ -2914,7 +2914,7 @@
           (font
             (size 1.27 1.27))
           (justify left)))
-      (property "Footprint" "WireNode:RJ45_Vertical_Envelope"
+      (property "Footprint" "WireNode:RJ45_Hanxia_5216-LED_Vertical"
         (at 0 0 0)
         (effects
           (font
@@ -2924,7 +2924,7 @@
         (effects
           (font
             (size 1.27 1.27)) hide))
-      (property "ki_description" "RJ45 vertical (top-entry) 8P8C sans magnétiques, 2 LED. Brochage LED à vérifier (C25168874)"
+      (property "ki_description" "RJ45 vertical (top-entry) 8P8C sans magnétiques, LED1 jaune (gauche), LED2 verte (droite)"
         (at 0 0 0)
         (effects
           (font
@@ -11725,31 +11725,31 @@
     (uuid 794dfdfe-06a4-5211-8c29-4f94685b184b))
   (symbol
     (lib_id "WireNode:C")
-    (at 485.14 115.57 0)
+    (at 490.22 115.57 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid 2d8f361d-bb3a-506d-8974-59006e2a4088)
     (property "Reference" "C50"
-      (at 487.68 114.3 0)
+      (at 492.76 114.3 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Value" "100n"
-      (at 487.68 116.84 0)
+    (property "Value" "1u"
+      (at 492.76 116.84 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-      (at 486.105 119.38 0)
+      (at 491.185 119.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" "~"
-      (at 485.14 115.57 0)
+      (at 490.22 115.57 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -11764,52 +11764,52 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 485.14 111.76)
-      (xy 485.14 109.22))
+      (xy 490.22 111.76)
+      (xy 490.22 109.22))
     (stroke
       (width 0)
       (type default))
-    (uuid ebd3240f-064a-5445-8644-7d31f4b1cdc8))
+    (uuid 880cdd75-90a2-570f-9c65-e237c00c48c0))
   (label "ETH_TCT"
-    (at 485.14 109.22 90)
+    (at 490.22 109.22 90)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid e3df05da-2474-52f5-9d2c-342038128b09))
+    (uuid b7265cb9-823c-5b50-a92b-272fbee95d98))
   (wire
     (pts
-      (xy 485.14 119.38)
-      (xy 485.14 121.92))
+      (xy 490.22 119.38)
+      (xy 490.22 121.92))
     (stroke
       (width 0)
       (type default))
-    (uuid 0bd97693-9fe6-56ae-8868-7c92039866c9))
+    (uuid 68648c95-ea70-57fe-acd8-1632f7a1ea28))
   (symbol
     (lib_id "WireNode:GND")
-    (at 485.14 121.92 0)
+    (at 490.22 121.92 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid 85f45b2b-6db1-561d-a7ba-277399517b84)
     (property "Reference" "#PWR072"
-      (at 485.14 128.27 0)
+      (at 490.22 128.27 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Value" "GND"
-      (at 485.14 125.73 0)
+      (at 490.22 125.73 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 485.14 121.92 0)
+      (at 490.22 121.92 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 485.14 121.92 0)
+      (at 490.22 121.92 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -11822,31 +11822,31 @@
           (unit 1)))))
   (symbol
     (lib_id "WireNode:C")
-    (at 495.3 115.57 0)
+    (at 505.46 115.57 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid 6ecfa18a-1665-502b-8580-9f0f0dbb8652)
     (property "Reference" "C51"
-      (at 497.84 114.3 0)
+      (at 508 114.3 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Value" "100n"
-      (at 497.84 116.84 0)
+    (property "Value" "1u"
+      (at 508 116.84 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-      (at 496.265 119.38 0)
+      (at 506.425 119.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" "~"
-      (at 495.3 115.57 0)
+      (at 505.46 115.57 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -11861,52 +11861,52 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 495.3 111.76)
-      (xy 495.3 109.22))
+      (xy 505.46 111.76)
+      (xy 505.46 109.22))
     (stroke
       (width 0)
       (type default))
-    (uuid b14f8744-ab77-586a-8293-75ebb966b10d))
+    (uuid 73016fd8-7cff-5522-b86d-4326c231f537))
   (label "ETH_RCT"
-    (at 495.3 109.22 90)
+    (at 505.46 109.22 90)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid 30987421-9247-5f60-ba23-4a4016fd995d))
+    (uuid 3cfeb16a-f3f0-5af2-b1a9-f803258d096e))
   (wire
     (pts
-      (xy 495.3 119.38)
-      (xy 495.3 121.92))
+      (xy 505.46 119.38)
+      (xy 505.46 121.92))
     (stroke
       (width 0)
       (type default))
-    (uuid 7c4295c2-b53c-5e62-a05e-de7e05542292))
+    (uuid 7a8b88ac-22e5-53f8-b597-f1f01818f6ed))
   (symbol
     (lib_id "WireNode:GND")
-    (at 495.3 121.92 0)
+    (at 505.46 121.92 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid 4d864b85-4c46-54e8-8f0d-4164c2bf11d0)
     (property "Reference" "#PWR073"
-      (at 495.3 128.27 0)
+      (at 505.46 128.27 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Value" "GND"
-      (at 495.3 125.73 0)
+      (at 505.46 125.73 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 495.3 121.92 0)
+      (at 505.46 121.92 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 495.3 121.92 0)
+      (at 505.46 121.92 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -11917,158 +11917,20 @@
         (path "/58f55d77-2dc8-5684-b894-349f732d9a19"
           (reference "#PWR073")
           (unit 1)))))
-  (symbol
-    (lib_id "WireNode:R")
-    (at 510.54 115.57 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp yes)
-    (uuid faf1a6db-5655-5632-97f8-5c8e8f1cc2d9)
-    (property "Reference" "R50"
-      (at 513.08 114.3 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "0R"
-      (at 513.08 116.84 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-      (at 508.762 115.57 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" "~"
-      (at 510.54 115.57 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid 4e26a59b-d371-5213-812d-1ce2543c364e))
-    (pin "2"
-      (uuid 1bff260f-a09d-502b-8599-030944ccacc4))
-    (instances
-      (project "wirenode-upper"
-        (path "/58f55d77-2dc8-5684-b894-349f732d9a19"
-          (reference "R50")
-          (unit 1)))))
-  (wire
-    (pts
-      (xy 510.54 111.76)
-      (xy 510.54 109.22))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid d8866a9c-f297-52a4-9f77-32006706af13))
-  (label "+3V3_ETH"
-    (at 510.54 109.22 90)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid 81dabb18-76a2-5677-8b1b-0dac09a548c5))
-  (wire
-    (pts
-      (xy 510.54 119.38)
-      (xy 510.54 121.92))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 462b33fc-e1f5-50a0-b4b2-cad9e0779e8d))
-  (label "ETH_TCT"
-    (at 510.54 121.92 270)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid 120024ad-1e6a-51b3-835c-7dc58b23c8ea))
-  (symbol
-    (lib_id "WireNode:R")
-    (at 519.43 115.57 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp yes)
-    (uuid 537b8d4f-b3da-56cd-8dc0-ca289fc624b4)
-    (property "Reference" "R51"
-      (at 521.97 114.3 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "0R"
-      (at 521.97 116.84 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-      (at 517.652 115.57 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" "~"
-      (at 519.43 115.57 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid 5e2d21a0-0726-579a-b508-0a0ae99e8737))
-    (pin "2"
-      (uuid d9b0f467-5a47-5384-8190-2d86f549d976))
-    (instances
-      (project "wirenode-upper"
-        (path "/58f55d77-2dc8-5684-b894-349f732d9a19"
-          (reference "R51")
-          (unit 1)))))
-  (wire
-    (pts
-      (xy 519.43 111.76)
-      (xy 519.43 109.22))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 1eb8336e-4645-5225-9774-c732cfae5a0e))
-  (label "+3V3_ETH"
-    (at 519.43 109.22 90)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid eb4981f7-5ddd-5132-b176-2823f4a2bb50))
-  (wire
-    (pts
-      (xy 519.43 119.38)
-      (xy 519.43 121.92))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid ac91d4ca-3a42-5480-9673-6831909dc02c))
-  (label "ETH_RCT"
-    (at 519.43 121.92 270)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid 3f8ae0b1-c170-5eef-8155-662c6eb2c9a0))
-  (text "Points milieux côté PHY : 100 nF à la masse. R50/R51 (NC) si le PHY WCH demande"
+  (text "Points milieux côté PHY : chacun à la masse par 1 µF, sans alimentation ni 49,9 R"
     (at 470 140 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid 92477dfa-6961-51d0-b2dd-facfb6db199d))
-  (text "une polarisation 3V3 (driver en mode courant) : à valider sur l'EVT CH32V317."
+    (uuid 7d8b3edf-9f27-5e39-a7c3-af79158c5a3b))
+  (text "(PHY WCH en mode tension, terminaison 50 R interne : note d'application CH182, même famille)."
     (at 470 145 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid 512edbee-ded1-5b0c-a364-ad7100e499cb))
+    (uuid d8dd84db-5528-562a-883f-d43164c93065))
   (symbol
     (lib_id "WireNode:RJ45_8P8C_LED")
     (at 699.77 69.85 0)
@@ -12089,7 +11951,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "WireNode:RJ45_Vertical_Envelope"
+    (property "Footprint" "WireNode:RJ45_Hanxia_5216-LED_Vertical"
       (at 699.77 69.85 0)
       (effects
         (font

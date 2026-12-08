@@ -3222,7 +3222,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "22u 1A"
+    (property "Value" "47u SWPA4030S470MT"
       (at 255.27 52.705 90)
       (effects
         (font
@@ -3237,7 +3237,7 @@
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "LCSC" "C83472"
+    (property "LCSC" "C54731"
       (at 255.27 49.53 90)
       (effects
         (font
