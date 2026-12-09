@@ -67,32 +67,21 @@ def build(path):
     s = Sheet("wirenode-upper", "WireNode v1 — carte haute",
               paper="A1", comments=(
                   "Bornes carte haute : J3 = V+, GND, RS485 A, RS485 B ; J4 = GND (RS485), 1W 3V3, 1W DQ, GND",
-                  "VIN_P (protégé PTC + TVS) descend vers la carte basse ; +5V_HDR remonte du buck",
-                  "RJ45 HX-RJ45 180 5216 (C25168874) : LED1 jaune, LED2 verte ; USB-C hanxia C5178539 = empreinte HRO TYPE-C-31-M-12"))
+                  "TV+ (V+ brut) et VBUS descendent ; +3V3 remonte de la carte basse (PTC, TVS, buck, OR-ing, LDO en bas)",
+                  "Magjack LINK-PP LPJD1155BDNL (C49274797) ; USB-C vertical Hanxia C49261569"))
 
     # ================================================= alimentation
-    s.box("Entrée 9-30 V (bornier J3) + protections, OR-ing 5 V, LDO 3,3 V", 15, 15, 235, 115)
+    s.box("Entrée 9-30 V (bornier J3) : protections, buck, OR-ing et LDO sur la carte basse", 15, 15, 235, 115)
     s.comp("J3", "Connector:Screw_Terminal_01x04", "ML254-5-V-L (V+, GND, A, B)", (45, 55),
            {"1": "TV+", "2": "GND", "3": "RS485_A", "4": "RS485_B"},
            fp="WireNode:Euroclamp_ML254-5-V-L_1x04_P5.00mm")
-    s.comp("F10", "Device:Polyfuse", "mSMD050-33V", (55, 40), {"1": "TV+", "2": "VIN_P"}, rot=90,
-           fp="Fuse:Fuse_1812_4532Metric", lcsc="C70112")
-    s.comp("D10", "Device:D_Zener", "SMAJ33A (TVS)", (75, 55), {"1": "VIN_P", "2": "GND"}, rot=90,
-           fp="Diode_SMD:D_SMA", lcsc="C113966")
-    s.text("Inversion : la TVS conduit en direct, la PTC déclenche.", (20, 75))
-    s.text("SS34 + buck 5 V sur la carte basse.", (20, 80))
-    s.comp("D2", "Device:D_Schottky", "B5819W", (120, 35), {"1": "+5V", "2": "+5V_HDR"}, rot=180,
-           fp="Diode_SMD:D_SOD-123", lcsc="C8598")
-    s.comp("D3", "Device:D_Schottky", "B5819W", (120, 50), {"1": "+5V", "2": "VBUS"}, rot=180,
-           fp="Diode_SMD:D_SOD-123", lcsc="C8598")
-    s.comp("C20", "Device:C", "10u 10V", (140, 65), {"1": "+5V", "2": "GND"}, fp=FP_C0805)
-    s.comp("U5", "WireNode:ME6211C33M5G", "ME6211C33M5G", (170, 55),
-           {"1": "+5V", "3": "+5V", "5": "+3V3", "4": None, "2": "GND"},
-           fp="Package_TO_SOT_SMD:SOT-23-5", lcsc="C82942")
+    s.text("V+ (TV+) descend brut par la broche 1 de J6 et VBUS par la broche 3 :", (20, 75))
+    s.text("PTC, TVS, SS34, buck 5 V, OR-ing 5 V/VBUS et LDO 3,3 V sont sur la carte basse.", (20, 80))
+    s.text("+3V3 remonte par la broche 4 ; C21/C22 = découplage d'arrivée.", (20, 85))
     s.comp("C21", "Device:C", "10u 10V", (200, 65), {"1": "+3V3", "2": "GND"}, fp=FP_C0805)
     s.comp("C22", "Device:C", "100n", (212, 65), {"1": "+3V3", "2": "GND"}, fp=FP_C0402)
-    s.flag("VIN_P", (95, 25))
-    s.flag("+5V", (150, 25))
+    s.flag("TV+", (95, 25))
+    s.flag("+3V3", (150, 25))
     s.flag("GND", (220, 25))
     s.text("Conso 3V3 estimée < 200 mA (PHY 100M actif) : ME6211 500 mA, dissipation 0,3 W max sous 5 V.", (20, 110))
 
@@ -238,15 +227,13 @@ def build(path):
 
     # ================================================= header + entrées
     s.box("Liaison carte basse J6 (femelle 2x6 H 8,5, alvéole 12 bouchée)", 465, 355, 760, 440)
-    hdr = {"1": "VIN_P", "2": "GND", "3": "GND", "4": "+5V_HDR", "5": "IN1", "6": "IN2",
+    hdr = {"1": "TV+", "2": "GND", "3": "VBUS", "4": "+3V3", "5": "IN1", "6": "IN2",
            "7": "IN3", "8": "IN4", "9": "OUT1_G", "10": "OUT2_G", "11": "GND", "12": None}
     s.comp("J6", "Connector_Generic:Conn_02x06_Odd_Even", "Femelle 2x6 H8.5", (510, 395), hdr,
            fp="WireNode:PinSocket_2x06_P2.54mm_Vertical_Key12", lcsc="C2897407", stub=7.62)
     for i in range(4):
         s.comp("R%d" % (65 + i), "Device:R", "10k", (590 + i * 14, 395), {"1": "+3V3", "2": "IN%d" % (i + 1)},
                fp=FP_R0402)
-    s.comp("C61", "Device:C", "10u 10V", (660, 395), {"1": "+5V_HDR", "2": "GND"}, fp=FP_C0805)
-    s.flag("+5V_HDR", (690, 375))
 
     # ================================================= LEDs / bouton
     s.box("Face avant : LEDs + bouton (court = reboot, long = reset réseau)", 245, 335, 455, 448)

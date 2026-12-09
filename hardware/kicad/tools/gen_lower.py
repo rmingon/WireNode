@@ -18,22 +18,42 @@ def build(path):
     s = Sheet("wirenode-lower", "WireNode v1 — carte basse",
               paper="A3", comments=(
                   "Bornes carte basse : J1 = IN1..IN4, J2 = COM, OUT1, OUT2, GND",
-                  "Alim 9-30 V et protections (PTC, TVS) sur la carte haute : VIN_P arrive par le header",
+                  "Alim : TV+ (V+ brut) et VBUS arrivent par le header ; PTC, TVS, buck, OR-ing et LDO ici ; +3V3 remonte",
                   "Barrière d'isolation : tout ce qui est relié à COM_ISO / TINx est côté terrain"))
 
     # ---------------------------------------------------------- header
     s.box("Liaison inter-cartes J5 (mâle 2x6, broche 12 retirée = détrompage)", 15, 15, 115, 95)
-    hdr = {"1": "VIN_P", "2": "GND", "3": "GND", "4": "+5V", "5": "IN1", "6": "IN2",
+    hdr = {"1": "TV+", "2": "GND", "3": "VBUS", "4": "+3V3", "5": "IN1", "6": "IN2",
            "7": "IN3", "8": "IN4", "9": "OUT1_G", "10": "OUT2_G", "11": "GND", "12": None}
     s.comp("J5", "Connector_Generic:Conn_02x06_Odd_Even", "PZ254-2-06-Z-L13.8", (65, 50), hdr,
            fp="WireNode:PinHeader_2x06_P2.54mm_Vertical_Key12", lcsc="C3010532", stub=7.62)
     s.text("Broche 12 : retirée (clé)", (20, 80))
-    s.text("VIN_P : 9-30 V protégé (PTC + TVS carte haute), avant diode d'inversion", (20, 85))
-    s.text("+5V : sortie buck, remonte vers la carte haute (OR-ing + LDO 3,3 V)", (20, 90))
-    s.flag("VIN_P", (30, 25))
+    s.text("TV+ : V+ brut du bornier J3 (carte haute), protégé ici par F10 + D10", (20, 85))
+    s.text("VBUS : USB-C de la carte haute ; +3V3 : sortie LDO, remonte vers la carte haute", (20, 90))
+    s.flag("TV+", (30, 25))
+    s.flag("VIN_P", (100, 25))
+    s.comp("F10", "Device:Polyfuse", "mSMD050-33V", (100, 40), {"1": "TV+", "2": "VIN_P"}, rot=90,
+           fp="Fuse:Fuse_1812_4532Metric", lcsc="C70112")
+    s.comp("D10", "Device:D_Zener", "SMAJ33A (TVS)", (108, 60), {"1": "VIN_P", "2": "GND"}, rot=90,
+           fp="Diode_SMD:D_SMA", lcsc="C113966")
     s.flag("GND", (45, 25))
-    s.flag("+5V", (60, 25))
+    s.flag("VBUS", (60, 25))
     s.flag("VIN", (140, 25))
+
+    # ---------------------------------------------------------- OR-ing + LDO
+    s.box("OR-ing 5 V (buck / VBUS) + LDO 3,3 V", 305, 15, 403, 95)
+    s.comp("D2", "Device:D_Schottky", "B5819W", (325, 35), {"1": "+5V_OR", "2": "+5V"}, rot=180,
+           fp="Diode_SMD:D_SOD-123", lcsc="C8598")
+    s.comp("D3", "Device:D_Schottky", "B5819W", (325, 55), {"1": "+5V_OR", "2": "VBUS"}, rot=180,
+           fp="Diode_SMD:D_SOD-123", lcsc="C8598")
+    s.comp("C20", "Device:C", "10u 10V", (345, 70), {"1": "+5V_OR", "2": "GND"}, fp=FP_C0805)
+    s.comp("U5", "WireNode:ME6211C33M5G", "ME6211C33M5G", (365, 55),
+           {"1": "+5V_OR", "3": "+5V_OR", "5": "+3V3", "4": None, "2": "GND"},
+           fp="Package_TO_SOT_SMD:SOT-23-5", lcsc="C82942")
+    s.comp("C23", "Device:C", "10u 10V", (392, 70), {"1": "+3V3", "2": "GND"}, fp=FP_C0805)
+    s.flag("+5V_OR", (345, 25))
+    s.flag("+5V", (310, 25))
+    s.text("+3V3 ~150 mA max vers la carte haute (broche 4 du header).", (310, 88))
 
     # ---------------------------------------------------------- alimentation
     s.box("Alimentation : inversion de polarité + buck 5 V", 125, 15, 300, 95)

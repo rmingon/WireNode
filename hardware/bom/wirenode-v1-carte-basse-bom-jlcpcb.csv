@@ -1,4 +1,8 @@
 Comment,Designator,Footprint,JLCPCB Part #,Qty,Type,Unit USD (1+),Unit USD (volume),Note
+"PTC entree mSMD050-33V 0,5A hold / 1A trip, 33V",F10,1812,C70112,1,Ext,0.0557,0.0287,sur carte basse (TV+ du bornier J3 via header pin 1)
+SMAJ33A TVS entree 33V,D10,SMA,C113966,1,Ext,0.0415,0.0235,crowbar + PTC en inversion ; sur carte basse (TV+ du bornier J3 via header pin 1)
+"ME6211C33M5G LDO 3,3V 500mA",U5,SOT-23-5,C82942,1,Ext,0.0541,0.0312,sur carte basse ; +3V3 monte par header pin 4
+B5819W Schottky 40V 1A (OR-ing 5V buck / VBUS),"D2,D3",SOD-123,C8598,2,Basic,0.0236,0.0131,
 "LMR51606XDBVR buck synchrone 4-65V 0,6A -> 5V",U10,SOT-23-6,C21260865,1,Ext,0.7372,0.4096,
 Inductance 47uH SWPA4030S470MT 4x4,L10,SMD 4x4,C54731,1,Ext,0.0556,0.0354,"ripple ~0,22 A cc sous 30 V; prix a verifier"
 SS34 Schottky 40V 3A inversion polarite (apres VIN_P du header),D11,SMA,C8678,1,Basic,0.0345,0.0163,

@@ -28,20 +28,20 @@ Vue de dessus de la carte basse. La broche 12 est retirée sur le mâle et l'alv
 
 | Broche | Signal | | Broche | Signal |
 |---|---|---|---|---|
-| 1 | VIN_P (9-30 V protégé, descend) | | 2 | GND |
-| 3 | GND | | 4 | +5V (buck, remonte) |
+| 1 | TV+ (V+ brut du bornier J3, descend) | | 2 | GND |
+| 3 | VBUS (USB-C, descend) | | 4 | +3V3 (LDO, remonte) |
 | 5 | IN1 (collecteur opto) | | 6 | IN2 |
 | 7 | IN3 | | 8 | IN4 |
 | 9 | OUT1_G (grille) | | 10 | OUT2_G |
 | 11 | GND | | 12 | clé (absente) |
 
-- VIN_P est entouré de GND (broches 2 et 3).
-- Le courant de roue libre des sorties remonte par VIN_P : au plus 2 × 1 A, pour 3 A admissibles par contact.
+- Depuis le 09/12, protection (F10, D10), OR-ing (D2, D3) et LDO (U5) sont sur la carte basse : V+ descend brut (pin 1), VBUS de l'USB-C descend (pin 3), le +3V3 remonte (pin 4).
+- Le courant de roue libre des sorties reste sur la carte basse (VIN_P local) et ne traverse plus le header.
 - L'I²C optionnel a été abandonné faute de broche.
 
 ## Chaîne d'alimentation
 
-`J3.V+` → PTC F10 (0,5 A) → **VIN_P** (TVS SMAJ33A D10) → header → SS34 D11 (carte basse) → VIN → buck LMR51606 (UVLO ≈ 6,8 V, Vout 4,96 V) → **+5V** → header → B5819W D2 (OR-ing avec VBUS par D3) → LDO ME6211 → **+3V3**. Ferrites séparées pour VDDA et VDD_ETH.
+`J3.V+` (carte haute) → **TV+** → header pin 1 → carte basse : PTC F10 (0,5 A) → **VIN_P** (TVS SMAJ33A D10) → SS34 D11 → VIN → buck LMR51606 (UVLO ≈ 6,8 V, Vout 4,96 V) → **+5V** → B5819W D2 (OR-ing avec VBUS, venu de l'USB-C par header pin 3, via D3) → **+5V_OR** → LDO ME6211 U5 → **+3V3** → header pin 4 → carte haute. Ferrites séparées pour VDDA et VDD_ETH.
 
 - En cas d'inversion, la TVS conduit en direct et la PTC déclenche. La SS34 protège le buck.
 - Les diodes de roue libre M7 des sorties vont sur VIN_P, en amont de la SS34. Le courant retourne vers l'alimentation et la TVS le clampe. Les charges doivent être alimentées par le même +V que le WireNode.
@@ -68,7 +68,7 @@ Vue de dessus de la carte basse. La broche 12 est retirée sur le mâle et l'alv
 
 ## Écarts avec le BOM du 07/12 (BOM mis à jour)
 
-- F10 (PTC) et D10 (TVS SMAJ33A) passent de la carte basse à la carte haute.
+- F10 (PTC) et D10 (TVS SMAJ33A) sont passés sur la carte haute le 07/12, puis revenus sur la carte basse le 09/12 avec l'OR-ing (D2, D3) et le LDO (U5).
 - Ajout de 4 × 1N4148WS (D20-D23, basic) en antiparallèle des LEDs des optos. Elles empêchent une tension inverse de 24 V aux bornes de la LED (V_R max 6 V).
 - Ajout de 2 ferrites 0603 (FB1, FB2). La terminaison Bob Smith discrète a été retirée le 08/12 : elle est intégrée au magjack (voir plus bas).
 - Repères alignés sur les gabarits PCB : header J5 (bas) / J6 (haut), RJ45 J7.
@@ -89,10 +89,10 @@ Gabarit mécanique : `hardware/mechanical` (contour, borniers ML254-5-V-L, heade
 
 | Carte | Couches | État | DRC kicad-cli 9 |
 |---|---|---|---|
-| Basse | 2 (1,0 mm) | placée, routée 100 %, plans GND F/B, pas de coulée côté terrain des optos | 0 erreur électrique, 0 non connecté, parité OK |
-| Haute | 4 : F / In1 GND plein / In2 signaux + 3V3 + remplissage GND / B | placée (98 pièces), **à router à la main** | 176 liaisons non routées (normal) |
+| Basse | 2 (1,0 mm) | placée, routée 100 % (09/12, avec protection, OR-ing et LDO), plans GND F/B, pas de coulée côté terrain des optos | 0 erreur électrique, 0 non connecté, parité OK |
+| Haute | 4 : F / In1 GND plein / In2 signaux + 3V3 + remplissage GND / B | placée (09/12, 81 empreintes), **à router à la main** | 150 liaisons non routées (normal) |
 
-Placement de la carte haute (08/12, après passage au magjack) : magjack J7 côté J3 (rot. 90°, broches signal vers +x), MCU U1 en face dessous juste à droite, broches MDI vers J7, bouton et LEDs sur la bande supérieure, USB-C vertical J2 sur la bande inférieure au-dessus de J6, protection d'entrée F10/D10 en dessous entre les ergots du magjack, flash U2 et RS485 U4 en dessous au-dessus de J6. La face dessous est aussi utilisée sous les corps de borniers (seules leurs pastilles gênent). Freerouting laisse encore ≈ 50 liaisons autour du MCU : la carte est livrée placée, à router à la main (choix de Ronan).
+Placement de la carte haute (refait le 09/12, après passage au magjack et descente de l'alim) : magjack J7 côté J3 (rot. 90°, broches signal vers +x), MCU U1 en face dessous juste à droite, broches MDI vers J7, bouton et LEDs sur la bande supérieure, USB-C vertical J2 sur la bande inférieure au-dessus de J6, flash U2 et RS485 U4 en dessous au-dessus de J6. La face dessous est aussi utilisée sous les corps de borniers (seules leurs pastilles gênent). Freerouting laisse encore ≈ 50 liaisons autour du MCU : la carte est livrée placée, à router à la main (choix de Ronan).
 
 Écarts DRC connus : `lib_footprint_mismatch` (librairies KiCad 9 contre 7) ; parité « Do not populate » sur J8, J9, R61, R62 et « Exclude from BOM » sur JP1/JP2 (le format KiCad 7 n'a pas l'attribut DNP d'empreinte). `fab.py` lit le DNP dans le schéma et exclut ces pièces du BOM et du CPL.
 

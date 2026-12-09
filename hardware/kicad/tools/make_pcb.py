@@ -7,8 +7,8 @@ import pcbgen, route
 
 KICAD = pcbgen.KICAD
 POWER = {
-    "lower": ["GND", "/VIN_P", "/VIN", "+5V", "/SW", "/TOUT1", "/TOUT2"],
-    "upper": ["/VIN_P", "/TV+", "+5V", "/+5V_HDR", "/VBUS"],
+    "lower": ["GND", "/TV+", "/VIN_P", "/VIN", "+5V", "/SW", "/TOUT1", "/TOUT2", "/+5V_OR", "/VBUS", "+3V3"],
+    "upper": ["/TV+", "/VBUS"],
 }
 
 # Côté terrain des optos : isolation fonctionnelle, 1 mm de dégagement

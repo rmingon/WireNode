@@ -25,15 +25,12 @@ def build(netfile):
         x = 116.0 + (i % 4) * 1.7
         y = 91.9 if i < 4 else 95.2
         b.place(r, x, y, 90)
-    # protection d'entrée au plus près de J3 (V+ broche 1), dessous, entre les ergots du RJ45
-    b.place("F10", 83.9, 100.0, 90, "B")
-    b.place("D10", 88.0, 100.0, 90, "B")
     # SOIC dessous, bande au-dessus du header J6
     b.place("U4", 110.0, 93.3, 0, "B")
     b.place("U2", 118.0, 93.3, 0, "B")
     # quartz au-dessus des broches OSC du MCU (PD0/PD1)
     b.place("Y1", 99.2, 93.1, 0, "B")
-    for r in ("F10", "D10", "U4", "U2", "Y1"):
+    for r in ("U4", "U2", "Y1"):
         if b.overlaps(r, margin=0.0):
             print("seed en conflit", r, b.bbox(r, 0))
     rest = [r for r in b.fps if r not in b.placed]

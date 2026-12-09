@@ -22,7 +22,7 @@ Fichiers BOM au format JLCPCB : `wirenode-v1-carte-haute-bom-jlcpcb.csv`, `wiren
 | TVS entrée | SMAJ33A | C113966 | Ext | 0,042 / 0,024 | Clamp 53 V < 65 V. Fait aussi crowbar avec la PTC en cas d'inversion. |
 | Inversion polarité | SS34 | C8678 | **Basic** | 0,035 / 0,016 | Seuls ~150 mA passent par la diode (le courant des sorties revient par la borne GND). |
 | PTC entrée | mSMD050-33V (0,5 A hold, 1 A trip, 33 V) | C70112 | Ext | 0,056 / 0,029 | Tient les 30 V après déclenchement en crowbar |
-| LDO 3,3 V | ME6211C33M5G | C82942 | Ext | 0,054 / 0,031 | Après OR-ing 5 V (voir §3) |
+| LDO 3,3 V | ME6211C33M5G | C82942 | Ext | 0,054 / 0,031 | Après OR-ing 5 V (voir §3). Sur la carte basse depuis le 09/12 |
 | OR-ing | B5819W ×2 | C8598 | **Basic** | 0,024 / 0,013 | 5V_EXT et VBUS |
 | Optos | EL357N(C) ×4 | C42379244 | Ext | 0,055 / 0,033 | CTR 200-400 %, 3,75 kV |
 | ESD entrées | SD24C ×4 | C502536 | Ext | 0,038 / 0,023 | Standoff 24 V. Passer à 30-36 V si on garantit 24 V +10 %. |
@@ -44,6 +44,7 @@ Fichiers BOM au format JLCPCB : `wirenode-v1-carte-haute-bom-jlcpcb.csv`, `wiren
 2. **« Magjack vertical PoE-ready ».** Rien en stock chez JLC. Proposition : transfo discret + RJ45 vertical nu. C'est plus PoE-ready qu'un magjack, car les centre-taps sont routables vers la zone non peuplée. Point ouvert 2 inchangé : vérifier la hauteur du RJ45 (13-16 mm) sous le capot.
 3. **« Pièces basic en priorité ».** C'est tenable pour les passifs, la RS485, les diodes, le quartz et le bouton, mais il reste **19 références extended**. MCU, transfo, EEPROM et flash n'ont pas d'équivalent basic. Coût : 3 $ par référence extended et par commande, soit environ 57 $ par lot.
 4. **[Décidé le 07/12/2026 : flash externe conservée] Flash SPI.** La règle du cadrage l'impose, puisque le CH32V317 n'a pas de double bank. Pourtant, un OTA « copy-on-boot » tient dans la flash interne : appli ≤ ~220 Ko en zone rapide et image de staging en zone lente, avec un bootloader qui vérifie le CRC et reprend la copie après une coupure. Gain de 0,57 € en volume, au prix d'une marge plus faible pour la v2 (API ESPHome + Noise). Je garde la flash dans le BOM.
+5. **[Décidé le 09/12/2026] Protection, OR-ing et LDO sur la carte basse.** F10 (PTC), D10 (TVS), D2/D3 (OR-ing buck/VBUS), U5 (LDO) et C20/C23 passent sur la carte basse. Header : pin 1 TV+ (V+ brut du bornier J3), pin 3 VBUS (USB-C vers le bas), pin 4 +3V3 (vers le haut). Coût inchangé, seule la répartition haute/basse bouge (≈ 0,15 € de la haute vers la basse).
 
 ## 4. Récapitulatif des coûts (€ / unité)
 
