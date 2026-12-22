@@ -2,7 +2,7 @@
  * Brochage WireNode v1 (carte haute), CH32V317WCU6 QFN-68.
  *
  *   Aligné sur hardware/kicad/README.md, « Affectation des broches »
- *   (schémas v1, commit 3ee1e16). À revalider si le routage change.
+ *   (schémas v1, LEDs et grilles déplacées le 22/12/2026 pour le routage).
  *   Toute modification du schéma se reporte ici et nulle part ailleurs.
  *   Le code n'utilise que les noms PIN_xxx / BOARD_xxx ci-dessous.
  *
@@ -64,20 +64,20 @@
 #define BOARD_INPUT_ACTIVE_LOW 1
 
 /* Commandes de grille MOSFET (actives hautes, pull-down 100k carte basse),
- * TIM3_CH3/CH4 (PWM possible), via le header 2x6 */
+ * TIM3_CH1/CH2 par remap partiel (PWM possible), via le header 2x6 */
 #define BOARD_NUM_OUTPUTS     2
-#define PIN_OUT1              PIN(B, 0)
-#define PIN_OUT2              PIN(B, 1)
+#define PIN_OUT1              PIN(B, 4)
+#define PIN_OUT2              PIN(B, 5)
 
 /* LEDs face avant (actives à l'état haut). Les LEDs OUT1/OUT2 sont
  * pilotées directement par les grilles : pas de GPIO dédié.
  * Les LEDs du RJ45 sont pilotées par le PHY (LED0/LED1). */
-#define PIN_LED_STATUS        PIN(C, 4)
-#define PIN_LED_NET           PIN(C, 5)
-#define PIN_LED_IN1           PIN(A, 4)
-#define PIN_LED_IN2           PIN(A, 5)
-#define PIN_LED_IN3           PIN(A, 6)
-#define PIN_LED_IN4           PIN(A, 7)
+#define PIN_LED_STATUS        PIN(C, 10)
+#define PIN_LED_NET           PIN(C, 11)
+#define PIN_LED_IN1           PIN(C, 12)
+#define PIN_LED_IN2           PIN(D, 2)
+#define PIN_LED_IN3           PIN(B, 3)
+#define PIN_LED_IN4           PIN(B, 6)
 #define BOARD_HAS_OUT_LEDS    0
 
 /* Bouton face avant (actif bas, pull-up 10k + 100 nF externes) */

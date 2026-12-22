@@ -1,0 +1,5 @@
+(version 1)
+# Côté terrain (COM_ISO, TIN*, A*) : 1 mm vers la logique (classe Iso), 0,2 mm entre nets du terrain.
+(rule "terrain_interne"
+  (condition "A.NetClass == 'Iso' && B.NetClass == 'Iso'")
+  (constraint clearance (min 0.2mm)))

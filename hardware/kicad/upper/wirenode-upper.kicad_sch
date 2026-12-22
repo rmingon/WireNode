@@ -938,7 +938,7 @@
         (pin bidirectional line
           (at 22.86 -2.54 180)
           (length 2.54)
-          (name "PB4"
+          (name "PB4/T3C1"
             (effects
               (font
                 (size 1.27 1.27))))
@@ -949,7 +949,7 @@
         (pin bidirectional line
           (at 22.86 -5.08 180)
           (length 2.54)
-          (name "PB5"
+          (name "PB5/T3C2"
             (effects
               (font
                 (size 1.27 1.27))))
@@ -7016,45 +7016,57 @@
         (size 1.27 1.27))
       (justify right bottom))
     (uuid e5120d7a-32e3-5e4e-8852-dbf3ecf09851))
+  (no_connect
+    (at 327.66 242.57)
+    (uuid e863957e-ae7d-5952-b430-c7ec36dd81b2))
+  (no_connect
+    (at 327.66 245.11)
+    (uuid d6a6f175-d07e-53f7-9a6c-180aaa6d5340))
   (wire
     (pts
-      (xy 327.66 242.57)
-      (xy 322.58 242.57))
+      (xy 327.66 247.65)
+      (xy 322.58 247.65))
     (stroke
       (width 0)
       (type default))
-    (uuid be97597c-eec5-5c83-b5af-e041c25dc5b5))
+    (uuid 9b08276f-8546-51d2-961b-4919ee98f984))
   (label "LED_STATUS"
-    (at 322.58 242.57 180)
+    (at 322.58 247.65 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid 5afb0af5-a21d-5e1d-aed4-1e487fbb978a))
+    (uuid d52c478a-2782-59ef-8c1c-6a21171e4e5c))
   (wire
     (pts
-      (xy 327.66 245.11)
-      (xy 322.58 245.11))
+      (xy 327.66 250.19)
+      (xy 322.58 250.19))
     (stroke
       (width 0)
       (type default))
-    (uuid 4822b699-2d23-5c71-9279-7c14c05e0ae3))
+    (uuid 71029135-6f9d-5228-bf0e-3e4ce58e4cdb))
   (label "LED_LINK"
-    (at 322.58 245.11 180)
+    (at 322.58 250.19 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid 8691bd9c-9b50-5050-8fbf-15a5d5674550))
-  (no_connect
-    (at 327.66 247.65)
-    (uuid 9199c9fe-5776-5778-8583-521b9cf32ac4))
-  (no_connect
-    (at 327.66 250.19)
-    (uuid 5c05dfde-fe9e-5e91-8f76-fb6832d33f76))
-  (no_connect
-    (at 327.66 252.73)
-    (uuid 2efa20cd-e243-53c9-b393-2f2418c451fd))
+    (uuid f4c91943-e90d-51dc-bd66-9b98552f652e))
+  (wire
+    (pts
+      (xy 327.66 252.73)
+      (xy 322.58 252.73))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 1536b255-35f4-52c3-8aa2-1a90e79e454c))
+  (label "LED_IN1"
+    (at 322.58 252.73 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid c52a004a-0f23-5d60-9601-a25cb28fbffb))
   (wire
     (pts
       (xy 327.66 255.27)
@@ -7076,9 +7088,21 @@
   (no_connect
     (at 327.66 260.35)
     (uuid 38e47dbb-bfc4-570c-ad96-3de280fcf31d))
-  (no_connect
-    (at 327.66 262.89)
-    (uuid f1ff4852-0ea5-5ab1-b389-e4db69a8c7f9))
+  (wire
+    (pts
+      (xy 327.66 262.89)
+      (xy 322.58 262.89))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 5fab091e-004b-51a6-86f9-b98f42a54150))
+  (label "LED_IN2"
+    (at 322.58 262.89 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid 0d4835f2-baa5-5432-aaf0-d34e3c9ff6e6))
   (no_connect
     (at 327.66 265.43)
     (uuid 635a5d91-a1c2-57fc-b9eb-fdce21f92522))
@@ -7154,66 +7178,18 @@
         (size 1.27 1.27))
       (justify left bottom))
     (uuid 991e15f8-adec-56fd-aebf-e22a2ad43893))
-  (wire
-    (pts
-      (xy 373.38 184.15)
-      (xy 378.46 184.15))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid d02e46f8-dc41-594a-937e-a91dfafe9347))
-  (label "LED_IN1"
-    (at 378.46 184.15 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid 1eb0af93-2f3a-586d-a6fe-f293138902ac))
-  (wire
-    (pts
-      (xy 373.38 186.69)
-      (xy 378.46 186.69))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 29cce4a7-9d5e-54e8-8a37-661004161781))
-  (label "LED_IN2"
-    (at 378.46 186.69 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid 9ee43d0b-c689-57d5-aa99-172d545dfb2b))
-  (wire
-    (pts
-      (xy 373.38 189.23)
-      (xy 378.46 189.23))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 5f11bfe9-fe3e-53ad-9c72-c8ed629be0bc))
-  (label "LED_IN3"
-    (at 378.46 189.23 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid ced92fa5-8067-5d92-a702-e16d81008356))
-  (wire
-    (pts
-      (xy 373.38 191.77)
-      (xy 378.46 191.77))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 85252e11-682f-5be0-b4cd-2f98403998f7))
-  (label "LED_IN4"
-    (at 378.46 191.77 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid da2564b6-2fbb-5a23-ada0-5605c65f6b79))
+  (no_connect
+    (at 373.38 184.15)
+    (uuid 28795eac-82c1-5151-b2a9-e0115c758b13))
+  (no_connect
+    (at 373.38 186.69)
+    (uuid e30c052d-cd48-5fdc-929a-8de91668a5de))
+  (no_connect
+    (at 373.38 189.23)
+    (uuid 7dd724e7-b880-5db9-b2e4-afc3a4e84d24))
+  (no_connect
+    (at 373.38 191.77)
+    (uuid e1a3edf3-1b90-58d3-a3d9-5cf903363ce1))
   (no_connect
     (at 373.38 194.31)
     (uuid 90ade00a-5c8a-5f0d-9b7e-c109e2fc832a))
@@ -7310,36 +7286,12 @@
   (no_connect
     (at 373.38 212.09)
     (uuid 8f0fac43-859d-5378-b76a-fdc0e2d6916e))
-  (wire
-    (pts
-      (xy 373.38 217.17)
-      (xy 378.46 217.17))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 7a355fef-b6a1-58ac-a59b-7f06a09d7657))
-  (label "OUT1_G"
-    (at 378.46 217.17 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid 53eda63a-3d94-5350-a7bd-e4bc9d64e8a8))
-  (wire
-    (pts
-      (xy 373.38 219.71)
-      (xy 378.46 219.71))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 5ae9dc88-6546-5b46-ba16-3d753105265a))
-  (label "OUT2_G"
-    (at 378.46 219.71 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid 12e8e69b-01d4-5600-b6c4-d470ea271813))
+  (no_connect
+    (at 373.38 217.17)
+    (uuid bc9011e1-e77a-5237-b094-b4fdd0b3fa12))
+  (no_connect
+    (at 373.38 219.71)
+    (uuid 6a9366b0-fd70-521d-adfd-ce8b119ee675))
   (wire
     (pts
       (xy 373.38 222.25)
@@ -7355,18 +7307,66 @@
         (size 1.27 1.27))
       (justify left bottom))
     (uuid 08c10506-b0fc-5ba2-b443-5d8ecf57725d))
-  (no_connect
-    (at 373.38 224.79)
-    (uuid 4b0e9291-b0f6-5a32-a3a1-12507217cdcf))
-  (no_connect
-    (at 373.38 227.33)
-    (uuid 038f35ea-198c-5098-a5b9-04da46543fa6))
-  (no_connect
-    (at 373.38 229.87)
-    (uuid d74be9fa-5ebd-5d34-b4b3-34bf42f86403))
-  (no_connect
-    (at 373.38 232.41)
-    (uuid cebd9b9f-ad93-5076-afa1-5ab363816396))
+  (wire
+    (pts
+      (xy 373.38 224.79)
+      (xy 378.46 224.79))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid ce909c91-6231-587d-ac5d-cdf3e9f85c1a))
+  (label "LED_IN3"
+    (at 378.46 224.79 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid eb225db8-8089-5312-897a-cd7bc76b4e58))
+  (wire
+    (pts
+      (xy 373.38 227.33)
+      (xy 378.46 227.33))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid b412163c-ca17-5ecf-afae-d16721441eb2))
+  (label "OUT1_G"
+    (at 378.46 227.33 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid 97f66aaf-7df8-5552-ba6b-879cba9415ad))
+  (wire
+    (pts
+      (xy 373.38 229.87)
+      (xy 378.46 229.87))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid af90de01-6d08-591e-9c95-c22c32c45769))
+  (label "OUT2_G"
+    (at 378.46 229.87 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid f83956e8-3c5d-58a0-822f-7fe442264739))
+  (wire
+    (pts
+      (xy 373.38 232.41)
+      (xy 378.46 232.41))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid cf180690-2472-51f2-b82a-91f467603d5d))
+  (label "LED_IN4"
+    (at 378.46 232.41 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid 61aae6cf-6839-56d1-b667-a60b41ac29c9))
   (no_connect
     (at 373.38 234.95)
     (uuid cc86cef7-47ef-5f16-a288-9da4060d55ba))
@@ -10459,13 +10459,13 @@
       (width 0)
       (type default))
     (uuid 811329aa-ad55-5e60-b102-034bb99dc156))
-  (label "MDITP"
+  (label "MDIRP"
     (at 594.36 57.15 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid 9d62e358-c57b-5857-8dc8-0a0c14c86ca5))
+    (uuid 7378afef-1ecb-5de8-8615-7074378f86a9))
   (wire
     (pts
       (xy 596.9 59.69)
@@ -10474,13 +10474,13 @@
       (width 0)
       (type default))
     (uuid 455465aa-b684-57fb-896f-84229168d20a))
-  (label "MDITN"
+  (label "MDIRN"
     (at 594.36 59.69 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid 98fe3325-043d-5214-b991-c7a8752bbd7f))
+    (uuid 5e8a348c-4d61-5b75-923e-391e3b105e70))
   (wire
     (pts
       (xy 596.9 62.23)
@@ -10504,13 +10504,13 @@
       (width 0)
       (type default))
     (uuid 64ee5dc4-0a5a-5309-819e-732d78595e84))
-  (label "MDIRP"
+  (label "MDITP"
     (at 594.36 67.31 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid 7c9a97a9-a773-52f4-bf21-9969fbe653b9))
+    (uuid aaaab2e1-d44c-52fd-9b65-76c278049072))
   (wire
     (pts
       (xy 596.9 69.85)
@@ -10519,13 +10519,13 @@
       (width 0)
       (type default))
     (uuid cc458947-bd6d-5c1b-8e3b-f9563dfe4990))
-  (label "MDIRN"
+  (label "MDITN"
     (at 594.36 69.85 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid aa33b3d5-0dc1-535a-8570-692fe5672742))
+    (uuid f97fecfd-7d91-5dc6-a4f6-38733c679b6c))
   (wire
     (pts
       (xy 596.9 72.39)

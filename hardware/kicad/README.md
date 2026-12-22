@@ -51,7 +51,7 @@ Vue de dessus de la carte basse. La broche 12 est retirée sur le mâle et l'alv
 | Fonction | Broches |
 |---|---|
 | Entrées IN1..IN4 (EXTI 0-3, pull-up 10k) | PC0, PC1, PC2, PC3 |
-| Grilles OUT1 / OUT2 (TIM3_CH3/CH4, PWM possible) | PB0, PB1 |
+| Grilles OUT1 / OUT2 (TIM3_CH1/CH2 remap partiel, PWM possible) | PB4, PB5 |
 | RS485 (USART2) : DI / RO / DE+RE | PA2 / PA3 / PA1 |
 | 1-Wire (USART3_TX half-duplex) | PB10 |
 | Flash W25Q16 (SPI2) : CS / SCK / MISO / MOSI | PB12 / PB13 / PB14 / PB15 |
@@ -59,7 +59,7 @@ Vue de dessus de la carte basse. La broche 12 est retirée sur le mâle et l'alv
 | USB FS (USB-C interne) : DM / DP | PA11 / PA12 |
 | SWD (SDI) : SWDIO / SWCLK | PA13 / PA14 |
 | Console USART1 : TX / RX (pastilles J9) | PA9 / PA10 |
-| LED état / link / IN1..IN4 | PC4 / PC5 / PA4..PA7 |
+| LED état / link / IN1..IN4 | PC10 / PC11 / PC12, PD2, PB3, PB6 |
 | LED OUT1/OUT2 | pilotées directement par OUT1_G / OUT2_G |
 | Bouton (court = reboot, long = reset réseau) | PC13 |
 | LEDs RJ45 (PHY) | LED0 / LED1 |
@@ -83,22 +83,36 @@ Vue de dessus de la carte basse. La broche 12 est retirée sur le mâle et l'alv
 
 Restent ouverts : l'empreinte TS-1187A (TL3342 en attendant) et les condensateurs du quartz (30 pF, à ajuster).
 
-## PCB (08/12/2026)
+## PCB (22/12/2026)
 
-Gabarit mécanique : `hardware/mechanical` (contour, borniers ML254-5-V-L, header J5/J6). Largeur provisoire **20 mm**, à reprendre après mesure d'un CEM22-H. Règles JLCPCB dans chaque `.kicad_pro` : isolement 0,15 mm, piste 0,15 mm min, via 0,6/0,3 mm, 0,3 mm au bord. Classes : `Power` (piste 0,5 mm, via 0,8/0,4) et, sur la carte basse, `Iso` (1 mm d'isolement côté terrain des optos).
+Gabarit mécanique : `hardware/mechanical` (contour, borniers ML254-5-V-L, header J5/J6). Largeur provisoire **20 mm**, à reprendre après mesure d'un CEM22-H.
 
 | Carte | Couches | État | DRC kicad-cli 9 |
 |---|---|---|---|
-| Basse | 2 (1,0 mm) | placée, routée 100 % (09/12, avec protection, OR-ing et LDO), plans GND F/B, pas de coulée côté terrain des optos | 0 erreur électrique, 0 non connecté, parité OK |
-| Haute | 4 : F / In1 GND plein / In2 signaux + 3V3 + remplissage GND / B | placée (09/12, 81 empreintes), **à router à la main** | 150 liaisons non routées (normal) |
+| Basse | 2 (1,0 mm) | routée 100 %, reroutée le 22/12 | 0 erreur électrique, 0 non connecté, parité OK |
+| Haute | 4 : F / In1 GND plein / In2 signaux + GND / B | routée 100 % le 22/12 | 0 erreur électrique, 0 non connecté |
 
-Placement de la carte haute (refait le 09/12, après passage au magjack et descente de l'alim) : magjack J7 côté J3 (rot. 90°, broches signal vers +x), MCU U1 en face dessous juste à droite, broches MDI vers J7, bouton et LEDs sur la bande supérieure, USB-C vertical J2 sur la bande inférieure au-dessus de J6, flash U2 et RS485 U4 en dessous au-dessus de J6. La face dessous est aussi utilisée sous les corps de borniers (seules leurs pastilles gênent). Freerouting laisse encore ≈ 50 liaisons autour du MCU : la carte est livrée placée, à router à la main (choix de Ronan).
+| Règles (dans chaque `.kicad_pro` / `.kicad_dru`) | Basse | Haute |
+|---|---|---|
+| Isolement / piste / via par défaut | 0,15 / 0,2 / 0,6-0,3 mm | 0,127 / 0,127 / 0,45-0,25 mm (sans surcoût JLC en 4 couches) |
+| Puissance | 0,5 mm, via 0,8-0,4 | TV+ et VBUS 0,5 mm ; 3,3 V et GND 0,25 mm |
+| Isolement renforcé | `Iso` : 1 mm entre le côté terrain des optos et la logique | `Ligne` : 0,5 mm autour de POE_VP/VN (points milieux côté câble) |
+
+**Correctif du 22/12.** Les versions du 08/12 et du 09/12 de la carte basse ne doivent pas être fabriquées : l'export vers Freerouting perdait les classes de nets et pcbnew vidait celles du `.kicad_pro`. Toutes les pistes étaient en 0,2 mm et COM_ISO passait à 0,25 mm de la masse, sans que le DRC le voie. `route.export_dsn` réécrit maintenant les classes, `make_pcb.rules` les repose après chaque sauvegarde et `finish` affiche les pistes sous la largeur de leur classe.
+
+Placement de la carte haute :
+
+- Magjack J7 côté J3, MCU U1 dessous juste à droite. RS485 (U4) dessous, sous le magjack, vers J3 ; flash U2 face à SPI2 ; quartz Y1 face aux broches OSC ; ESD D1 et D4 contre leurs borniers.
+- USB-C J2 sur la bande supérieure, bouton SW1 et LEDs sur la bande inférieure (inversé par rapport au 09/12) : à reporter dans la découpe du capot.
+- LEDs et grilles déplacées sur les broches du MCU qui font face au header et aux LEDs (voir l'affectation des broches).
+- **Ethernet en MDI-X** : la paire TX du MCU va sur RD+/RD- du magjack et la paire RX sur TD+/TD-. Les quatre pistes tiennent ainsi sur B.Cu, sans via ni croisement (3 à 10 mm), et l'Auto-MDIX (MCU ou switch) rétablit le sens.
+- Découplage à moins de 3 mm des broches, sauf VDDK (C41, 4,5 mm) et C40 (4,7 µF, 3,7 mm). 9 vias thermiques sous le pad central, vias GND de couture tous les 2,5 mm.
 
 Écarts DRC connus : `lib_footprint_mismatch` (librairies KiCad 9 contre 7) ; parité « Do not populate » sur J8, J9, R61, R62 et « Exclude from BOM » sur JP1/JP2 (le format KiCad 7 n'a pas l'attribut DNP d'empreinte). `fab.py` lit le DNP dans le schéma et exclut ces pièces du BOM et du CPL.
 
 ### Outillage (`tools/`)
 
-- `make_pcb.py <lower|upper>` : netlist (kicad-cli 7), placement `gen_<carte>_pcb.py`, export DSN, Freerouting 2.6 (Java 25 en conteneur, réseau coupé), import SES, plans de masse, DRC. `make_pcb.py <carte> finish` réimporte un SES existant. **Écrase le PCB** : ne plus le lancer sur une carte routée à la main.
+- `make_pcb.py <lower|upper>` : netlist (kicad-cli 7), placement `gen_<carte>_pcb.py`, export DSN, Freerouting 2.6 (Java 25 en conteneur, réseau coupé), import SES, plans de masse, vias GND, DRC. `NOROUTE=1` s'arrête au placement. `make_pcb.py <carte> finish` réimporte un SES existant. **Écrase le PCB** : ne plus le lancer sur une carte routée à la main.
 - `fab.py <lower|upper>` : `<carte>/fab/` avec Gerbers + perçage (zip), `*-bom-jlc.csv` (Comment, Designator, Footprint, JLCPCB Part #) et `*-cpl-jlc.csv` (Designator, Mid X, Mid Y, Layer, Rotation). Non assemblés par JLC : borniers Euroclamp, J8/J9, cavaliers JP1/JP2 et pièces DNP. Rotations CPL brutes KiCad : à contrôler dans l'aperçu JLC.
 - Restent sans réf. LCSC : R30 (115k 1 %) et R31 (22k1 1 %) du diviseur du buck. LEDs : toutes vertes 0603 C72043 en attendant le choix des couleurs.
 

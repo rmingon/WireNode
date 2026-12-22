@@ -112,6 +112,14 @@ class Board:
         self.placed.add(ref)
         getattr(self, "_bbc", {}).pop(ref, None)
 
+    def track(self, net, side, pts, width, locked=True):
+        for a, c in zip(pts, pts[1:]):
+            t = pcbnew.PCB_TRACK(self.bd)
+            t.SetStart(pcbnew.VECTOR2I(MM(a[0]), MM(a[1]))); t.SetEnd(pcbnew.VECTOR2I(MM(c[0]), MM(c[1])))
+            t.SetWidth(MM(width)); t.SetLayer(pcbnew.B_Cu if side == "B" else pcbnew.F_Cu)
+            t.SetNet(self.netinfo[net]); t.SetLocked(locked)
+            self.bd.Add(t)
+
     def bbox(self, ref, margin=0.15):
         if not hasattr(self, "_bbc"):
             self._bbc = {}
@@ -264,7 +272,8 @@ class Board:
     def save(self, path=None):
         self.bd.Save(path or self.path)
 
-def write_pro(path, power_nets, classes=None, patterns=None):
+def write_pro(path, power_nets, classes=None, patterns=None, fine=False):
+    """fine : règles fines JLC multicouche (0,127 mm ; via 0,45/0,25, sans surcoût)."""
     pro = json.load(open(path))
     rules = {
         "min_clearance": 0.15, "min_track_width": 0.15, "min_via_diameter": 0.5, "min_via_annular_width": 0.13,
@@ -272,17 +281,22 @@ def write_pro(path, power_nets, classes=None, patterns=None):
         "min_copper_edge_clearance": 0.3, "min_silk_clearance": 0.0, "min_text_height": 0.8,
         "min_text_thickness": 0.12, "allow_blind_buried_vias": False, "allow_microvias": False,
     }
+    if fine:
+        rules.update({"min_clearance": 0.127, "min_track_width": 0.1, "min_via_diameter": 0.45,
+                      "min_via_annular_width": 0.1, "min_through_hole_diameter": 0.25, "min_hole_clearance": 0.2, "min_resolved_spokes": 1,
+                      "min_copper_edge_clearance": 0.25})
+    dcl, dtw, dvd, dvh = (0.127, 0.127, 0.45, 0.25) if fine else (0.15, 0.2, 0.6, 0.3)
     pro.setdefault("board", {}).setdefault("design_settings", {})["rules"] = rules
     pro["board"]["design_settings"]["track_widths"] = [0.0, 0.15, 0.2, 0.3, 0.5, 0.8]
-    pro["board"]["design_settings"]["via_dimensions"] = [{"diameter": 0.0, "drill": 0.0}, {"diameter": 0.6, "drill": 0.3}, {"diameter": 0.8, "drill": 0.4}]
-    def cls(name, cl, tw, vd=0.6, vh=0.3):
+    pro["board"]["design_settings"]["via_dimensions"] = [{"diameter": 0.0, "drill": 0.0}, {"diameter": dvd, "drill": dvh}, {"diameter": 0.8, "drill": 0.4}]
+    def cls(name, cl, tw, vd=dvd, vh=dvh):
         return {"name": name, "clearance": cl, "track_width": tw, "via_diameter": vd, "via_drill": vh,
                 "microvia_diameter": 0.3, "microvia_drill": 0.1, "diff_pair_width": 0.2, "diff_pair_gap": 0.25,
                 "diff_pair_via_gap": 0.25, "wire_width": 6, "bus_width": 12, "line_style": 0,
                 "pcb_color": "rgba(0, 0, 0, 0.000)", "schematic_color": "rgba(0, 0, 0, 0.000)"}
     classes = classes or []
     pro["net_settings"] = {
-        "classes": [cls("Default", 0.15, 0.2), cls("Power", 0.2, 0.5, 0.8, 0.4)] + [cls(*c) for c in classes],
+        "classes": [cls("Default", dcl, dtw), cls("Power", 0.2, 0.5, 0.8, 0.4)] + [cls(*c) for c in classes],
         "meta": {"version": 3},
         "net_colors": None,
         "netclass_assignments": None,
@@ -305,6 +319,7 @@ def apply_netclasses(bd, pro_path):
         if c["name"] != "Default":
             ns.m_NetClasses[c["name"]] = nc
         classes[c["name"]] = nc
+    assigned = {}
     for name, net in bd.GetNetsByName().items():
         name = str(name)
         nc = classes["Default"]
@@ -313,3 +328,5 @@ def apply_netclasses(bd, pro_path):
                 nc = classes[pat["netclass"]]
                 break
         net.SetNetClass(nc)
+        assigned[name] = nc.GetName() if nc is not classes["Default"] else "Default"
+    return assigned, {k: v.GetTrackWidth() / 1e6 for k, v in classes.items()}

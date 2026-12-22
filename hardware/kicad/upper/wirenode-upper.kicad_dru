@@ -1,0 +1,5 @@
+(version 1)
+# Points milieux côté câble (POE_VP/VN) : 0,5 mm vers la logique (classe Ligne), 0,2 mm entre eux.
+(rule "ligne_interne"
+  (condition "A.NetClass == 'Ligne' && B.NetClass == 'Ligne'")
+  (constraint clearance (min 0.2mm)))
