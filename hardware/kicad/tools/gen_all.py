@@ -1,6 +1,6 @@
-"""Génère les schémas WireNode v1 (carte basse / carte haute) et la librairie
-de symboles du projet. Génération initiale uniquement : une fois les schémas
-édités dans KiCad, ne pas relancer ce script (il écraserait les modifications).
+"""Dessine les schémas WireNode v1 (carte basse / carte haute) et la librairie
+de symboles du projet. Écrase les .kicad_sch : ne pas relancer après une
+édition dans KiCad.
 
     python3 hardware/kicad/tools/gen_all.py
 """

@@ -3,13 +3,15 @@
 | Carte | Projet | Schéma | PDF |
 |---|---|---|---|
 | Basse (alim 5 V, entrées isolées, sorties MOSFET) | `lower/wirenode-lower.kicad_pro` | `lower/wirenode-lower.kicad_sch` (A3) | `lower/wirenode-lower.pdf` |
-| Haute (CH32V317, Ethernet, RS485, 1-Wire) | `upper/wirenode-upper.kicad_pro` | `upper/wirenode-upper.kicad_sch` (A1) | `upper/wirenode-upper.pdf` |
+| Haute (CH32V317, Ethernet, RS485, 1-Wire) | `upper/wirenode-upper.kicad_pro` | `upper/wirenode-upper.kicad_sch` (A2) | `upper/wirenode-upper.pdf` |
 
 Format KiCad 7. Les fichiers s'ouvrent aussi dans KiCad 8 et 9. ERC passé avec kicad-cli 9.0 : **0 erreur, 0 avertissement** sur les deux cartes.
 
 Projets autonomes : tous les symboles sont dans `lib/WireNode.kicad_sym`, déclarée dans le `sym-lib-table` de chaque projet. Les empreintes non standard sont dans `lib/WireNode.pretty`. Le schéma ne dépend donc pas de la version des librairies KiCad installées.
 
-Les schémas sont dessinés « par étiquettes » : chaque broche porte un fil court et une étiquette de net. `tools/gen_all.py` a généré la première version. **Ne pas le relancer après une édition dans KiCad**, il écraserait les modifications.
+Les schémas sont câblés avec de vrais fils, bloc par bloc (redessinés le 23/12, netlist inchangée). Chaque net garde une étiquette, qui fixe son nom côté PCB. Seuls les rails (GND, +3V3, +5V) et trois liaisons éloignées passent par symbole ou par nom : COM_ISO vers J2.1 (carte basse), TV+ entre J3 et J6 et VBUS entre J2 et J6 (carte haute). Le symbole du CH32V317 regroupe ses broches par fonction ; les numéros de broche n'ont pas changé.
+
+`tools/gen_all.py` dessine les deux feuilles à partir de `gen_lower.py` et `gen_upper.py` (placement et fils) et s'arrête si le dessin ne réalise pas les nets déclarés. **Ne pas le relancer après une édition dans KiCad**, il écraserait les modifications.
 
 ## Répartition des 16 bornes (décision du 07/12/2026)
 
