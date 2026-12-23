@@ -4,9 +4,10 @@ import os, re, subprocess, sys
 import pcbnew
 from sexp import parse, find, findall
 
-def export_dsn(bd, path, classes=None):
+def export_dsn(bd, path, classes=None, intra=None):
     """classes : {net: classe}. L'export de pcbnew 7 en mode script laisse tous les nets dans
-    kicad_default (largeurs et isolements ignorés par Freerouting) : on réécrit les listes."""
+    kicad_default (largeurs et isolements ignorés par Freerouting) : on réécrit les listes.
+    intra : {classe: isolement en mm entre nets de cette même classe} (pendant du .kicad_dru)."""
     assert pcbnew.ExportSpecctraDSN(bd, path)
     if not classes:
         return
@@ -22,6 +23,9 @@ def export_dsn(bd, path, classes=None):
         return "(class %s %s\n      (circuit" % (m.group(1), "\n      ".join(lists.pop(name, [])))
     s = rx.sub(sub, s)
     assert not lists, "classes absentes du DSN : %s" % list(lists)
+    rules = "".join("    (class_class\n      (classes %s %s)\n      (rule\n        (clearance %g)\n      )\n    )\n"
+                    % (c, c, v * 1000) for c, v in (intra or {}).items())
+    s = s.replace("  )\n  (wiring", rules + "  )\n  (wiring", 1)
     s = s.replace("(clearance 127.1", "(clearance 130")     # 3 µm de garde contre les arrondis
     open(path, "w").write(s)
 

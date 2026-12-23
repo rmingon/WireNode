@@ -18,7 +18,8 @@ CLASSES = {"lower": [("Iso", 1.0, 0.3)], "upper": [("Pwr3V3", 0.127, 0.25), ("Li
 PATTERNS = {"lower": [("Iso", "/COM_ISO"), ("Iso", "/TIN*"), ("Iso", "/A?")],
             "upper": [("Pwr3V3", "GND"), ("Pwr3V3", "+3V3"), ("Pwr3V3", "/+3V3_ETH"), ("Pwr3V3", "/+3V3A"),
                       ("Pwr3V3", "/VDDK"), ("Ligne", "/POE_*")]}
-KEEPOUTS = {"lower": [(56.0, 89.0, 86.0, 111.0)]}
+INTRA = {"lower": {"Iso": 0.2}, "upper": {"Ligne": 0.2}}      # même valeurs que les .kicad_dru
+KEEPOUTS = {"lower": [(56.0, 89.0, 82.2, 111.0)]}
 
 def main(name):
     d = os.path.join(KICAD, name)
@@ -39,7 +40,7 @@ def main(name):
     rules(name)
     bd = pcbnew.LoadBoard(path)
     cls = prepare(name, bd, pro)
-    route.export_dsn(bd, tmp + "/b.dsn", cls[0])
+    route.export_dsn(bd, tmp + "/b.dsn", cls[0], INTRA.get(name))
     if os.environ.get("NOROUTE"):
         return
     log = route.run_freerouting(tmp + "/b.dsn", tmp + "/b.ses", passes=int(os.environ.get("PASSES", "60")))

@@ -83,13 +83,13 @@ Vue de dessus de la carte basse. La broche 12 est retirée sur le mâle et l'alv
 
 Restent ouverts : l'empreinte TS-1187A (TL3342 en attendant) et les condensateurs du quartz (30 pF, à ajuster).
 
-## PCB (22/12/2026)
+## PCB (23/12/2026)
 
 Gabarit mécanique : `hardware/mechanical` (contour, borniers ML254-5-V-L, header J5/J6). Largeur provisoire **20 mm**, à reprendre après mesure d'un CEM22-H.
 
 | Carte | Couches | État | DRC kicad-cli 9 |
 |---|---|---|---|
-| Basse | 2 (1,0 mm) | routée 100 %, reroutée le 22/12 | 0 erreur électrique, 0 non connecté, parité OK |
+| Basse | 2 (1,0 mm) | routée 100 % le 23/12, tous les composants dessus | 0 erreur électrique, 0 non connecté, parité OK |
 | Haute | 4 : F / In1 GND plein / In2 signaux + GND / B | routée 100 % le 22/12 | 0 erreur électrique, 0 non connecté |
 
 | Règles (dans chaque `.kicad_pro` / `.kicad_dru`) | Basse | Haute |
@@ -99,6 +99,12 @@ Gabarit mécanique : `hardware/mechanical` (contour, borniers ML254-5-V-L, heade
 | Isolement renforcé | `Iso` : 1 mm entre le côté terrain des optos et la logique | `Ligne` : 0,5 mm autour de POE_VP/VN (points milieux côté câble) |
 
 **Correctif du 22/12.** Les versions du 08/12 et du 09/12 de la carte basse ne doivent pas être fabriquées : l'export vers Freerouting perdait les classes de nets et pcbnew vidait celles du `.kicad_pro`. Toutes les pistes étaient en 0,2 mm et COM_ISO passait à 0,25 mm de la masse, sans que le DRC le voie. `route.export_dsn` réécrit maintenant les classes, `make_pcb.rules` les repose après chaque sauvegarde et `finish` affiche les pistes sous la largeur de leur classe.
+
+Placement de la carte basse (23/12) : **tous les composants sont sur la face du dessus**, donc un seul passage CMS ; le dessous ne porte que le plan GND, quelques pistes et les picots.
+
+- De gauche à droite : J1, les quatre voies opto (resserrées de 4 mm), le buck, le header J5, les MOSFET, J2.
+- Protection au-dessus du header (TV+ J5.1 → F10 → D10 → D11), LDO U5 et OR-ing D2/D3 en dessous (+3V3 vers J5.4).
+- Buck : C15, C10 et C11 contre VIN, nœud SW de 6 mm vers L10, retour FB éloigné du SW.
 
 Placement de la carte haute :
 
