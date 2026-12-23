@@ -120,7 +120,7 @@ def build(path):
     s.title_("Entrées isolées 5-30 V (comptage d'impulsions)", (7, 46))
     s.comp("J1", "Connector:Screw_Terminal_01x04", "ML254-5-V-L (IN1..IN4)", "1", (11, 69),
            {"1": "TIN1", "2": "TIN2", "3": "TIN3", "4": "TIN4"}, mirror=True,
-           fp="WireNode:Euroclamp_ML254-5-V-L_1x04_P5.00mm",
+           bom=False, fp="WireNode:Euroclamp_ML254-5-V-L_1x04_P5.00mm",
            ref_at=(0, -2.2, "c"), val_at=(-3, 3.6, "l"))
     chan = [51, 64, 77, 90]
     for i, yc in enumerate(chan):
@@ -190,7 +190,7 @@ def build(path):
     s.title_("Sorties MOSFET low-side 30 V / 1 A", (108, 46))
     s.comp("J2", "Connector:Screw_Terminal_01x04", "ML254-5-V-L (COM, OUT1, OUT2, GND)", "1", (152, 71),
            {"1": "COM_ISO", "2": "TOUT1", "3": "TOUT2", "4": "GND"},
-           fp="WireNode:Euroclamp_ML254-5-V-L_1x04_P5.00mm",
+           bom=False, fp="WireNode:Euroclamp_ML254-5-V-L_1x04_P5.00mm",
            ref_at=(0, -2.2, "c"), val_at=(6, 6.5, "r"))
     gate = [62, 86]
     for i, g in enumerate(gate):

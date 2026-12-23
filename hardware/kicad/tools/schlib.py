@@ -222,7 +222,7 @@ class Sheet:
         xs, ys = sorted((sx * a[0], sx * b[0])), sorted((a[1], b[1]))
         return pins, (xs[0], ys[0], xs[1], ys[1])
 
-    def _sym(self, lib_id, ref, value, c, rot, fields, places, mirror=False, dnp=False):
+    def _sym(self, lib_id, ref, value, c, rot, fields, places, mirror=False, dnp=False, bom=True):
         """places : {champ: (dx, dy, "l"|"c"|"r")} ; un champ absent est masqué."""
         lib_id = localize(lib_id)
         self.libs.setdefault(lib_id, embedded(lib_id))
@@ -230,7 +230,7 @@ class Sheet:
         node = ["symbol", ["lib_id", Str(lib_id)], ["at", _mm(c[0]), _mm(c[1]), rot]]
         if mirror:
             node.append(["mirror", "y"])
-        node += [["unit", 1], ["in_bom", "yes"], ["on_board", "yes"], ["dnp", "yes" if dnp else "no"], ["uuid", u]]
+        node += [["unit", 1], ["in_bom", "yes" if bom else "no"], ["on_board", "yes"], ["dnp", "yes" if dnp else "no"], ["uuid", u]]
         props = {str(p[1]): str(p[2]) for p in findall(get_symbol(lib_id), "property")}
         vals = {"Reference": ref, "Value": value}
         vals.update(fields)
@@ -262,8 +262,9 @@ class Sheet:
         self.boxes.append((name, x0, y - (2 * h if base else h), x0 + w, y + (0 if base else h), "text"))
 
     def comp(self, ref, lib_id, value, pin, at, nets, rot=0, mirror=False, fp="", lcsc="", fields=None,
-             dnp=False, side="r", ref_at=None, val_at=None):
-        """Pose un composant : la broche `pin` tombe en `at` (unités). `nets` déclare le net de chaque broche."""
+             dnp=False, bom=True, side="r", ref_at=None, val_at=None):
+        """Pose un composant : la broche `pin` tombe en `at` (unités). `nets` déclare le net de chaque broche.
+        bom=False : pièce ni commandée ni posée par JLC (borniers, cavaliers) ; dnp l'implique."""
         assert (ref, pin) not in self.pin_at, ref
         lib_id = localize(lib_id)
         pins, bb = self._geom(lib_id, rot, mirror)
@@ -286,7 +287,7 @@ class Sheet:
             places["Reference"] = ref_at
         if val_at:
             places["Value"] = val_at
-        self._sym(lib_id, ref, value, c, rot, f, places, mirror, dnp)
+        self._sym(lib_id, ref, value, c, rot, f, places, mirror, dnp, bom and not dnp)
         self.boxes.append((ref, c[0] + bb[0], c[1] + bb[1], c[0] + bb[2], c[1] + bb[3], "body"))
         for n, (dx, dy) in pins.items():
             p = _k((c[0] + dx, c[1] + dy))

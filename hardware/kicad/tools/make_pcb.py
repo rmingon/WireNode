@@ -3,7 +3,7 @@
 Le netlist est réexporté du schéma par kicad-cli 7."""
 import math, os, subprocess, sys, shutil
 import pcbnew
-import pcbgen, route
+import pcbgen, route, sync_pcb
 
 KICAD = pcbgen.KICAD
 POWER = {
@@ -218,4 +218,6 @@ if __name__ == "__main__":
         finish(sys.argv[1])
     else:
         main(sys.argv[1])
-    print(summary(silk_fix(sys.argv[1])))
+    silk_fix(sys.argv[1])
+    sync_pcb.sync(sys.argv[1])
+    print(summary(drc(sys.argv[1])))

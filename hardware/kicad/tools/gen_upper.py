@@ -214,7 +214,7 @@ def build(path):
     s.comp("C45", "Device:C", "100n", "1", (77, 66), {"1": "NRST", "2": "GND"}, fp=FP_C0402)
     s.comp("R40", "Device:R", "10k", "1", (70, 66), {"1": "BOOT0", "2": "GND"}, fp=FP_R0402)
     s.comp("JP1", "Jumper:SolderJumper_2_Open", "BOOT0 (ISP USB)", "2", (64, 62), {"1": "+3V3", "2": "BOOT0"},
-           fp="Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm")
+           bom=False, fp="Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm")
     s.wire("U1.63", "JP1.2")
     s.wire((70, 62), "R40.1")
     s.wire("U1.7", (77, None), "C45.1")
@@ -400,7 +400,7 @@ def build(path):
     s.wire("R62.1", (175, bb))
     s.power("GND", "R62.2")
     s.comp("JP2", "Jumper:SolderJumper_2_Open", "Terminaison", "1", (183, a + 1), {"1": "RS485_A", "2": "RS485_TERM"}, rot=270,
-           fp="Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm")
+           bom=False, fp="Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm")
     s.comp("R63", "Device:R", "120R", "1", (183, a + 5), {"1": "RS485_TERM", "2": "RS485_B"}, fp=FP_R0603)
     s.wire((183, a), "JP2.1")
     s.wire("JP2.2", "R63.1")
@@ -416,7 +416,7 @@ def build(path):
 
     s.comp("J3", "Connector:Screw_Terminal_01x04", "ML254-5-V-L (V+, GND, A, B)", "1", (212, 63),
            {"1": "TV+", "2": "GND", "3": "RS485_A", "4": "RS485_B"},
-           fp="WireNode:Euroclamp_ML254-5-V-L_1x04_P5.00mm", ref_at=(0, -2.2, "c"), val_at=(-2, 3.6, "l"))
+           bom=False, fp="WireNode:Euroclamp_ML254-5-V-L_1x04_P5.00mm", ref_at=(0, -2.2, "c"), val_at=(-2, 3.6, "l"))
     s.wire("J3.1", (209, None), (209, 59))
     s.label("TV+", (209, 61))
     s.flag((209, 59))
@@ -433,7 +433,7 @@ def build(path):
            fp="Package_TO_SOT_SMD:SOT-23-6", lcsc="C13612", ref_at=(3.5, -3.6, "l"), val_at=(3.5, -2.7, "l"))
     s.comp("J4", "Connector:Screw_Terminal_01x04", "ML254-5-V-L (GND, 3V3, DQ, GND)", "1", (212, 92),
            {"1": "GND", "2": "OW_3V3", "3": "OW_DQ", "4": "GND"},
-           fp="WireNode:Euroclamp_ML254-5-V-L_1x04_P5.00mm", ref_at=(0, -2.2, "c"), val_at=(0, 3.6, "l"))
+           bom=False, fp="WireNode:Euroclamp_ML254-5-V-L_1x04_P5.00mm", ref_at=(0, -2.2, "c"), val_at=(0, 3.6, "l"))
     s.power("+3V3", (150, 85))
     s.wire((150, 85), "R64.1")
     s.wire((150, 86), "F1.1")

@@ -189,6 +189,7 @@
     (at 117.7 104.8 90)
     (descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf), generated with kicad-footprint-generator")
     (tags "LED")
+    (property "LCSC" "C12624")
     (path "/3a8938cc-5e51-5242-9131-88c2fb20429e")
     (attr smd)
     (fp_text reference "D6" (at 0 -1.43 90) (layer "F.SilkS") hide
@@ -243,6 +244,7 @@
     (at 101.6 105.7)
     (descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "capacitor")
+    (property "LCSC" "C52923")
     (path "/f278347d-aa7c-5856-bd8e-2001b9e53048")
     (attr smd)
     (fp_text reference "C38" (at 0 -1.16) (layer "F.SilkS") hide
@@ -293,6 +295,7 @@
     (at 105.1 108.25 90)
     (descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "capacitor")
+    (property "LCSC" "C1570")
     (path "/cd711f36-7d20-5223-b856-5c696161276b")
     (attr smd)
     (fp_text reference "C43" (at 0 -1.16 90) (layer "F.SilkS") hide
@@ -345,6 +348,7 @@
     (property "Reference" "J4")
     (property "Value" "ML254-5-V-L")
     (path "/6af30e30-0f67-5d4c-a12a-f74e7aa003f0")
+    (attr exclude_from_pos_files exclude_from_bom)
     (fp_text reference "J4" (at 0 -3 180) (layer "F.SilkS") hide
         (effects (font (size 0.8 0.8) (thickness 0.12)))
       (tstamp 9a767eb1-d468-4043-bf7f-c4940027d9e0)
@@ -378,6 +382,7 @@
     (at 105 94.9)
     (descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "capacitor")
+    (property "LCSC" "C1525")
     (path "/21410f63-2b44-5dce-9b58-fbf77068e294")
     (attr smd)
     (fp_text reference "C47" (at 0 -1.16) (layer "F.SilkS") hide
@@ -428,6 +433,7 @@
     (at 99.6 109)
     (descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "capacitor")
+    (property "LCSC" "C1570")
     (path "/7accdfc0-9f9f-5ece-88fd-e852ef7cc142")
     (attr smd)
     (fp_text reference "C44" (at 0 -1.16) (layer "F.SilkS") hide
@@ -478,6 +484,7 @@
     (at 101.6 104.6)
     (descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "capacitor")
+    (property "LCSC" "C1525")
     (path "/8dbeadc6-0040-51f3-84c8-409ffe636d32")
     (attr smd)
     (fp_text reference "C37" (at 0 -1.16) (layer "F.SilkS") hide
@@ -528,6 +535,7 @@
     (at 104.6 106)
     (descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
     (tags "capacitor")
+    (property "LCSC" "C15850")
     (path "/5d165842-a3e3-5b97-a06d-4b1a4a205edc")
     (attr smd)
     (fp_text reference "C21" (at 0 -1.68) (layer "F.SilkS") hide
@@ -578,6 +586,7 @@
     (at 117.7 108.1 90)
     (descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf), generated with kicad-footprint-generator")
     (tags "LED")
+    (property "LCSC" "C12624")
     (path "/aed3d710-83a8-5ec0-9a7a-e445c2f75b6c")
     (attr smd)
     (fp_text reference "D13" (at 0 -1.43 90) (layer "F.SilkS") hide
@@ -632,6 +641,7 @@
     (at 103.6 98.5)
     (descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor")
+    (property "LCSC" "C25744")
     (path "/7155025c-4770-5343-881a-94bb7e91f18b")
     (attr smd)
     (fp_text reference "R78" (at 0 -1.17) (layer "F.SilkS") hide
@@ -682,6 +692,7 @@
     (at 119.4 108.1 90)
     (descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf), generated with kicad-footprint-generator")
     (tags "LED")
+    (property "LCSC" "C12624")
     (path "/c96c968e-65ee-520d-b3a0-cbb021cd8671")
     (attr smd)
     (fp_text reference "D14" (at 0 -1.43 90) (layer "F.SilkS") hide
@@ -736,6 +747,7 @@
     (at 110.8 106.4)
     (descr "Low-profile SMD Tactile Switch, https://www.e-switch.com/system/asset/product_line/data_sheet/165/TL3342.pdf")
     (tags "SPST Tactile Switch")
+    (property "LCSC" "C318884")
     (path "/2dda5fd5-e97d-5058-bd6d-1e9dd1753816")
     (attr smd)
     (fp_text reference "SW1" (at 0 -3.75) (layer "F.SilkS")
@@ -860,6 +872,7 @@
     (at 102.6 108.25)
     (descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
     (tags "capacitor")
+    (property "LCSC" "C15850")
     (path "/ea1f6b4b-fb72-53a1-87f0-8d3fb07315db")
     (attr smd)
     (fp_text reference "C36" (at 0 -1.68) (layer "F.SilkS") hide
@@ -910,6 +923,7 @@
     (at 121.1 104.8 90)
     (descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf), generated with kicad-footprint-generator")
     (tags "LED")
+    (property "LCSC" "C12624")
     (path "/ba5158f6-8a7d-5792-a73a-ebb07d684228")
     (attr smd)
     (fp_text reference "D8" (at 0 -1.43 90) (layer "F.SilkS") hide
@@ -966,6 +980,7 @@
     (property "Reference" "J3")
     (property "Value" "ML254-5-V-L")
     (path "/d5db91a2-6ade-5cc5-ad52-1a9b8710a89b")
+    (attr exclude_from_pos_files exclude_from_bom)
     (fp_text reference "J3" (at 0 -3) (layer "F.SilkS") hide
         (effects (font (size 0.8 0.8) (thickness 0.12)))
       (tstamp a2e5f257-b591-41c5-8bd7-7481aca49324)
@@ -999,6 +1014,7 @@
     (at 101.85 96)
     (descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "capacitor")
+    (property "LCSC" "C1525")
     (path "/a1b6a41c-7f32-5ea2-92e7-6b6787929286")
     (attr smd)
     (fp_text reference "C32" (at 0 -1.16) (layer "F.SilkS") hide
@@ -1049,6 +1065,7 @@
     (at 104.1 103.2)
     (descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "capacitor")
+    (property "LCSC" "C1525")
     (path "/2a90b637-7955-5b90-8478-6f28e53f2fc7")
     (attr smd)
     (fp_text reference "C30" (at 0 -1.16) (layer "F.SilkS") hide
@@ -1171,6 +1188,7 @@
     (at 101.6 94.4)
     (descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor")
+    (property "LCSC" "C25744")
     (path "/c01e62fb-6303-5d2a-8f17-45626cbbe16d")
     (attr smd)
     (fp_text reference "R44" (at 0 -1.17) (layer "F.SilkS") hide
@@ -1221,6 +1239,7 @@
     (at 104.1 104.4)
     (descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "capacitor")
+    (property "LCSC" "C1525")
     (path "/a3ce88bf-d698-5350-967b-609d72484e31")
     (attr smd)
     (fp_text reference "C22" (at 0 -1.16) (layer "F.SilkS") hide
@@ -1271,6 +1290,7 @@
     (at 104.7 93.6)
     (descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor")
+    (property "LCSC" "C25744")
     (path "/63d72dfb-06d6-5692-9ead-2f24a3d0570e")
     (attr smd)
     (fp_text reference "R46" (at 0 -1.17) (layer "F.SilkS")
@@ -1321,6 +1341,7 @@
     (at 102.1 102.25)
     (descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor")
+    (property "LCSC" "C25900")
     (path "/836cc048-7903-5077-b8ba-853e7865b3c5")
     (attr smd)
     (fp_text reference "R48" (at 0 -1.17) (layer "F.SilkS") hide
@@ -1371,6 +1392,7 @@
     (at 102 101)
     (descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor")
+    (property "LCSC" "C25744")
     (path "/3afa79c1-83b0-5929-a68f-782c1db6a205")
     (attr smd)
     (fp_text reference "R40" (at 0 -1.17) (layer "F.SilkS") hide
@@ -1421,6 +1443,7 @@
     (at 104 96.3)
     (descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "capacitor")
+    (property "LCSC" "C1525")
     (path "/5c4ce636-0e3d-570d-a56e-532a9dd10c7a")
     (attr smd)
     (fp_text reference "C33" (at 0 -1.16) (layer "F.SilkS") hide
@@ -1471,6 +1494,7 @@
     (at 101.6 98.8)
     (descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "capacitor")
+    (property "LCSC" "C52923")
     (path "/db5fb5c4-f345-5646-8b95-574a838ddd8e")
     (attr smd)
     (fp_text reference "C41" (at 0 -1.16) (layer "F.SilkS") hide
@@ -1521,6 +1545,7 @@
     (at 105.85 103.75 90)
     (descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "capacitor")
+    (property "LCSC" "C1525")
     (path "/2bfb34cd-587a-5b1d-abd6-3df0f7854278")
     (attr smd)
     (fp_text reference "C62" (at 0 -1.16 90) (layer "F.SilkS") hide
@@ -1571,6 +1596,7 @@
     (at 116 104.8 90)
     (descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf), generated with kicad-footprint-generator")
     (tags "LED")
+    (property "LCSC" "C12624")
     (path "/301e827a-21f2-5303-9e03-3e0ebb8d70f0")
     (attr smd)
     (fp_text reference "D5" (at 0 -1.43 90) (layer "F.SilkS") hide
@@ -1625,6 +1651,7 @@
     (at 87.4 100 90)
     (descr "RJ45 vertical 1x1 a magnetiques integres 10/100 PoE (PW+ P9 / PW- P10), LED jaune 11-12 / verte 13-14, LINK-PP LPJD1155BDNL, LCSC C49274797. Plan LP14031316 ; implantation d'apres la bibliotheque EasyEDA de LCSC.")
     (tags "RJ45 magjack vertical PoE")
+    (property "LCSC" "C49274797")
     (path "/3d86812a-5b35-59a3-861a-2ac6b512dcf7")
     (attr through_hole)
     (fp_text reference "J7" (at 0 -10.2 90) (layer "F.SilkS")
@@ -1700,6 +1727,7 @@
     (at 119.4 104.8 90)
     (descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf), generated with kicad-footprint-generator")
     (tags "LED")
+    (property "LCSC" "C12624")
     (path "/8e5ab9c1-63c3-5e73-b6ba-c1b65e7ddec7")
     (attr smd)
     (fp_text reference "D7" (at 0 -1.43 90) (layer "F.SilkS") hide
@@ -1754,6 +1782,7 @@
     (at 101.85 97.25)
     (descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor")
+    (property "LCSC" "C25900")
     (path "/570faee9-5992-5ebc-855e-79eb1224e3a3")
     (attr smd)
     (fp_text reference "R47" (at 0 -1.17) (layer "F.SilkS") hide
@@ -1804,6 +1833,7 @@
     (at 112.6 93.4)
     (descr "USB-C 2.0 16P vertical (180 deg) CMS, H 10 mm, Hanxia HX-TYPE-C 16P 180 LT H10.0, LCSC C49261569. Implantation d'apres la bibliotheque EasyEDA de LCSC ; pastilles de blindage agrandies (meme net GND que A1/A12/B1/B12).")
     (tags "USB C vertical")
+    (property "LCSC" "C49261569")
     (path "/256b443a-4600-56ec-839e-1f5c15da763f")
     (attr smd)
     (fp_text reference "J2" (at 0 -3.6) (layer "F.SilkS") hide
@@ -1887,6 +1917,7 @@
     (at 94.1 109)
     (descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "capacitor")
+    (property "LCSC" "C52923")
     (path "/6ecfa18a-1665-502b-8580-9f0f0dbb8652")
     (attr smd)
     (fp_text reference "C51" (at 0 -1.16) (layer "F.SilkS") hide
@@ -1937,6 +1968,7 @@
     (at 101.6 93.2)
     (descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor")
+    (property "LCSC" "C25744")
     (path "/29e1d3b5-45d2-571a-9d5e-b820c13bb686")
     (attr smd)
     (fp_text reference "R45" (at 0 -1.17) (layer "F.SilkS")
@@ -1987,6 +2019,7 @@
     (at 121.1 108.1 90)
     (descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf), generated with kicad-footprint-generator")
     (tags "LED")
+    (property "LCSC" "C12624")
     (path "/8aeaaabd-f8cc-5039-818b-33907daa20aa")
     (attr smd)
     (fp_text reference "D15" (at 0 -1.43 90) (layer "F.SilkS") hide
@@ -2041,6 +2074,7 @@
     (at 102.1 103.5)
     (descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "capacitor")
+    (property "LCSC" "C1525")
     (path "/2b157936-e632-5263-92b6-646825b1d3a4")
     (attr smd)
     (fp_text reference "C34" (at 0 -1.16) (layer "F.SilkS") hide
@@ -2091,6 +2125,7 @@
     (at 116 108.1 90)
     (descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf), generated with kicad-footprint-generator")
     (tags "LED")
+    (property "LCSC" "C12624")
     (path "/6658a571-d1af-5556-b057-4ffd1f0f17fa")
     (attr smd)
     (fp_text reference "D9" (at 0 -1.43 90) (layer "F.SilkS") hide
@@ -2145,6 +2180,7 @@
     (at 112.75 106)
     (descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor")
+    (property "LCSC" "C11702")
     (path "/5d1cb486-2f7a-5c32-aa51-7cc9a50725ab")
     (attr smd)
     (fp_text reference "R73" (at 0 1.17 180) (layer "B.SilkS") hide
@@ -2195,6 +2231,7 @@
     (at 98.2 94.65 90)
     (descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "capacitor")
+    (property "LCSC" "C1525")
     (path "/c67d7286-e97b-568f-9ac8-69eb41291586")
     (attr smd)
     (fp_text reference "C31" (at 0 1.16 270) (layer "B.SilkS") hide
@@ -2245,6 +2282,7 @@
     (at 95.7 106 -90)
     (descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "capacitor")
+    (property "LCSC" "C1525")
     (path "/bbb4430e-2d37-555b-be84-b901131102e9")
     (attr smd)
     (fp_text reference "C35" (at 0 1.16 90) (layer "B.SilkS") hide
@@ -2325,6 +2363,7 @@
     (at 112 96.2)
     (descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor")
+    (property "LCSC" "C25744")
     (path "/b6968bcc-45a6-5221-a86a-69e11400786f")
     (attr smd)
     (fp_text reference "R66" (at 0 1.17 180) (layer "B.SilkS") hide
@@ -2375,6 +2414,7 @@
     (at 123.7 99.6 90)
     (descr "SOT, 6 Pin (https://www.jedec.org/sites/default/files/docs/Mo-178c.PDF variant AB), generated with kicad-footprint-generator ipc_gullwing_generator.py")
     (tags "SOT TO_SOT_SMD")
+    (property "LCSC" "C13612")
     (path "/7384b6e1-8da3-505b-8af3-8d6b98262694")
     (attr smd)
     (fp_text reference "D4" (at 0 2.4 270) (layer "B.SilkS")
@@ -2448,6 +2488,7 @@
     (at 89.25 104.5)
     (descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor")
+    (property "LCSC" "C25744")
     (path "/3548c114-7fb3-5e8c-932a-2b0b871fc35e")
     (attr smd)
     (fp_text reference "R60" (at 0 1.17 180) (layer "B.SilkS")
@@ -2498,6 +2539,7 @@
     (at 102.6 93.02)
     (descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf), generated with kicad-footprint-generator ipc_gullwing_generator.py")
     (tags "SOIC SO")
+    (property "LCSC" "C2456211")
     (path "/c4a06180-db1f-5704-a3e5-026667f6d5d2")
     (attr smd)
     (fp_text reference "U2" (at 0 3.4 180) (layer "B.SilkS") hide
@@ -2575,6 +2617,7 @@
     (at 112 107.25)
     (descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor")
+    (property "LCSC" "C11702")
     (path "/a338161d-f11b-5a25-9111-a2f225ab124b")
     (attr smd)
     (fp_text reference "R75" (at 0 1.17 180) (layer "B.SilkS")
@@ -2625,6 +2668,7 @@
     (at 110.25 106.5 90)
     (descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor")
+    (property "LCSC" "C11702")
     (path "/5cdf4802-4190-5204-b082-799234ffd989")
     (attr smd)
     (fp_text reference "R74" (at 0 1.17 270) (layer "B.SilkS") hide
@@ -2675,6 +2719,7 @@
     (at 101.6 107.5 180)
     (descr "SMD Crystal SERIES SMD2520/2 http://www.icbase.com/File/PDF/HKC/HKC00061008.pdf, 5.0x3.2mm^2 package")
     (tags "SMD SMT crystal")
+    (property "LCSC" "C115962")
     (path "/d58c0a60-615c-5bb1-be67-3a10329958a6")
     (attr smd)
     (fp_text reference "Y1" (at 0 2.8) (layer "B.SilkS") hide
@@ -2745,6 +2790,7 @@
     (at 77.25 101.25 90)
     (descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor")
+    (property "LCSC" "C22787")
     (path "/aed6cc0b-dfea-5970-9abc-ea20951eadab")
     (attr smd)
     (fp_text reference "R63" (at 0 1.43 270) (layer "B.SilkS") hide
@@ -2795,6 +2841,7 @@
     (at 91 92.25)
     (descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "capacitor")
+    (property "LCSC" "C52923")
     (path "/2d8f361d-bb3a-506d-8974-59006e2a4088")
     (attr smd)
     (fp_text reference "C50" (at 0 1.16 180) (layer "B.SilkS")
@@ -2845,6 +2892,7 @@
     (at 77.3 105 90)
     (descr "SOT, 3 Pin (https://www.jedec.org/system/files/docs/to-236h.pdf variant AB), generated with kicad-footprint-generator ipc_gullwing_generator.py")
     (tags "SOT TO_SOT_SMD")
+    (property "LCSC" "C32677")
     (path "/055d27d1-b402-513d-9b3c-77c526d2f257")
     (attr smd)
     (fp_text reference "D1" (at 0 2.4 270) (layer "B.SilkS") hide
@@ -2912,6 +2960,7 @@
     (at 97.75 106.25 90)
     (descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "capacitor")
+    (property "LCSC" "C1525")
     (path "/1d14c154-10d4-5450-997e-f92ce2acc0f1")
     (attr smd)
     (fp_text reference "C45" (at 0 1.16 270) (layer "B.SilkS") hide
@@ -2962,6 +3011,7 @@
     (at 94 106.25)
     (descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor")
+    (property "LCSC" "C25744")
     (path "/f51a5150-3b5a-5278-bde0-84f2593160ae")
     (attr smd)
     (fp_text reference "R41" (at 0 1.17 180) (layer "B.SilkS") hide
@@ -3012,6 +3062,7 @@
     (at 124.2 96.3)
     (descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor")
+    (property "LCSC" "C25900")
     (path "/5150c2b8-7d4c-52ae-834c-594f5dff4448")
     (attr smd)
     (fp_text reference "R64" (at 0 1.17 180) (layer "B.SilkS") hide
@@ -3062,6 +3113,7 @@
     (at 100.6 100.4 90)
     (descr "QFN, 68 Pin (https://cdn.microsemi.com/documents/1bf6886f-5919-4508-a50b-b1dbf3fdf0f4/download/#page=98), generated with kicad-footprint-generator ipc_noLead_generator.py")
     (tags "QFN NoLead")
+    (property "LCSC" "C49188393")
     (path "/d2692475-d6b9-527e-ae24-ba66dc581dff")
     (attr smd)
     (fp_text reference "U1" (at 0 5.31 270) (layer "B.SilkS") hide
@@ -3285,6 +3337,7 @@
     (at 115.75 104 90)
     (descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor")
+    (property "LCSC" "C11702")
     (path "/0a70ff2a-09cb-5108-ae3b-118cbe9f18d1")
     (attr smd)
     (fp_text reference "R77" (at 0 1.17 270) (layer "B.SilkS")
@@ -3335,6 +3388,7 @@
     (at 96.2 108.3)
     (descr "Inductor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf), generated with kicad-footprint-generator")
     (tags "inductor")
+    (property "LCSC" "C1002")
     (path "/7cdf4409-338f-515e-8cf5-852e9eb1a257")
     (attr smd)
     (fp_text reference "FB1" (at 0 1.43 180) (layer "B.SilkS") hide
@@ -3423,6 +3477,7 @@
     (at 107 93.75 90)
     (descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor")
+    (property "LCSC" "C25905")
     (path "/15c671f4-d7b4-578d-a590-5be56d532223")
     (attr smd)
     (fp_text reference "R43" (at 0 1.17 270) (layer "B.SilkS") hide
@@ -3473,6 +3528,7 @@
     (at 110.75 103.5)
     (descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor")
+    (property "LCSC" "C11702")
     (path "/3562b3ed-b897-50ed-a942-e30740f46442")
     (attr smd)
     (fp_text reference "R70" (at 0 1.17 180) (layer "B.SilkS") hide
@@ -3595,6 +3651,7 @@
     (at 97.2 94.65 90)
     (descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "capacitor")
+    (property "LCSC" "C1525")
     (path "/34fa7c0b-d95a-504d-946d-98ac5ca85f4b")
     (attr smd)
     (fp_text reference "C39" (at 0 1.16 270) (layer "B.SilkS") hide
@@ -3645,6 +3702,7 @@
     (at 97.25 92.9)
     (descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "capacitor")
+    (property "LCSC" "C19666")
     (path "/897c3ff5-c920-5a1d-bea1-2f9c9b933766")
     (attr smd)
     (fp_text reference "C40" (at 0 1.43 180) (layer "B.SilkS") hide
@@ -3695,6 +3753,7 @@
     (at 114.1 96.2)
     (descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor")
+    (property "LCSC" "C25744")
     (path "/e94211b9-4438-5be9-98d7-9bad010c811f")
     (attr smd)
     (fp_text reference "R67" (at 0 1.17 180) (layer "B.SilkS") hide
@@ -3745,6 +3804,7 @@
     (at 86.6 100 90)
     (descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf), generated with kicad-footprint-generator ipc_gullwing_generator.py")
     (tags "SOIC SO")
+    (property "LCSC" "C8963")
     (path "/c1128216-4ef7-5ebd-8e49-659e5bdb0161")
     (attr smd)
     (fp_text reference "U4" (at 0 3.4 270) (layer "B.SilkS")
@@ -3822,8 +3882,9 @@
     (at 75.5 101.25 90)
     (descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor")
+    (property "LCSC" "C23204")
     (path "/7ce6523b-1b88-5db3-a9ec-ba9c47c58404")
-    (attr smd)
+    (attr smd exclude_from_pos_files exclude_from_bom)
     (fp_text reference "R62" (at 0 1.43 270) (layer "B.SilkS") hide
         (effects (font (size 0.8 0.8) (thickness 0.12)) (justify mirror))
       (tstamp 4af2adf9-c108-4aa5-88aa-df84a3393709)
@@ -3872,6 +3933,7 @@
     (at 88.4 95.3)
     (descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "capacitor")
+    (property "LCSC" "C1525")
     (path "/d2b62c3d-3654-5cd2-a789-f23ae4c3f869")
     (attr smd)
     (fp_text reference "C60" (at 0 1.16 180) (layer "B.SilkS") hide
@@ -3922,6 +3984,7 @@
     (at 111 104.75)
     (descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor")
+    (property "LCSC" "C11702")
     (path "/7cbe8cd8-bb62-5901-a7fa-c3f507b59045")
     (attr smd)
     (fp_text reference "R71" (at 0 1.17 180) (layer "B.SilkS") hide
@@ -3972,6 +4035,7 @@
     (at 113.25 104.75)
     (descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor")
+    (property "LCSC" "C11702")
     (path "/19ec2ad4-95c7-5a40-a44b-3a346a71a256")
     (attr smd)
     (fp_text reference "R72" (at 0 1.17 180) (layer "B.SilkS") hide
@@ -4022,6 +4086,7 @@
     (at 106.5 96.5)
     (descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "capacitor")
+    (property "LCSC" "C1525")
     (path "/efc71ff7-e122-57c6-b8b3-e759063d2467")
     (attr smd)
     (fp_text reference "C42" (at 0 1.16 180) (layer "B.SilkS") hide
@@ -4072,6 +4137,7 @@
     (at 107.4 105.6)
     (descr "SOT, 5 Pin (https://www.jedec.org/sites/default/files/docs/Mo-178c.PDF variant AA), generated with kicad-footprint-generator ipc_gullwing_generator.py")
     (tags "SOT TO_SOT_SMD")
+    (property "LCSC" "C38987")
     (path "/1bae76f7-3a96-56b6-9a0e-92c5957eaf91")
     (attr smd)
     (fp_text reference "U3" (at 0 2.4 180) (layer "B.SilkS") hide
@@ -4144,6 +4210,7 @@
     (descr "Barrette femelle 2x6")
     (property "Reference" "J6")
     (property "Value" "Barrette femelle 2x6 H8.5")
+    (property "LCSC" "C2897407")
     (path "/0bf89cb0-d087-5df4-82d3-0675680f1b55")
     (fp_text reference "J6" (at 0 -3) (layer "B.SilkS") hide
         (effects (font (size 0.8 0.8) (thickness 0.12)) (justify mirror))
@@ -4194,6 +4261,7 @@
     (at 118.75 96.5)
     (descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor")
+    (property "LCSC" "C25905")
     (path "/d67ef17c-1850-5e42-8d8e-d04e2cf73c8a")
     (attr smd)
     (fp_text reference "R42" (at 0 1.17 180) (layer "B.SilkS") hide
@@ -4244,6 +4312,7 @@
     (at 123.8 104.3 90)
     (descr "Fuse SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf), generated with kicad-footprint-generator")
     (tags "fuse")
+    (property "LCSC" "C20797")
     (path "/c32b1d81-8d97-51f8-b14f-2b75813b1094")
     (attr smd)
     (fp_text reference "F1" (at 0 1.82 270) (layer "B.SilkS")
@@ -4294,6 +4363,7 @@
     (at 109.9 96.2)
     (descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor")
+    (property "LCSC" "C25744")
     (path "/e3011fbe-edd0-50f2-9cd7-75284cd5db70")
     (attr smd)
     (fp_text reference "R65" (at 0 1.17 180) (layer "B.SilkS") hide
@@ -4344,6 +4414,7 @@
     (at 82.4 104.2 90)
     (descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor")
+    (property "LCSC" "C11702")
     (path "/89c16e47-bcf3-5bb8-9d03-f4eaa7a4a6c1")
     (attr smd)
     (fp_text reference "R53" (at 0 1.17 270) (layer "B.SilkS") hide
@@ -4394,6 +4465,7 @@
     (at 82.4 92.4 90)
     (descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor")
+    (property "LCSC" "C11702")
     (path "/311351f5-bb41-5ed5-b68c-c2f67f13cd97")
     (attr smd)
     (fp_text reference "R52" (at 0 1.17 270) (layer "B.SilkS") hide
@@ -4444,8 +4516,9 @@
     (at 82.5 95.4 90)
     (descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor")
+    (property "LCSC" "C23204")
     (path "/d6cea094-3064-5dff-885a-6a5b15271e92")
-    (attr smd)
+    (attr smd exclude_from_pos_files exclude_from_bom)
     (fp_text reference "R61" (at 0 1.43 270) (layer "B.SilkS") hide
         (effects (font (size 0.8 0.8) (thickness 0.12)) (justify mirror))
       (tstamp 9d75ad70-0787-419a-87c2-2d097e2106b2)
@@ -4494,6 +4567,7 @@
     (at 116.2 96.2)
     (descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor")
+    (property "LCSC" "C25744")
     (path "/f22f1de8-7d94-57ac-a1c1-386819fd71fd")
     (attr smd)
     (fp_text reference "R68" (at 0 1.17 180) (layer "B.SilkS") hide
@@ -4544,6 +4618,7 @@
     (at 114 103.5)
     (descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor")
+    (property "LCSC" "C11702")
     (path "/9955ed4f-2cc6-59b0-b818-6cd646c29dcb")
     (attr smd)
     (fp_text reference "R76" (at 0 1.17 180) (layer "B.SilkS") hide
@@ -4594,6 +4669,7 @@
     (at 93.6 91.6)
     (descr "Inductor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf), generated with kicad-footprint-generator")
     (tags "inductor")
+    (property "LCSC" "C1002")
     (path "/f86720b7-2cb5-5ba1-b79d-4a784dc4e231")
     (attr smd)
     (fp_text reference "FB2" (at 0 1.43 180) (layer "B.SilkS")
@@ -4644,6 +4720,7 @@
     (at 107.4 108)
     (descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "capacitor")
+    (property "LCSC" "C1525")
     (path "/1004120e-e75e-5a88-823c-71ba625b93ec")
     (attr smd)
     (fp_text reference "C46" (at 0 1.16 180) (layer "B.SilkS")
