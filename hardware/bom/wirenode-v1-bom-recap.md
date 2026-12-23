@@ -1,7 +1,7 @@
 # WireNode v1 : BOM chiffré et choix LCSC
 
 Relevé des prix sur le catalogue JLCPCB Parts le 07/12/2026. Prix « 1+ » et « volume » (palier bobine JLC, ≈ 1 000 pcs). Conversion à 1 $ = 0,86 € (hypothèse, à ajuster).
-Fichiers BOM au format JLCPCB : `wirenode-v1-carte-haute-bom-jlcpcb.csv`, `wirenode-v1-carte-basse-bom-jlcpcb.csv`. Les lignes marquées « estimation » n'ont pas de référence LCSC vérifiée.
+Fichiers BOM au format JLCPCB : `wirenode-v1-carte-haute-bom-jlcpcb.csv`, `wirenode-v1-carte-basse-bom-jlcpcb.csv`. Toutes les pièces montées ont un code LCSC, passifs compris (complété le 23/12/2026). Pour les passifs, la colonne « volume » est le prix LCSC « à partir de » ou une estimation, indiquée en note. Hors JLC : borniers Euroclamp J1-J4 (achat séparé).
 
 ## 1. CH32V317 : vérification datasheet (CH32V303/305/307/317 DS V3.6)
 
@@ -42,7 +42,7 @@ Fichiers BOM au format JLCPCB : `wirenode-v1-carte-haute-bom-jlcpcb.csv`, `wiren
 
 1. **[Décidé le 07/12/2026 : 5 V sur le header] OR-ing USB-C contre 3,3 V sur le header.** Si le buck produit du 3,3 V sur la carte basse, on ne peut pas faire d'OR-ing propre avec un USB 5 V sur la carte haute : une diode fait tomber le 3,3 V sous les 3,2 V que demande VDD_ETH. **Proposition :** le buck sort du 5 V, c'est le **5 V qui monte** sur le header (une broche « 3V3 » devient « 5V »), puis OR-ing par 2 B5819W et LDO 3,3 V sur la carte haute. La carte basse n'a pas besoin de 3,3 V : les pull-ups des optos sont côté MCU et les grilles sont pilotées en 3,3 V. Le BOM est chiffré sur cette option. Variante : garder le 3,3 V et ajouter un interrupteur de charge ou une diode idéale côté USB (+0,15 € environ, plus complexe).
 2. **« Magjack vertical PoE-ready ».** Rien en stock chez JLC. Proposition : transfo discret + RJ45 vertical nu. C'est plus PoE-ready qu'un magjack, car les centre-taps sont routables vers la zone non peuplée. Point ouvert 2 inchangé : vérifier la hauteur du RJ45 (13-16 mm) sous le capot.
-3. **« Pièces basic en priorité ».** C'est tenable pour les passifs, la RS485, les diodes, le quartz et le bouton, mais il reste **19 références extended**. MCU, transfo, EEPROM et flash n'ont pas d'équivalent basic. Coût : 3 $ par référence extended et par commande, soit environ 57 $ par lot.
+3. **« Pièces basic en priorité ».** C'est tenable pour les passifs, la RS485, les diodes, le quartz et le bouton, mais il reste **22 références extended** (12 en bas, 10 en haut, recompté le 23/12/2026). MCU, transfo, EEPROM et flash n'ont pas d'équivalent basic. Coût : 3 $ par référence extended et par commande, soit environ 66 $ par lot.
 4. **[Décidé le 07/12/2026 : flash externe conservée] Flash SPI.** La règle du cadrage l'impose, puisque le CH32V317 n'a pas de double bank. Pourtant, un OTA « copy-on-boot » tient dans la flash interne : appli ≤ ~220 Ko en zone rapide et image de staging en zone lente, avec un bootloader qui vérifie le CRC et reprend la copie après une coupure. Gain de 0,57 € en volume, au prix d'une marge plus faible pour la v2 (API ESPHome + Noise). Je garde la flash dans le BOM.
 5. **[Décidé le 09/12/2026] Protection, OR-ing et LDO sur la carte basse.** F10 (PTC), D10 (TVS), D2/D3 (OR-ing buck/VBUS), U5 (LDO) et C20/C23 passent sur la carte basse. Header : pin 1 TV+ (V+ brut du bornier J3), pin 3 VBUS (USB-C vers le bas), pin 4 +3V3 (vers le haut). Coût inchangé, seule la répartition haute/basse bouge (≈ 0,15 € de la haute vers la basse).
 
@@ -54,7 +54,7 @@ Fichiers BOM au format JLCPCB : `wirenode-v1-carte-haute-bom-jlcpcb.csv`, `wiren
 | Électronique carte basse | 1,85 | ~1,4 | 1,0 |
 | Boîtier CEM22-H (SOS Electronic) | 2,50 | 2,03 | 1,82 |
 | 4 × bornier ML254-5-V-L (prix du ML254-5-S-LCS, même gamme 4 pôles, SOS) | 2,75 | 2,24 | 2,06 |
-| 2 PCB (2 couches, à valider pour l'Ethernet) | ~1,5 | ~0,6 | ~0,3 |
+| 2 PCB (basse 2 couches, haute 4 couches ; prix encore calculés pour 2 × 2 couches, surcoût 4 couches à deviser) | ~1,5 | ~0,6 | ~0,3 |
 | Assemblage JLC (frais extended, joints, THT) | ~10-15 | ~1,2 | ~0,5 |
 | **Total** | **~25-30** | **~15,0** (12,4 avant magjack) | **~12,5** (9,5 avant magjack) |
 

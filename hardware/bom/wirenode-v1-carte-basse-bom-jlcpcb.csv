@@ -7,11 +7,18 @@ B5819W Schottky 40V 1A (OR-ing 5V buck / VBUS),"D2,D3",SOD-123,C8598,2,Basic,0.0
 Inductance 47uH SWPA4030S470MT 4x4,L10,SMD 4x4,C54731,1,Ext,0.0556,0.0354,"ripple ~0,22 A cc sous 30 V; prix a verifier"
 SS34 Schottky 40V 3A inversion polarite (apres VIN_P du header),D11,SMA,C8678,1,Basic,0.0345,0.0163,
 10uF 50V X5R 1206 (entree buck),"C10,C11",1206,C13585,2,Basic,0.0833,0.0502,
-22uF 10V 0805 (sortie buck),"C12,C13",0805,(basic),2,Basic,0.02,0.01,estimation
 "EL357N(C) optocoupleur 3,75kV",U11-U14,SOP-4 P2.54,C42379244,4,Ext,0.0546,0.0325,
 SD24C ESD bidir entrees,D12-D15,SOD-323,C502536,4,Ext,0.0381,0.0225,
 "WST6066A N-MOSFET 60V 2,1A 120mR@2,5V","Q1,Q2",SOT-23,C148352,2,Ext,0.1709,0.0831,
 M7 diode roue libre 1A 1000V (vers V_IN),"D16,D17",SMA,C115218,2,Ext,0.0091,0.0055,
 1N4148WS diode antiparallele LED opto (inversion entree),D20-D23,SOD-323,C2128,4,Basic,0.01,0.005,estimation prix
-"Passifs (~25 R/C, R entree 1206)",-,0603/1206,(basic),1,Basic,0.12,0.06,estimation
 "Header male 2x6 2,54 PZ254-2-06-Z-L13.8 (pin 12 retiree)",J5,THT 2x6,C3010532,1,Ext,0.1716,0.0964,"insertion ~3,9mm vs 5,1 prevu avec un 15mm absent de JLC"
+22uF 25V X5R 0805 CL21A226MAQNNNE (sortie buck),"C12,C13",0805,C45783,2,Basic,,0.0296,prix LCSC « à partir de » du 23/12/2026
+100nF 50V X7R 0603 CC0603KRX7R9BB104,"C14,C15",0603,C14663,2,Basic,,0.0021,prix LCSC « à partir de » du 23/12/2026
+10uF 25V X5R 0805 CL21A106KAYNNNE,"C20,C23",0805,C15850,2,Basic,,0.0112,prix LCSC « à partir de » du 23/12/2026
+"4,7k 1% 1206 1206W4F4701T5E (entrees opto)","R11,R12,R13,R14",1206,C17936,4,Basic,,0.0028,prix LCSC « à partir de » du 23/12/2026
+100R 1% 0603 0603WAF1000T5E,"R20,R21",0603,C22775,2,Basic,,0.001,prix estimé
+100k 1% 0603 0603WAF1003T5E,"R22,R23,R32",0603,C25803,3,Basic,,0.001,prix estimé
+115k 1% 0603 RMS06FT1153 (diviseur FB du buck),R30,0603,C912162,1,Ext,,0.0009,"1 300 en stock LCSC au 13/11/2026 ; equivalents C3946987 (RMCF0603FT115K), C170446 (epuise)"
+"22,1k 1% 0603 FRC0603F2212TS (diviseur FB du buck)",R31,0603,C2960862,1,Ext,,0.0011,317 000 en stock LCSC au 05/11/2026
+22k 1% 0603 0603WAF2202T5E (UVLO),R33,0603,C31850,1,Basic,,0.0011,prix LCSC « à partir de » du 23/12/2026

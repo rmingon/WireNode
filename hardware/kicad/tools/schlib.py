@@ -6,6 +6,7 @@ est donné à la main, bloc par bloc, dans gen_sch.py.
 """
 import copy, os, uuid as _uuid
 from sexp import parse, dump, find, findall, Str
+from lcsc import generic
 
 KICAD_SYM_DIR = "/usr/share/kicad/symbols"
 NS = _uuid.UUID("6f1c2a52-6b0e-4c55-9a51-77e1b1c0de01")
@@ -281,6 +282,7 @@ class Sheet:
         self.refs.add(ref)
         at = (snap(at[0]), snap(at[1]))
         f = {"Footprint": fp}
+        lcsc = lcsc or generic(value, fp)
         if lcsc:
             f["LCSC"] = lcsc
         f.update(fields or {})

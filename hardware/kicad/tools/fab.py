@@ -1,31 +1,17 @@
 """Sorties de fabrication JLCPCB : Gerbers + perçage (zip), BOM et CPL.
     python3 fab.py lower|upper
-Les références LCSC viennent des CSV de hardware/bom ; les passifs « basic »
-sans référence dans ces CSV sont complétés par PASSIFS ci-dessous."""
+Les références LCSC viennent des CSV de hardware/bom ; un composant
+générique absent de ces CSV est complété par lcsc.py."""
 import csv, os, re, subprocess, sys, shutil, zipfile
 import pcbnew
+import lcsc
 
 HW = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 BOMCSV = {"lower": "wirenode-v1-carte-basse-bom-jlcpcb.csv", "upper": "wirenode-v1-carte-haute-bom-jlcpcb.csv"}
 
-# (valeur, boîtier) -> LCSC, pièces basic JLC (vérifiées sur jlcpcb.com/partdetail le 08/12/2026 pour 30p, 75R, 10n 100V, 1n 2kV, ferrite)
-PASSIFS = {
-    ("100n", "0402"): "C1525", ("1u", "0402"): "C52923", ("30p", "0402"): "C1570",
-    ("10k", "0402"): "C25744", ("1k", "0402"): "C11702", ("4k7", "0402"): "C25900", ("5k1", "0402"): "C25905",
-    ("10u", "0805"): "C15850", ("10u 10V", "0805"): "C15850", ("22u 10V", "0805"): "C45783",
-    ("4u7", "0603"): "C19666", ("10n 100V", "0603"): "C84709", ("1n 2kV", "1206"): "C9196",
-    ("100n 16V", "0603"): "C14663", ("100n 50V", "0603"): "C14663",
-    ("75R", "0603"): "C4275", ("120R", "0603"): "C22787", ("560R", "0603"): "C23204", ("100R", "0603"): "C22775",
-    ("100k", "0603"): "C25803", ("22k", "0603"): "C31850", ("4k7 1206", "1206"): "C17936",
-    ("600R@100MHz", "0603"): "C1002",
-}
-LED = "C72043"   # LED verte 0603 basic, toutes les LEDs (couleurs à revoir si besoin)
 # Non assemblés par JLC : borniers Euroclamp (achat séparé), pastilles de test, cavaliers à souder
-SKIP = re.compile(r"^(J[1-4]|J8|J9|JP\d+)$")
-
-def size(fpname):
-    m = re.search(r"_(0402|0603|0805|1206|1812)_", fpname)
-    return m.group(1) if m else ""
+# (par carte : J2 est un bornier en bas, mais l'USB-C en haut)
+SKIP = {"lower": re.compile(r"^(J[12])$"), "upper": re.compile(r"^(J[3489]|JP\d+)$")}
 
 def known_codes(name):
     k = {}
@@ -83,11 +69,11 @@ def main(name):
     for fp in bd.GetFootprints():
         ref = fp.GetReference()
         attr = fp.GetAttributes()
-        if ref in dnp or SKIP.match(ref) or attr & pcbnew.FP_EXCLUDE_FROM_BOM or attr & pcbnew.FP_BOARD_ONLY:
+        if ref in dnp or SKIP[name].match(ref) or attr & pcbnew.FP_EXCLUDE_FROM_BOM or attr & pcbnew.FP_BOARD_ONLY:
             continue
         val = fp.GetValue()
         fpn = fp.GetFPID().GetLibItemName().wx_str()
-        code = codes.get(ref) or PASSIFS.get((val, size(fpn))) or (LED if fpn.startswith("LED_") else "")
+        code = codes.get(ref) or lcsc.generic(val, fpn)
         if not code:
             manque.append(ref)
         key = (val, fpn, code)

@@ -10,7 +10,16 @@ USB-C 16P femelle verticale SMD H10 (dev/flash/console),J2,USB-C 16P vertical,C4
 SRV05-4 ESD 4 voies (1-Wire DQ + 3V3),D4,SOT-23-6,C13612,1,Ext,0.1562,0.0834,
 PTC 50mA/60V sortie 3V3 1-Wire,F1,1206,C20797,1,Ext,0.0748,0.0382,
 "Bouton tactile 5,1x5,1",SW1,SMD-4P,C318884,1,Basic,0.0197,0.0111,
-"LED 0603 (etat, link, 4 entrees, 2 sorties)","D5-D9,D13-D15",0603,(basic 0603),8,Basic,0.008,0.004,estimation
 "Barrette femelle 2x6 2,54 hauteur 8,5mm",J6,THT 2x6,C2897407,1,Ext,0.2581,0.1688,
-"Ferrite 600R@100MHz 0603 (VDDA, VDD_ETH)","FB1,FB2",0603,(basic),2,Basic,0.01,0.005,estimation
-Passifs 0402/0603 (~60 R/C),-,0402/0603,(basic),1,Basic,0.25,0.12,estimation
+"LED verte 0603 KT-0603G Vf 2,5-3V (etat, link, 4 entrees, 2 sorties)","D5,D6,D7,D8,D9,D13,D14,D15",0603,C12624,8,Ext,,0.0058,prix LCSC « à partir de » du 23/12/2026 ; remplace C72043 (epuise) ; couleurs a confirmer
+"Ferrite 600R@100MHz 0603 GZ1608D601TF (VDDA, VDD_ETH)","FB1,FB2",0603,C1002,2,Basic,,0.005,prix estimé
+10uF 25V X5R 0805 CL21A106KAYNNNE,"C21,C36",0805,C15850,2,Basic,,0.0112,prix LCSC « à partir de » du 23/12/2026
+100nF 16V X7R 0402,"C22,C30,C31,C32,C33,C34,C35,C37,C39,C42,C45,C46,C47,C60,C62",0402,C1525,15,Basic,,0.001,prix estimé
+1uF 25V X5R 0402 CL05A105KA5NQNC,"C38,C41,C50,C51",0402,C52923,4,Basic,,0.0023,prix LCSC « à partir de » du 23/12/2026
+"4,7uF 16V X5R 0603 CL10A475KO8NNNC",C40,0603,C19666,1,Basic,,0.0071,prix LCSC « à partir de » du 23/12/2026
+30pF 50V C0G 0402 0402CG300J500NT (quartz),"C43,C44",0402,C1570,2,Ext,,0.0011,prix LCSC « à partir de » du 23/12/2026
+10k 1% 0402 0402WGF1002TCE,"R40,R41,R44,R45,R46,R60,R65,R66,R67,R68,R78",0402,C25744,11,Basic,,0.001,prix estimé
+"5,1k 1% 0402 0402WGF5101TCE (CC USB-C)","R42,R43",0402,C25905,2,Basic,,0.001,prix estimé
+"4,7k 1% 0402 0402WGF4701TCE","R47,R48,R64",0402,C25900,3,Basic,,0.001,prix estimé
+1k 1% 0402 0402WGF1001TCE,"R52,R53,R70,R71,R72,R73,R74,R75,R76,R77",0402,C11702,10,Basic,,0.001,prix estimé
+120R 1% 0603 0603WAF1200T5E (terminaison RS485),R63,0603,C22787,1,Basic,,0.001,prix estimé
