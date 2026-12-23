@@ -7,6 +7,7 @@
   <img src="https://img.shields.io/badge/status-pre--prototype-e8a33d" alt="Status: pre-prototype">
   <img src="https://img.shields.io/badge/MCU-CH32V317%20RISC--V-1b7a47" alt="MCU: CH32V317 RISC-V">
   <img src="https://img.shields.io/badge/KiCad-7%2B-314cb0" alt="KiCad 7 or later">
+  <a href="LICENSE.md"><img src="https://img.shields.io/badge/license-CERN--OHL--S%20%7C%20Apache--2.0%20%7C%20CC%20BY--SA-555" alt="Licenses: CERN-OHL-S, Apache-2.0, CC BY-SA"></a>
 </p>
 
 <p align="center">
@@ -202,7 +203,13 @@ Reviews of the schematics and layout are especially useful before the first prot
 
 ## License
 
-The licenses for the hardware, firmware and documentation have not been chosen yet. They will be added before the first release.
+| Part | License |
+|---|---|
+| Hardware | [CERN-OHL-S-2.0](hardware/LICENSE) |
+| Firmware | [Apache-2.0](firmware/LICENSE) |
+| Documentation | [CC BY-SA 4.0](docs/LICENSE) |
+
+You can build, modify and sell WireNode boards. If you distribute them, you must tell people where to find the design files, including your changes, under the same license. [LICENSE.md](LICENSE.md) lists what each license covers and the third-party parts, including the WCH SDK, which is downloaded at build time and is not open source.
 
 ---
 

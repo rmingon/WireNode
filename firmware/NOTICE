@@ -1,0 +1,27 @@
+WireNode firmware
+Copyright 2026 rmingon and the WireNode contributors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party software
+--------------------
+
+The following components are not stored in this repository. The build
+downloads or links them, so compiled firmware contains them. They keep
+their own licenses.
+
+- lwIP 2.2.1, BSD-3-Clause.
+  https://savannah.nongnu.org/projects/lwip/
+  Copyright (c) 2001-2004 Swedish Institute of Computer Science, and others.
+  License text: deps/lwip/COPYING after scripts/fetch_deps.sh.
+
+- WCH CH32V30x peripheral library and startup support, from openwch/ch32v307.
+  Copyright (c) Nanjing Qinheng Microelectronics Co., Ltd.
+  WCH's terms allow use on microcontrollers made by Nanjing Qinheng
+  Microelectronics. This is not an open source license.
+
+- picolibc, BSD-style licenses.
+  https://github.com/picolibc/picolibc
+
+app/eth_ch32v317.c was rewritten for WireNode. Its PHY and MAC register
+sequence follows WCH's Ethernet example (eth_driver_CH32V317.c).
