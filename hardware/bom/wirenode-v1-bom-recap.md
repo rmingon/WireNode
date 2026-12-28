@@ -1,77 +1,77 @@
-# WireNode v1 : BOM chiffré et choix LCSC
+# WireNode v1: costed BOM and LCSC choices
 
-Relevé des prix sur le catalogue JLCPCB Parts le 07/12/2026. Prix « 1+ » et « volume » (palier bobine JLC, ≈ 1 000 pcs). Conversion à 1 $ = 0,86 € (hypothèse, à ajuster).
-Fichiers BOM au format JLCPCB : `wirenode-v1-carte-haute-bom-jlcpcb.csv`, `wirenode-v1-carte-basse-bom-jlcpcb.csv`. Toutes les pièces montées ont un code LCSC, passifs compris (complété le 23/12/2026). Pour les passifs, la colonne « volume » est le prix LCSC « à partir de » ou une estimation, indiquée en note. Hors JLC : borniers Euroclamp J1-J4 (achat séparé).
+Prices taken from the JLCPCB Parts catalogue on 7 Dec 2026. "1+" and "volume" prices (JLC reel tier, ≈ 1,000 pcs). Converted at $1 = €0.86 (assumption, to be adjusted).
+BOM files in JLCPCB format: `wirenode-v1-carte-haute-bom-jlcpcb.csv` (upper board), `wirenode-v1-carte-basse-bom-jlcpcb.csv` (lower board). All populated parts have an LCSC code, passives included (completed on 23 Dec 2026). For passives, the "volume" column is LCSC's "starting from" price or an estimate, as noted. Not from JLC: Euroclamp terminal blocks J1-J4 (bought separately).
 
-## 1. CH32V317 : vérification datasheet (CH32V303/305/307/317 DS V3.6)
+## 1. CH32V317: datasheet check (CH32V303/305/307/317 DS V3.6)
 
-- **PHY 10/100 intégré** avec Auto-MDIX (le CH32V307 n'a qu'un PHY 10M). Il faut seulement des magnétiques et un RJ45. VDD_ETH 3,2-3,45 V, VDD ≥ 3,0 V dès que l'USB ou l'Ethernet est utilisé.
-- **Pas de double bank.** 480 Ko de flash au total, dont une zone sans état d'attente configurable (192/224/256/288 Ko, le reste en SRAM), et le reste en zone lente (données). Bootloader système de 28 Ko.
-- Conséquence : selon la règle du cadrage, **flash SPI externe retenue**. Voir l'alternative au §4.
-- Référence JLC : CH32V317WCU6 (QFN-68) **C49188393**, extended, 2,97 $ (1+) / 1,94 $ (260+), 2 853 en stock.
+- **Built-in 10/100 PHY** with Auto-MDIX (the CH32V307 only has a 10M PHY). Only magnetics and an RJ45 are needed. VDD_ETH 3.2-3.45 V, VDD ≥ 3.0 V whenever USB or Ethernet is used.
+- **No dual bank.** 480 KB of flash in total, with a configurable zero-wait area (192/224/256/288 KB, the rest as SRAM) and the remainder in a slow area (data). 28 KB system bootloader.
+- Consequence: following the project's design rule, **external SPI flash is used**. See the alternative in section 4.
+- JLC reference: CH32V317WCU6 (QFN-68) **C49188393**, extended, $2.97 (1+) / $1.94 (260+), 2,853 in stock.
 
-## 2. Choix par fonction
+## 2. Choices by function
 
-| Fonction | Réf. retenue | LCSC | Type | $ 1+ / vol. | Pourquoi |
+| Function | Selected part | LCSC | Type | $ 1+ / vol. | Why |
 |---|---|---|---|---|---|
-| MCU | CH32V317WCU6 | C49188393 | Ext | 2,97 / 1,94 | décidé |
-| Magnétiques | intégrés au magjack (voir RJ45) | - | - | - | **08/12/2026** : Ronan passe au magjack vertical. Le transfo discret H1102NLT (C20623173) est retiré. |
-| RJ45 | Magjack vertical LINK-PP LPJD1155BDNL | C49274797 | Ext | ~3,6 (« à partir de ») | 08/12/2026. Magnétiques et Bob Smith intégrés, points milieux ligne PW+/PW- sur P9/P10, donc PoE-ready. 185 en stock seulement. Remplace le RJ45 nu C25168874 + H1102NLT. |
-| Buck 9-30 V → 5 V | **LMR51606XDBVR** | C21260865 | Ext | 0,74 / 0,41 | Synchrone, 4-65 V, 0,6 A, SOT-23-6. Tient le clamp du TVS (53 V). AP64060 (40 V) écarté pour cette raison. |
-| Inductance | SWPA4030S220MT 22 µH | C83472 | Ext | 0,056 / 0,035 | 400 kHz |
-| TVS entrée | SMAJ33A | C113966 | Ext | 0,042 / 0,024 | Clamp 53 V < 65 V. Fait aussi crowbar avec la PTC en cas d'inversion. |
-| Inversion polarité | SS34 | C8678 | **Basic** | 0,035 / 0,016 | Seuls ~150 mA passent par la diode (le courant des sorties revient par la borne GND). |
-| PTC entrée | mSMD050-33V (0,5 A hold, 1 A trip, 33 V) | C70112 | Ext | 0,056 / 0,029 | Tient les 30 V après déclenchement en crowbar |
-| LDO 3,3 V | ME6211C33M5G | C82942 | Ext | 0,054 / 0,031 | Après OR-ing 5 V (voir §3). Sur la carte basse depuis le 09/12 |
-| OR-ing | B5819W ×2 | C8598 | **Basic** | 0,024 / 0,013 | 5V_EXT et VBUS |
-| Optos | EL357N(C) ×4 | C42379244 | Ext | 0,055 / 0,033 | CTR 200-400 %, 3,75 kV |
-| ESD entrées | SD24C ×4 | C502536 | Ext | 0,038 / 0,023 | Standoff 24 V. Passer à 30-36 V si on garantit 24 V +10 %. |
-| MOSFET sorties | WST6066A ×2 | C148352 | Ext | 0,17 / 0,083 | 60 V, 120 mΩ à 2,5 V, piloté en direct à 3,3 V. AO3400A (basic, 30 V) écarté : trop juste en 24 V inductif. |
-| Roue libre | M7 1 A 1 000 V ×2 | C115218 | Ext | 0,009 / 0,006 | Vers V_IN. Une Schottky 40 V ne tient pas le clamp à 53 V. Aucun équivalent basic chez JLC. |
-| RS485 | SP3485EN-L/TR | C8963 | **Basic** | 0,23 / 0,11 | |
-| ESD RS485 | PSM712 | C32677 | **Basic** | 0,34 / 0,18 | |
-| 1-Wire | SRV05-4 + PTC 50 mA | C13612 + C20797 | Ext | 0,16 + 0,07 | ESD sur DQ et 3V3, sortie 3V3 limitée |
-| EEPROM MAC | 24AA02E48T-I/OT | C38987 | Ext | 0,58 / 0,32 | décidé |
-| Flash SPI | W25Q16JVSNIQ 16 Mbit | C2456211 | Ext | 1,12 / 0,66 | 2 Mo suffisent pour deux images + les assets web. W25Q32 C179173 : 1,50 / 0,94. |
-| Quartz | **8 MHz** 20 pF ±10 ppm, 5032 | C115962 | **Basic** | 0,25 / 0,14 | DS : HSE 3-25 MHz, 8 MHz typique, tolérance ≤ 40 ppm sur le V317. Le nanoCH32V317 (Ethernet 100M actif) tourne en HSE 8 MHz. Pas de 8 MHz basic en 3225. |
-| USB-C | 16P vertical SMD H10 (Hanxia) | C49261569 | Ext | 0,20 | 08/12/2026, remplace le C5178539 horizontal. |
-| Bouton | TS-1187A | C318884 | **Basic** | 0,02 / 0,011 | |
-| Liaison cartes | femelle 2×6 H 8,5 mm + mâle PZ254-2-06-Z-L13.8 | C2897407 + C3010532 | Ext | 0,26 + 0,17 / 0,17 + 0,10 | Le mâle de 15 mm prévu au gabarit n'existe pas chez JLC. Avec le 13,8 mm, l'insertion tombe à ~3,9 mm au lieu de 5,1 (longueur à vérifier sur la fiche). Sinon, un mâle de 15 mm acheté à part et soudé main. |
+| MCU | CH32V317WCU6 | C49188393 | Ext | 2.97 / 1.94 | decided |
+| Magnetics | built into the magjack (see RJ45) | - | - | - | **8 Dec 2026**: switched to the vertical magjack. The discrete H1102NLT transformer (C20623173) is removed. |
+| RJ45 | LINK-PP LPJD1155BDNL vertical magjack | C49274797 | Ext | ~3.6 ("starting from") | 8 Dec 2026. Built-in magnetics and Bob Smith, line centre taps PW+/PW- on P9/P10, so PoE-ready. Only 185 in stock. Replaces the bare RJ45 C25168874 + H1102NLT. |
+| 9-30 V → 5 V buck | **LMR51606XDBVR** | C21260865 | Ext | 0.74 / 0.41 | Synchronous, 4-65 V, 0.6 A, SOT-23-6. Withstands the TVS clamp voltage (53 V). AP64060 (40 V) rejected for this reason. |
+| Inductor | SWPA4030S220MT 22 µH (since changed to 47 µH SWPA4030S470MT, C54731) | C83472 | Ext | 0.056 / 0.035 | 400 kHz |
+| Input TVS | SMAJ33A | C113966 | Ext | 0.042 / 0.024 | 53 V clamp < 65 V. Also acts as a crowbar with the PTC if polarity is reversed. |
+| Reverse polarity | SS34 | C8678 | **Basic** | 0.035 / 0.016 | Only ~150 mA goes through the diode (output current returns through the GND terminal). |
+| Input PTC | mSMD050-33V (0.5 A hold, 1 A trip, 33 V) | C70112 | Ext | 0.056 / 0.029 | Withstands 30 V after tripping in crowbar mode |
+| 3.3 V LDO | ME6211C33M5G | C82942 | Ext | 0.054 / 0.031 | After the 5 V OR-ing (see section 3). On the lower board since 9 Dec |
+| OR-ing | B5819W ×2 | C8598 | **Basic** | 0.024 / 0.013 | 5V_EXT and VBUS |
+| Optos | EL357N(C) ×4 | C42379244 | Ext | 0.055 / 0.033 | CTR 200-400%, 3.75 kV |
+| Input ESD | SD24C ×4 | C502536 | Ext | 0.038 / 0.023 | 24 V standoff. Move to 30-36 V if 24 V +10% must be guaranteed. |
+| Output MOSFETs | WST6066A ×2 | C148352 | Ext | 0.17 / 0.083 | 60 V, 120 mΩ at 2.5 V, driven directly from 3.3 V. AO3400A (basic, 30 V) rejected: too tight for inductive 24 V loads. |
+| Flyback | M7 1 A 1,000 V ×2 | C115218 | Ext | 0.009 / 0.006 | To V_IN. A 40 V Schottky cannot withstand the 53 V clamp. No basic equivalent at JLC. |
+| RS485 | SP3485EN-L/TR | C8963 | **Basic** | 0.23 / 0.11 | |
+| RS485 ESD | PSM712 | C32677 | **Basic** | 0.34 / 0.18 | |
+| 1-Wire | SRV05-4 + 50 mA PTC | C13612 + C20797 | Ext | 0.16 + 0.07 | ESD on DQ and 3V3, current-limited 3V3 output |
+| MAC EEPROM | 24AA02E48T-I/OT | C38987 | Ext | 0.58 / 0.32 | decided |
+| SPI flash | W25Q16JVSNIQ 16 Mbit | C2456211 | Ext | 1.12 / 0.66 | 2 MB is enough for two images + web assets. W25Q32 C179173: 1.50 / 0.94. |
+| Crystal | **8 MHz** 20 pF ±10 ppm, 5032 | C115962 | **Basic** | 0.25 / 0.14 | DS: HSE 3-25 MHz, 8 MHz typical, tolerance ≤ 40 ppm on the V317. The nanoCH32V317 (100M Ethernet active) runs on an 8 MHz HSE. No basic 8 MHz part in 3225. |
+| USB-C | 16P vertical SMD H10 (Hanxia) | C49261569 | Ext | 0.20 | 8 Dec 2026, replaces the horizontal C5178539. |
+| Button | TS-1187A | C318884 | **Basic** | 0.02 / 0.011 | |
+| Board-to-board link | 2×6 female H 8.5 mm + male PZ254-2-06-Z-L13.8 | C2897407 + C3010532 | Ext | 0.26 + 0.17 / 0.17 + 0.10 | The 15 mm male header planned in the template does not exist at JLC. With the 13.8 mm one, insertion drops to ~3.9 mm instead of 5.1 (check the length in the datasheet). Otherwise, buy a 15 mm male header separately and hand-solder it. |
 
-## 3. Incohérences avec le cadrage (à trancher)
+## 3. Conflicts with the initial brief
 
-1. **[Décidé le 07/12/2026 : 5 V sur le header] OR-ing USB-C contre 3,3 V sur le header.** Si le buck produit du 3,3 V sur la carte basse, on ne peut pas faire d'OR-ing propre avec un USB 5 V sur la carte haute : une diode fait tomber le 3,3 V sous les 3,2 V que demande VDD_ETH. **Proposition :** le buck sort du 5 V, c'est le **5 V qui monte** sur le header (une broche « 3V3 » devient « 5V »), puis OR-ing par 2 B5819W et LDO 3,3 V sur la carte haute. La carte basse n'a pas besoin de 3,3 V : les pull-ups des optos sont côté MCU et les grilles sont pilotées en 3,3 V. Le BOM est chiffré sur cette option. Variante : garder le 3,3 V et ajouter un interrupteur de charge ou une diode idéale côté USB (+0,15 € environ, plus complexe).
-2. **« Magjack vertical PoE-ready ».** Rien en stock chez JLC. Proposition : transfo discret + RJ45 vertical nu. C'est plus PoE-ready qu'un magjack, car les centre-taps sont routables vers la zone non peuplée. Point ouvert 2 inchangé : vérifier la hauteur du RJ45 (13-16 mm) sous le capot.
-3. **« Pièces basic en priorité ».** C'est tenable pour les passifs, la RS485, les diodes, le quartz et le bouton, mais il reste **22 références extended** (12 en bas, 10 en haut, recompté le 23/12/2026). MCU, transfo, EEPROM et flash n'ont pas d'équivalent basic. Coût : 3 $ par référence extended et par commande, soit environ 66 $ par lot.
-4. **[Décidé le 07/12/2026 : flash externe conservée] Flash SPI.** La règle du cadrage l'impose, puisque le CH32V317 n'a pas de double bank. Pourtant, un OTA « copy-on-boot » tient dans la flash interne : appli ≤ ~220 Ko en zone rapide et image de staging en zone lente, avec un bootloader qui vérifie le CRC et reprend la copie après une coupure. Gain de 0,57 € en volume, au prix d'une marge plus faible pour la v2 (API ESPHome + Noise). Je garde la flash dans le BOM.
-5. **[Décidé le 09/12/2026] Protection, OR-ing et LDO sur la carte basse.** F10 (PTC), D10 (TVS), D2/D3 (OR-ing buck/VBUS), U5 (LDO) et C20/C23 passent sur la carte basse. Header : pin 1 TV+ (V+ brut du bornier J3), pin 3 VBUS (USB-C vers le bas), pin 4 +3V3 (vers le haut). Coût inchangé, seule la répartition haute/basse bouge (≈ 0,15 € de la haute vers la basse).
+1. **[Decided 7 Dec 2026: 5 V on the header; superseded on 9 Dec, see item 5] USB-C OR-ing versus 3.3 V on the header.** If the buck produces 3.3 V on the lower board, it cannot be cleanly OR-ed with 5 V USB on the upper board: a diode drops the 3.3 V below the 3.2 V that VDD_ETH needs. **Proposal:** the buck outputs 5 V, **5 V goes up** through the header (one "3V3" pin becomes "5V"), then OR-ing with 2 × B5819W and a 3.3 V LDO on the upper board. The lower board does not need 3.3 V: the opto pull-ups are on the MCU side and the gates are driven at 3.3 V. The BOM is costed on this option. Variant: keep 3.3 V and add a load switch or an ideal diode on the USB side (about +€0.15, more complex).
+2. **"PoE-ready vertical magjack".** *(Superseded on 8 Dec by the LPJD1155BDNL.)* Nothing in stock at JLC. Proposal: discrete transformer + bare vertical RJ45. This is more PoE-ready than a magjack, because the centre taps can be routed to the unpopulated area. Open point 2 unchanged: check the RJ45 height (13-16 mm) under the cover.
+3. **"Basic parts first".** Achievable for passives, RS485, diodes, crystal and button, but **22 extended references** remain (12 on the lower board, 10 on the upper board, recounted on 23 Dec 2026). The MCU, transformer, EEPROM and flash have no basic equivalent. Cost: $3 per extended reference and per order, i.e. about $66 per batch.
+4. **[Decided 7 Dec 2026: external flash kept] SPI flash.** The design rule requires it, since the CH32V317 has no dual bank. However, a copy-on-boot OTA would fit in internal flash: application ≤ ~220 KB in the fast area and staging image in the slow area, with a bootloader that checks the CRC and resumes the copy after a power cut. Saves €0.57 in volume, at the cost of less room for v2 (ESPHome API + Noise). The flash stays in the BOM.
+5. **[Decided 9 Dec 2026] Protection, OR-ing and LDO on the lower board.** F10 (PTC), D10 (TVS), D2/D3 (buck/VBUS OR-ing), U5 (LDO) and C20/C23 move to the lower board. Header: pin 1 TV+ (raw V+ from J3), pin 3 VBUS (USB-C, going down), pin 4 +3V3 (going up). Cost unchanged, only the split between boards moves (≈ €0.15 from upper to lower).
 
-## 4. Récapitulatif des coûts (€ / unité)
+## 4. Cost summary (€ / unit)
 
-| Poste | Proto (5-10 u) | 100 u | 1 000 u |
+| Item | Proto (5-10 pcs) | 100 pcs | 1,000 pcs |
 |---|---|---|---|
-| Électronique carte haute | 6,3 | ~4,9 | 3,8 |
-| Électronique carte basse | 1,85 | ~1,4 | 1,0 |
-| Boîtier CEM22-H (SOS Electronic) | 2,50 | 2,03 | 1,82 |
-| 4 × bornier ML254-5-V-L (prix du ML254-5-S-LCS, même gamme 4 pôles, SOS) | 2,75 | 2,24 | 2,06 |
-| 2 PCB (basse 2 couches, haute 4 couches ; prix encore calculés pour 2 × 2 couches, surcoût 4 couches à deviser) | ~1,5 | ~0,6 | ~0,3 |
-| Assemblage JLC (frais extended, joints, THT) | ~10-15 | ~1,2 | ~0,5 |
-| **Total** | **~25-30** | **~15,0** (12,4 avant magjack) | **~12,5** (9,5 avant magjack) |
+| Upper board electronics | 6.3 | ~4.9 | 3.8 |
+| Lower board electronics | 1.85 | ~1.4 | 1.0 |
+| CEM22-H enclosure (SOS Electronic) | 2.50 | 2.03 | 1.82 |
+| 4 × ML254-5-V-L terminal blocks (price of the ML254-5-S-LCS, same 4-pole range, SOS) | 2.75 | 2.24 | 2.06 |
+| 2 PCBs (2-layer lower, 4-layer upper; prices still based on 2 × 2 layers, 4-layer surcharge to be quoted) | ~1.5 | ~0.6 | ~0.3 |
+| JLC assembly (extended fees, joints, THT) | ~10-15 | ~1.2 | ~0.5 |
+| **Total** | **~25-30** | **~15.0** (12.4 before the magjack) | **~12.5** (9.5 before the magjack) |
 
-**Depuis le passage au magjack (08/12/2026, ≈ +2,6 € à 100 u et +3 € à 1 000 u, estimation), la cible de 10-15 € est tout juste tenue à 100 unités (≈ 15 €)**, boîtier et borniers compris. L'électronique seule revient à 4,8 € (1 000 u) ou ~6,3 € (100 u). Le boîtier et les borniers (~4,3 € à 100 u) coûtent plus que le MCU et la flash réunis.
+**Since the switch to the magjack (8 Dec 2026, about +€2.6 at 100 pcs and +€3 at 1,000 pcs, estimated), the €10-15 target is only just met at 100 units (≈ €15)**, enclosure and terminal blocks included. The electronics alone cost €4.8 (1,000 pcs) or ~€6.3 (100 pcs). The enclosure and terminal blocks (~€4.3 at 100 pcs) cost more than the MCU and flash combined.
 
-### Leviers d'économie
+### Ways to cut costs
 
-| Levier | Gain vol. | Risque |
+| Option | Volume saving | Risk |
 |---|---|---|
-| Supprimer la flash SPI (OTA copy-on-boot interne) | −0,57 € | marge firmware v2 |
-| MAC depuis l'ID usine WCH au lieu de l'EEPROM | −0,28 € | à vérifier : OUI IEEE de WCH, unicité garantie ? Contraire à la décision actuelle |
-| RJ45 CMS (C7421421) à la place du THT | +0,25 € de pièce, −0,2 à −0,4 € de THT | net ≈ 0 |
-| W25Q16 → W25Q32 si besoin de plus de place | +0,28 € | – |
+| Remove the SPI flash (internal copy-on-boot OTA) | −€0.57 | less firmware room for v2 |
+| MAC address from the WCH factory ID instead of the EEPROM | −€0.28 | to be checked: WCH IEEE OUI, guaranteed uniqueness? Goes against the current decision |
+| SMD RJ45 (C7421421) instead of THT | +€0.25 for the part, −€0.2 to −€0.4 of THT | net ≈ 0 |
+| W25Q16 → W25Q32 if more space is needed | +€0.28 | – |
 
-## 5. Points confirmés (07/12/2026)
+## 5. Confirmed points (7 Dec 2026)
 
-- **Borniers** : ML254-5-V-L chiffré au prix du ML254-5-S-LCS (4 pôles, même gamme) chez SOS Electronic : 0,69 € (4+), 0,56 € (100+), 0,52 € (600+). Le prix exact de la variante V-L reste à demander à SOS ou à Euroclamp.
-- **Quartz** : 8 MHz (voir tableau). Le schéma de l'EVT WCH n'a pas pu être consulté. La valeur s'appuie sur la datasheet et sur le devicetree Zephyr du nanoCH32V317.
-- **PTC, roue libre, header mâle** : références LCSC dans le tableau.
-- Reste ouvert : la hauteur du RJ45 et la largeur utile des cartes, à mesurer sur échantillon (voir le fil mécanique).
+- **Terminal blocks**: ML254-5-V-L costed at the price of the ML254-5-S-LCS (4 poles, same range) at SOS Electronic: €0.69 (4+), €0.56 (100+), €0.52 (600+). The exact price of the V-L variant still has to be requested from SOS or Euroclamp.
+- **Crystal**: 8 MHz (see table). The WCH EVT schematic could not be consulted. The value is based on the datasheet and the Zephyr devicetree of the nanoCH32V317.
+- **PTC, flyback, male header**: LCSC references in the table.
+- Still open: the RJ45 height and the usable board width, to be measured on a sample.

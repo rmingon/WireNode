@@ -1,115 +1,117 @@
-# Mécanique WireNode : boîtier Euroclamp CEM22-H
+# WireNode mechanics: Euroclamp CEM22-H enclosure
 
-Statut : **cotes tirées des plans fabricant, à valider sur échantillon** (aucun STEP du boîtier n'est publié par Euroclamp).
+Status: **dimensions taken from the manufacturer's drawings, to be validated on a sample** (Euroclamp does not publish a STEP model of the enclosure).
 
-## 1. Choix du boîtier : CEM22-H, et non CEM22-V
+## 1. Enclosure choice: CEM22-H, not CEM22-V
 
-| | CEM22-V | **CEM22-H** (retenu) |
+| | CEM22-V | **CEM22-H** (selected) |
 |---|---|---|
-| Cartes | **1 carte verticale**, 1 à 1,2 mm, le long d'un flanc | **2 cartes horizontales** empilées |
-| Borniers | ML254-5-S/D-LCS (picots coudés) | **ML254-5-V-L** (picots droits, version empilable) |
-| Bornes | 16 (4 × 4, pas 5 mm) | 16 (4 × 4, pas 5 mm) |
+| Boards | **1 vertical board**, 1 to 1.2 mm, along one side | **2 stacked horizontal boards** |
+| Terminal blocks | ML254-5-S/D-LCS (angled pins) | **ML254-5-V-L** (straight pins, stackable version) |
+| Terminals | 16 (4 × 4, 5 mm pitch) | 16 (4 × 4, 5 mm pitch) |
 
-Le texte commercial du CEM22-V parle de « 2 horizontal boards », mais son plan coté (vue de dessus, « p.c.b. / scheda ») montre une carte unique sur chant. L'architecture du projet (carte basse puissance / carte haute logique) correspond au CEM22-H.
+The CEM22-V marketing text mentions "2 horizontal boards", but its dimensioned drawing (top view, "p.c.b. / scheda") shows a single board standing on edge. The project's architecture (lower power board / upper logic board) matches the CEM22-H.
 
-Sources :
-- Plan CEM22-H : <https://media.soselectronic.com/KatList/Euroclamp/CEM22-H.pdf>
-- Plan CEM22-V : <https://media.soselectronic.com/KatList/Euroclamp/CEM22-V.pdf>
-- Fiche et STEP ML254-5-V-L : <https://www.euroclamp.it/index.php/product-view?view=prodotto&id=572>, <https://www.euroclamp.it/dw/ML254-5-V-L.stp>
+Sources:
+- CEM22-H drawing: <https://media.soselectronic.com/KatList/Euroclamp/CEM22-H.pdf>
+- CEM22-V drawing: <https://media.soselectronic.com/KatList/Euroclamp/CEM22-V.pdf>
+- ML254-5-V-L product page and STEP: <https://www.euroclamp.it/index.php/product-view?view=prodotto&id=572>, <https://www.euroclamp.it/dw/ML254-5-V-L.stp>
 
-## 2. Cotes relevées (mm)
+## 2. Dimensions (mm)
 
-Hauteurs mesurées depuis le plan d'appui sur le rail DIN. Les valeurs entre parenthèses sont recalculées depuis le plan (±0,3).
+Heights are measured from the plane that rests on the DIN rail. Values in parentheses are worked out from the drawing (±0.3).
 
-| Élément | Valeur |
+| Item | Value |
 |---|---|
-| Boîtier | 22,5 × 90 (98 avec pattes de clip) × 56,4 |
-| Gradins extérieurs | 17,6 / 34 / 50,4 / 56,4 ; plateau du capot : 45 de long, centré |
-| Épaisseur de carte dessinée | **1,0** |
-| Sous la carte basse (jusqu'au fond) | 10,6 |
-| Carte basse : dessous / dessus | (16,5) / (17,5) |
-| **Jeu libre entre cartes** | **15,4** (16,4 de face supérieure à face supérieure) |
-| Carte haute : dessous / dessus | (32,9) / (33,9) |
-| **Dessus carte haute → dessous du capot** | **21,0** (capot ≈ 1,5 d'épaisseur) |
-| Longueur carte basse / haute | (86,6) / (64,0), à confirmer |
-| Largeur de carte | **non cotée**. Les borniers font 20 de large dans 22,5 : la carte fait probablement 20 à 20,5. Gabarit actuel : 20,0 |
+| Enclosure | 22.5 × 90 (98 with clip tabs) × 56.4 |
+| Outer steps | 17.6 / 34 / 50.4 / 56.4; cover plateau: 45 long, centred |
+| Board thickness as drawn | **1.0** |
+| Below the lower board (down to the base) | 10.6 |
+| Lower board: bottom / top | (16.5) / (17.5) |
+| **Free gap between boards** | **15.4** (16.4 from top face to top face) |
+| Upper board: bottom / top | (32.9) / (33.9) |
+| **Top of upper board → underside of cover** | **21.0** (cover ≈ 1.5 thick) |
+| Lower / upper board length | (86.6) / (64.0), to be confirmed |
+| Board width | **not dimensioned**. The terminal blocks are 20 wide in a 22.5 enclosure, so the board is probably 20 to 20.5. Current template: 20.0 |
 
-### Borniers ML254-5-V-L (relevés sur le STEP)
+### ML254-5-V-L terminal blocks (measured on the STEP model)
 
-- Corps 9,5 (profondeur) × 15,3 (hauteur) × 20 (4 pôles au pas de 5).
-- Picots 0,8 × 1,0, dépassant de 3,5 sous le corps. Perçage 1,3, pastille 2,2 × 2,6.
-- Axe des vis à 4,45 de la face câble ; **picots décalés de 0,55 vers l'intérieur** par rapport à l'axe des vis.
-- Axes des vis (vue de dessus, depuis le centre) : rangée basse **±38,65** (entraxe 77,3), rangée haute **±27,35** (entraxe 54,7). Pôles à ±2,5 et ±7,5 du centre (3,75 + 5k depuis le flanc).
-- Donc picots : carte basse à **±38,10**, carte haute à **±26,80**.
+- Body 9.5 (depth) × 15.3 (height) × 20 (4 poles, 5 pitch).
+- Pins 0.8 × 1.0, extending 3.5 below the body. Hole 1.3, pad 2.2 × 2.6.
+- Screw axis 4.45 from the cable side; **pins offset 0.55 inwards** from the screw axis.
+- Screw axes (top view, from the centre): lower row **±38.65** (77.3 apart), upper row **±27.35** (54.7 apart). Poles at ±2.5 and ±7.5 from the centre (3.75 + 5k from the side).
+- Pins are therefore at **±38.10** on the lower board and **±26.80** on the upper board.
 
-## 3. Budgets de hauteur des composants
+## 3. Component height budgets
 
-| Face | Hauteur max. conseillée |
+| Side | Recommended max. height |
 |---|---|
-| Carte basse, Bottom | 3 (10,6 disponibles, mais garder de la marge pour le clip DIN) |
-| Carte basse, Top (sous la carte haute) | 11 |
-| Carte haute, Bottom | 3 |
-| Carte haute, Top, sous le plateau du capot (\|x\| < 21) | 19 |
-| Carte haute, Top, entre le plateau et les borniers hauts | ≈ 15 |
+| Lower board, bottom | 3 (10.6 available, but keep some margin for the DIN clip) |
+| Lower board, top (under the upper board) | 11 |
+| Upper board, bottom | 3 |
+| Upper board, top, under the cover plateau (\|x\| < 21) | 19 |
+| Upper board, top, between the plateau and the upper terminal blocks | ≈ 15 |
 
-Les 11 + 3 mm des deux faces en regard laissent environ 1,4 mm de marge dans les 15,4 mm.
+The 11 + 3 mm of the two facing sides leave about 1.4 mm of margin in the 15.4 mm gap.
 
-## 4. Liaison entre cartes : header 2×6 au pas de 2,54
+## 4. Board-to-board link: 2×6 header, 2.54 pitch
 
-Montage : **mâle à broches longues sur la carte basse (Top)**, **barrette femelle H 8,5 sur la carte haute (Bottom)**. La broche 1 est à la même position XY sur les deux cartes (l'empreinte femelle n'est pas miroitée).
+Assembly: **long-pin male header on the lower board (top)**, **8.5 mm high female header on the upper board (bottom)**. Pin 1 has the same XY position on both boards (the female footprint is not mirrored).
 
-Calcul de l'empilement :
+Stack-up:
 
 ```
-dessus carte basse              17,5
-+ plastique du mâle              2,5  -> 20,0
-air                              4,4  -> 24,4 = face d'entrée de la femelle
-femelle H 8,5                         -> 32,9 = dessous carte haute
-broche côté contact 9,5 -> pointe à 29,5, soit 5,1 mm d'insertion
-profondeur utile femelle ≈ 6,0 -> 0,9 mm de jeu d'enfoncement (cible 0,5 à 1)
+top of lower board              17.5
++ male header plastic            2.5  -> 20.0
+air                              4.4  -> 24.4 = entry face of the female header
+female header, H 8.5                  -> 32.9 = underside of upper board
+9.5 contact-side pin -> tip at 29.5, i.e. 5.1 mm of insertion
+usable female depth ≈ 6.0 -> 0.9 mm of clearance (target 0.5 to 1)
 ```
 
-Spécification d'achat :
-- **Mâle** : 2×6, droit, plastique 2,5, longueur totale **15 mm** (queue 3 / plastique 2,5 / contact 9,5). Avec une carte de 1,0 mm, la queue dépasse de 2 mm sous la carte basse.
-- **Femelle** : 2×6, droite, **H 8,5** (standard), traversante.
-- Avant de commander, vérifier sur la fiche technique la répartition queue / contact du mâle et la profondeur d'insertion de la femelle. Si le mâle de 15 mm a une queue plus longue, la conserver et ajuster le contact à 9,0-9,5.
-- Détrompage : **broche 12 retirée sur le mâle, alvéole 12 bouchée sur la femelle** (une broche coupée suffit). Les cartes rectangulaires peuvent se monter tournées de 180° : le détrompage est donc indispensable.
-- Position actuelle du gabarit : centre à x = +14, y = 0 (côté opposé au RJ45).
+Purchasing specification:
+- **Male**: 2×6, straight, 2.5 plastic, **15 mm** total length (3 tail / 2.5 plastic / 9.5 contact). With a 1.0 mm board, the tail sticks out 2 mm below the lower board.
+- **Female**: 2×6, straight, **H 8.5** (standard), through-hole.
+- Before ordering, check the male header's tail / contact split and the female header's insertion depth in the datasheets. If the 15 mm male header has a longer tail, keep it and adjust the contact length to 9.0-9.5.
+- Keying: **pin 12 removed on the male header, position 12 plugged on the female header** (one cut pin is enough). The rectangular boards can be fitted rotated by 180°, so keying is essential.
+- Current position in the template: centre at x = +14, y = 0 (opposite the RJ45).
 
-## 5. RJ45 vertical (top-entry) sous le capot
+## 5. Vertical (top-entry) RJ45 under the cover
 
-Volume disponible : **21 mm** au-dessus de la carte haute, sous le plateau de 45 mm, sur 20 mm de large. Un RJ45 vertical de 16 × 17 × 16,7 rentre ; sa face d'entrée se trouve alors à environ 4,3 mm sous le capot (≈ 5,8 sous la surface extérieure). La fiche passe par une découpe d'environ 14,5 × 14 dans le capot (modification proposée par Euroclamp, ou fraisage). Le levier de la fiche reste accessible.
+Available volume: **21 mm** above the upper board, under the 45 mm plateau, 20 mm wide. A 16 × 17 × 16.7 vertical RJ45 fits. Its entry face is then about 4.3 mm below the cover (≈ 5.8 below the outer surface). The plug goes through a cutout of about 14.5 × 14 in the cover (a modification offered by Euroclamp, or milled). The plug's latch stays accessible.
 
-Pistes de références (à valider en fonction du stock LCSC) :
-1. **Recommandé (PoE-ready, BOM la plus basse)** : RJ45 vertical 8P8C sans magnétique + transformateur 10/100 CMS 1CT:1CT séparé. Les points milieux côté ligne sont routés vers la zone PD non peuplée (v2) au lieu d'une terminaison Bob Smith figée. Les LEDs d'état sont de toute façon en face avant.
-2. **MagJack vertical avec PoE** : LINK-PP LPJD0101BENL ou LPJD0514BENL (10/100, 802.3af, 16 × 16,8 × 16,7, LEDs vert/jaune). Rentre en hauteur, mais je ne les ai pas trouvés chez LCSC.
-3. **À éviter pour le PoE-ready** : les MagJacks verticaux avec terminaison Bob Smith intégrée (« Bst circuit: Yes » sans PoE, par ex. LPJD4012BENL, LCSC C22457475). Leurs points milieux ne sont pas accessibles.
+> The part finally selected is the LINK-PP LPJD1155BDNL, see "Vertical magjack and USB-C" in [`hardware/kicad/README.md`](../kicad/README.md). The list below is the initial study.
 
-Enveloppe réservée dans le gabarit : 17 × 16,2, H max. 20, centre à x = -10, y = 0 (sous le plateau, côté opposé au header).
+Candidate parts (to be validated against LCSC stock):
+1. **Recommended (PoE-ready, lowest BOM cost)**: vertical 8P8C RJ45 without magnetics + separate SMD 10/100 1CT:1CT transformer. The line-side centre taps are routed to the unpopulated PD area (v2) instead of a fixed Bob Smith termination. The status LEDs are on the front panel anyway.
+2. **Vertical MagJack with PoE**: LINK-PP LPJD0101BENL or LPJD0514BENL (10/100, 802.3af, 16 × 16.8 × 16.7, green/yellow LEDs). The height fits, but they were not found at LCSC.
+3. **To avoid for PoE-ready**: vertical MagJacks with built-in Bob Smith termination ("Bst circuit: Yes" without PoE, e.g. LPJD4012BENL, LCSC C22457475). Their centre taps are not accessible.
 
-## 6. Fichiers
+Envelope reserved in the template: 17 × 16.2, max. H 20, centre at x = -10, y = 0 (under the plateau, opposite the header).
 
-| Fichier | Rôle |
+## 6. Files
+
+| File | Role |
 |---|---|
-| `mechanical.json` | Toutes les cotes (source unique) |
-| `gen_boards.py` | Génère les PCB KiCad (contours, borniers, header, enveloppe RJ45, notes) |
-| `gen_mockup.py` | Maquette 3D d'encombrement en STEP (CadQuery) |
-| `wirenode-stack.step` | Maquette générée : 2 cartes, 4 borniers, header, RJ45, plateau du capot |
-| `wirenode-stack-side.png` | Vue de côté de la maquette |
-| `../kicad/lower`, `../kicad/upper` | Gabarits de cartes (KiCad 7, ouvrables en KiCad 8) |
-| `../kicad/lib/WireNode.pretty` | Empreintes ML254-5-V-L, header mâle et femelle 2×6 détrompés, enveloppe RJ45 |
+| `mechanical.json` | All dimensions (single source) |
+| `gen_boards.py` | Generates the KiCad PCBs (outlines, terminal blocks, header, RJ45 envelope, notes) |
+| `gen_mockup.py` | 3D space-claim model in STEP (CadQuery) |
+| `wirenode-stack.step` | Generated model: 2 boards, 4 terminal blocks, header, RJ45, cover plateau |
+| `wirenode-stack-side.png` | Side view of the model |
+| `../kicad/lower`, `../kicad/upper` | Board templates (KiCad 7, can be opened in KiCad 8) |
+| `../kicad/lib/WireNode.pretty` | Footprints: ML254-5-V-L, keyed 2×6 male and female headers, RJ45 envelope |
 
-Régénérer après modification de `mechanical.json` :
+To regenerate after changing `mechanical.json`:
 
 ```
 python3 hardware/mechanical/gen_boards.py
 pip install cadquery && python3 hardware/mechanical/gen_mockup.py
 ```
 
-## 7. Reste à valider sur échantillon
+## 7. Still to be validated on a sample
 
-Commander 2 CEM22-H et 8 ML254-5-V-L (SOS electronic), puis mesurer :
-1. La largeur et la longueur exactes des cartes, ainsi que les encoches ou ergots des glissières.
-2. L'épaisseur de carte acceptée par les glissières : 1,0 au plan. Si 1,6 ne passe pas, commander en 1,0 chez JLCPCB.
-3. La hauteur réelle sous le capot et la zone fraisable pour la découpe RJ45.
-4. La présence de nervures internes (le plan montre un élément vertical vers x ≈ ±16).
+Order 2 CEM22-H and 8 ML254-5-V-L (SOS electronic), then measure:
+1. The exact board width and length, and any notches or lugs in the guides.
+2. The board thickness the guides accept: 1.0 on the drawing. If 1.6 does not fit, order 1.0 boards from JLCPCB.
+3. The real height under the cover and the area that can be milled for the RJ45 cutout.
+4. Any internal ribs (the drawing shows a vertical element around x ≈ ±16).

@@ -11,6 +11,7 @@
 </p>
 
 <p align="center">
+  <a href="#why-wirenode">Why WireNode</a> ·
   <a href="#hardware">Hardware</a> ·
   <a href="#firmware">Firmware</a> ·
   <a href="#home-assistant">Home Assistant</a> ·
@@ -31,6 +32,21 @@ WireNode is an open hardware I/O node that connects the low-voltage signals in y
 - **Shows up by itself.** MQTT Discovery, mDNS and a built-in configuration page.
 - **Safe updates.** Over-the-air updates roll back to the previous firmware if the new one doesn't come up healthy.
 - **PoE-ready.** The Ethernet centre taps are brought out for a future 802.3af power stage. Version 1 has no PoE.
+
+## Why WireNode?
+
+There are already good ways to get panel signals into Home Assistant. This is where WireNode is meant to fit:
+
+| | WireNode v1 | ESP32 Ethernet board with ESPHome | Modbus I/O module |
+|---|---|---|---|
+| **Field wiring** | Isolated inputs, 24 V outputs and screw terminals on the boards | Depends on the board, often needs extra circuits | Usually built in |
+| **Home Assistant** | MQTT Discovery, needs a broker | Native ESPHome integration | Modbus integration, registers described in YAML |
+| **Custom logic** | Change the C firmware | Easy, in YAML | Usually none |
+| **Wi-Fi and Bluetooth** | None | Usually available | Usually none |
+| **Design files** | Open hardware and firmware | Depends on the board | Usually closed |
+| **Maturity** | **Not built yet** | Proven, large community | Proven |
+
+If you need something that works today, or want to write your own automations on the device, choose ESPHome. WireNode is for people who want one small, open, wired device for the panel, with the field circuits already included.
 
 ## Hardware
 
@@ -176,8 +192,6 @@ WireNode/
 └── docs/images/       Pictures used on this page
 ```
 
-The detailed documents in these folders are currently in French.
-
 ## Roadmap
 
 **Version 1**
@@ -199,7 +213,7 @@ The detailed documents in these folders are currently in French.
 
 ## Contributing
 
-Reviews of the schematics and layout are especially useful before the first prototypes. [Open an issue](https://github.com/rmingon/WireNode/issues) to report a problem or suggest a change.
+Reviews of the schematics and layout are especially useful before the first prototypes. The [open issues](https://github.com/rmingon/WireNode/issues) list the points that need a second pair of eyes. [Open a new one](https://github.com/rmingon/WireNode/issues/new) to report a problem or suggest a change.
 
 ## License
 

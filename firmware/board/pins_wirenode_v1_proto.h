@@ -1,7 +1,7 @@
 /*
  * Brochage WireNode v1 (carte haute), CH32V317WCU6 QFN-68.
  *
- *   Aligné sur hardware/kicad/README.md, « Affectation des broches »
+ *   Matches hardware/kicad/README.md, "Pin assignment"
  *   (schémas v1, LEDs et grilles déplacées le 22/12/2026 pour le routage).
  *   Toute modification du schéma se reporte ici et nulle part ailleurs.
  *   Le code n'utilise que les noms PIN_xxx / BOARD_xxx ci-dessous.

@@ -1,168 +1,170 @@
-# WireNode — firmware v1 (CH32V317)
+# WireNode firmware v1 (CH32V317)
 
-Squelette du firmware de la carte haute : Ethernet 10/100, DHCP, mDNS, NTP,
-MQTT Discovery pour Home Assistant, page web de configuration, OTA avec
-retour arrière, bouton. Modbus RTU, comptage d'impulsions et 1-Wire sont des
-stubs dont l'interface est posée.
+Base firmware for the upper board: 10/100 Ethernet, DHCP, mDNS, NTP, MQTT
+Discovery for Home Assistant, web configuration page, OTA updates with
+rollback, button. Modbus RTU and 1-Wire are stubs with their interfaces in
+place. Pulse counting has a basic version.
 
-> **Tout le brochage est dans `board/pins_wirenode_v1_proto.h`** et nulle part
-> ailleurs. Il est aligné sur les schémas v1 (`hardware/kicad/README.md`,
-> « Affectation des broches »). Le matériel n'est pas encore fabriqué.
+> **The whole pinout is in `board/pins_wirenode_v1_proto.h`** and nowhere else.
+> It matches the v1 schematics (`hardware/kicad/README.md`, "Pin assignment").
+> The hardware has not been built yet.
 
-## Choix techniques
+## Technical choices
 
-| Sujet | Choix | Pourquoi |
+| Topic | Choice | Why |
 |---|---|---|
-| Toolchain | GCC RISC-V « upstream » (`gcc-riscv64-unknown-elf` 13 + picolibc, paquets Ubuntu) | Installable en une commande en CI, reproductible, sans compte ni IDE. `-march=rv32imac_zicsr_zifencei -mabi=ilp32`. xPack (`riscv-none-elf-`) et MounRiver (`riscv-wch-elf-`) restent utilisables via `-DRISCV_PREFIX=`. |
-| Interruptions | Attribut standard `interrupt("machine")`, HPE désactivé | Évite l'extension `WCH-Interrupt-fast` propre au GCC de WCH. Coût : quelques cycles par ISR, sans importance ici. |
-| Build | CMake + Ninja | Standard, CI simple. |
-| SDK | StdPeriph WCH (`openwch/ch32v307`, révision figée) | Seul SDK officiel couvrant le V317. Récupéré au build par `scripts/fetch_deps.sh`, **pas copié dans le dépôt** : sa licence (« used for microcontroller manufactured by WCH ») n'est pas OSI. |
-| Pile TCP/IP | **lwIP 2.2.1** (NO_SYS, API raw) | Voir ci-dessous. |
-| RTOS | Aucun : boucle coopérative | Suffisant pour la v1, RAM préservée. |
-| Horloge | HSE 8 MHz → **SYSCLK 144 MHz** (HCLK 144, APB2 144, APB1 72) | Requis pour l'Ethernet du V317. Le PHY exige HSE 8 MHz (PLL3 ×12,5 = 100 MHz). MDC = 144/62 = 2,3 MHz (< 2,5 MHz). Flash SPI à 18 MHz. Effacement/programmation de la flash interne avec HCLK/2 (règle WCH > 120 MHz). |
+| Toolchain | Upstream RISC-V GCC (`gcc-riscv64-unknown-elf` 13 + picolibc, Ubuntu packages) | Installs with one command in CI, reproducible, no account or IDE needed. `-march=rv32imac_zicsr_zifencei -mabi=ilp32`. xPack (`riscv-none-elf-`) and MounRiver (`riscv-wch-elf-`) still work through `-DRISCV_PREFIX=`. |
+| Interrupts | Standard `interrupt("machine")` attribute, HPE disabled | Avoids the `WCH-Interrupt-fast` extension, which only exists in WCH's GCC. Cost: a few cycles per ISR, which doesn't matter here. |
+| Build | CMake + Ninja | Standard, simple CI. |
+| SDK | WCH StdPeriph (`openwch/ch32v307`, pinned revision) | The only official SDK that covers the V317. Fetched at build time by `scripts/fetch_deps.sh`, **not copied into the repository**: its license ("used for microcontroller manufactured by WCH") is not OSI-approved. |
+| TCP/IP stack | **lwIP 2.2.1** (NO_SYS, raw API) | See below. |
+| RTOS | None: cooperative loop | Enough for v1, saves RAM. |
+| Clock | 8 MHz HSE → **144 MHz SYSCLK** (HCLK 144, APB2 144, APB1 72) | Required for Ethernet on the V317. The PHY needs an 8 MHz HSE (PLL3 ×12.5 = 100 MHz). MDC = 144/62 = 2.3 MHz (< 2.5 MHz). SPI flash at 18 MHz. Internal flash is erased and programmed at HCLK/2 (WCH rule above 120 MHz). |
 
-### lwIP plutôt que WCHNET
+### Why lwIP and not WCHNET
 
-- **Open source (BSD)** : cohérent avec la certification OSHWA visée. WCHNET n'est
-  livré qu'en binaire (`libwchnet.a`), compilé avec le GCC de WCH.
-- **Briques prêtes** : client MQTT, répondeur mDNS, SNTP, httpd, DHCP, DNS
-  (avec résolution `.local`). Avec WCHNET il faut écrire MQTT, mDNS et HTTP
-  au-dessus de sockets.
-- **v2 (API native ESPHome)** : besoin d'un serveur TCP 6053 et de Noise ;
-  l'API raw lwIP s'y prête et le code est auditable.
-- Coût : écrire le pilote MAC/PHY (`app/eth_ch32v317.c`, ~200 lignes, séquence
-  reprise du pilote WCH) et ~25 Ko de flash en plus. Aujourd'hui :
-  **appli ≈ 107 Ko / 240 Ko, RAM ≈ 51 Ko / 64 Ko** (dont 14 Ko de tas lwIP,
-  15 Ko de pbufs, 9 Ko de tampons DMA).
+- **Open source (BSD)**: consistent with the planned OSHWA certification. WCHNET
+  only ships as a binary (`libwchnet.a`), built with WCH's GCC.
+- **Ready-made parts**: MQTT client, mDNS responder, SNTP, httpd, DHCP, DNS
+  (with `.local` resolution). With WCHNET, MQTT, mDNS and HTTP would have to be
+  written on top of sockets.
+- **v2 (native ESPHome API)**: needs a TCP server on port 6053 and Noise. The
+  lwIP raw API suits this, and the code can be audited.
+- Cost: writing the MAC/PHY driver (`app/eth_ch32v317.c`, ~200 lines, sequence
+  taken from the WCH driver) and ~25 KB more flash. Today:
+  **application ≈ 107 KB / 240 KB, RAM ≈ 51 KB / 64 KB** (including 14 KB of
+  lwIP heap, 15 KB of pbufs and 9 KB of DMA buffers).
 
-## Arborescence
+## Layout
 
 ```
 firmware/
-  CMakeLists.txt, cmake/        build et toolchain
-  scripts/fetch_deps.sh         SDK WCH + lwIP (révisions figées)
-  scripts/mkimage.py            image OTA .wnimg + image usine
-  ld/                           scripts de liens (memory.ld = carte mémoire)
-  common/                       partagé bootloader/appli : startup, CRC, W25Q,
-                                bloc de contrôle OTA, flash interne, en-tête d'image
-  board/                        couche matérielle + pins_<carte>.h
-  bootloader/                   bootloader OTA (16 Ko)
-  app/                          application (réseau, MQTT, web, OTA, E/S)
-  tests/                        test hôte du format d'image
+  CMakeLists.txt, cmake/        build and toolchain
+  scripts/fetch_deps.sh         WCH SDK + lwIP (pinned revisions)
+  scripts/mkimage.py            .wnimg OTA image + factory image
+  ld/                           linker scripts (memory.ld = memory map)
+  common/                       shared by bootloader and app: startup, CRC, W25Q,
+                                OTA control block, internal flash, image header
+  board/                        hardware layer + pins_<board>.h
+  bootloader/                   OTA bootloader (16 KB)
+  app/                          application (network, MQTT, web, OTA, I/O)
+  tests/                        host test for the image format
 ```
 
-## Carte mémoire
+## Memory map
 
-Flash interne (option octets utilisateur **FLASH-256K + RAM-64K**, à programmer
-une fois en production avec WCH-LinkUtility) :
+Internal flash (user option bytes **FLASH-256K + RAM-64K**, programmed once in
+production with WCH-LinkUtility):
 
-| Adresse | Taille | Contenu |
+| Address | Size | Content |
 |---|---|---|
-| 0x00000 | 16 Ko | bootloader |
-| 0x04000 | 240 Ko | application |
+| 0x00000 | 16 KB | bootloader |
+| 0x04000 | 240 KB | application |
 
-Flash SPI W25Q16 (2 Mo) :
+W25Q16 SPI flash (2 MB):
 
-| Adresse | Taille | Contenu |
+| Address | Size | Content |
 |---|---|---|
-| 0x000000 | 2 × 4 Ko | bloc de contrôle OTA (copies A/B, séquence + CRC) |
-| 0x002000 | 2 × 4 Ko | configuration (copies A/B) |
-| 0x004000 | 4 Ko | compteurs d'impulsions (à venir) |
-| 0x010000 | 256 Ko | slot *staging* (image reçue) |
-| 0x050000 | 256 Ko | slot *backup* (image précédente) |
-| 0x090000 | ~1,4 Mo | libre (assets web, journaux, v2) |
+| 0x000000 | 2 × 4 KB | OTA control block (A/B copies, sequence + CRC) |
+| 0x002000 | 2 × 4 KB | configuration (A/B copies) |
+| 0x004000 | 4 KB | pulse counters (planned) |
+| 0x010000 | 256 KB | *staging* slot (received image) |
+| 0x050000 | 256 KB | *backup* slot (previous image) |
+| 0x090000 | ~1.4 MB | free (web assets, logs, v2) |
 
-## OTA et retour arrière
+## OTA and rollback
 
-1. `POST /update` avec le fichier `.wnimg` (en-tête 64 o : magic, id matériel,
-   taille, CRC-32, version). L'appli l'écrit en flux dans le slot *staging*,
-   vérifie l'en-tête puis relit le CRC depuis la flash.
-2. Bloc de contrôle → `PENDING`, redémarrage.
-3. Bootloader : sauvegarde l'image courante dans *backup* (`COPYING`), copie
-   *staging* en flash interne, vérifie, passe en `TRIAL`.
-4. L'appli confirme (`CONFIRMED`) après 60 s « saine » (lien + IP, et MQTT
-   connecté s'il est activé). Le watchdog (~4 s) est armé par le bootloader.
-5. Après 3 démarrages sans confirmation, le bootloader restaure *backup*.
-   Une coupure à n'importe quelle étape reprend au bon état (copies A/B,
-   état `COPYING` rejoué).
+1. `POST /update` with the `.wnimg` file (64-byte header: magic, hardware ID,
+   size, CRC-32, version). The application streams it into the *staging* slot,
+   checks the header, then checks the CRC by reading the flash back.
+2. Control block → `PENDING`, reboot.
+3. Bootloader: saves the current image to *backup* (`COPYING`), copies *staging*
+   to internal flash, verifies it and switches to `TRIAL`.
+4. The application confirms (`CONFIRMED`) after 60 s in a healthy state (link +
+   IP, and MQTT connected if enabled). The bootloader arms the watchdog (~4 s).
+5. After 3 boots without confirmation, the bootloader restores *backup*.
+   A power cut at any step resumes in the right state (A/B copies, `COPYING`
+   state replayed).
 
-Une image flashée par SWD reçoit un en-tête synthétique à la première OTA, donc
-le retour arrière marche dès la première mise à jour.
+An image flashed over SWD gets a synthetic header at the first OTA update, so
+rollback works from the very first update.
 
-**Limites v1** : intégrité par CRC seulement (pas de signature) ; l'upload est
-protégé seulement si un mot de passe web est défini. Signature Ed25519 à
-ajouter avant toute diffusion publique d'images.
+**v1 limits**: integrity relies on a CRC only (no signature), and the upload is
+protected only if a web password is set. Ed25519 signatures must be added before
+any public release of images.
 
 ## Home Assistant (MQTT Discovery)
 
-Identifiant : `wirenode-xxxxxx` (3 derniers octets de la MAC). Broker par défaut
-`homeassistant.local:1883`. Messages retenus sur
-`homeassistant/<composant>/wirenode-xxxxxx/<objet>/config` :
+Identifier: `wirenode-xxxxxx` (last 3 bytes of the MAC address). Default broker:
+`homeassistant.local:1883`. Retained messages on
+`homeassistant/<component>/wirenode-xxxxxx/<object>/config`:
 
-| Entité | Composant | État / commande |
+| Entity | Component | State / command |
 |---|---|---|
 | Input 1-4 | `binary_sensor` | `<id>/input/N` ON/OFF |
 | Counter 1-4 | `sensor` (total_increasing) | `<id>/counter/N` |
-| Output 1-2 | `switch` | `<id>/output/N`, commande `<id>/output/N/set` |
+| Output 1-2 | `switch` | `<id>/output/N`, command `<id>/output/N/set` |
 | Uptime | `sensor` (diagnostic) | `<id>/uptime` |
 | Restart | `button` | `<id>/restart` |
 
-Disponibilité : `<id>/status` online/offline (LWT). Republication complète
-quand HA publie `online` sur `homeassistant/status`.
+Availability: `<id>/status` online/offline (LWT). Everything is published again
+when Home Assistant sends `online` on `homeassistant/status`.
 
-## Page web
+## Web page
 
-`http://wirenode-xxxxxx.local/` (annoncée en mDNS `_http._tcp`) : état,
-sorties, réseau (DHCP ou IP fixe), MQTT, mot de passe, mise à jour,
-redémarrage. API : `GET /status.json`, `POST /config`, `/output`, `/update`,
-`/reboot`. Les POST exigent `Authorization: Basic admin:<mdp>` si un mot de
-passe est défini.
+`http://wirenode-xxxxxx.local/` (announced over mDNS as `_http._tcp`): status,
+outputs, network (DHCP or static IP), MQTT, password, update, reboot. API:
+`GET /status.json`, `POST /config`, `/output`, `/update`, `/reboot`. POST
+requests need `Authorization: Basic admin:<password>` if a password is set.
 
-## Bouton
+## Button
 
-- appui court (< 2 s) : redémarrage ;
-- appui long (≥ 5 s, la LED d'état clignote vite, relâcher pour valider) :
-  DHCP, nom d'hôte par défaut et mot de passe web effacé. MQTT conservé.
+- short press (< 2 s): reboot;
+- long press (≥ 5 s, the status LED blinks fast, release to confirm): back to
+  DHCP, default hostname, web password cleared. MQTT settings are kept.
 
-## Compiler
+## Build
 
 ```sh
 sudo apt install gcc-riscv64-unknown-elf picolibc-riscv64-unknown-elf cmake ninja-build
-cmake -S firmware -B firmware/build -G Ninja   # lance fetch_deps.sh si besoin
+cmake -S firmware -B firmware/build -G Ninja   # runs fetch_deps.sh if needed
 cmake --build firmware/build
 ```
 
-Sorties dans `firmware/build/` : `wirenode-factory.bin` (bootloader + appli, à
-flasher en 0x0 par SWD avec WCH-LinkE), `wirenode-app.wnimg` (OTA),
-`.elf/.hex/.map`. La CI (`.github/workflows/firmware.yml`) compile à chaque
-push et publie ces fichiers en artefacts.
+Output in `firmware/build/`: `wirenode-factory.bin` (bootloader + application,
+flash at 0x0 over SWD with a WCH-LinkE), `wirenode-app.wnimg` (OTA),
+`.elf/.hex/.map`. CI (`.github/workflows/firmware.yml`) builds on every push and
+publishes these files as artifacts.
 
-Autre carte / brochage : `-DWIRENODE_BOARD=<nom>` → `board/pins_<nom>.h`.
+Other board or pinout: `-DWIRENODE_BOARD=<name>` → `board/pins_<name>.h`.
 
-## État
+## Status
 
-| Fonction | État |
+"Done" means written and compiling. Nothing has run on WireNode hardware yet.
+
+| Function | Status |
 |---|---|
-| Démarrage, horloges, tick, watchdog, console UART | fait |
-| Pilote MAC/PHY 10/100 (polling, DMA chaîné) | fait, **à valider sur carte** |
-| DHCP / IP fixe, DNS, mDNS, SNTP | fait |
-| MAC depuis 24AA02E48 (repli : adresse locale dérivée de l'UID) | fait |
-| Configuration persistante (flash SPI A/B) | fait |
-| MQTT + Discovery, commandes sorties, restart | fait |
-| Page web + API | fait |
-| OTA + bootloader + rollback | fait, **à valider sur carte** |
-| Bouton court/long | fait |
-| Entrées : anti-rebond + comptage par scrutation 1 ms | provisoire (passer en EXTI/timer + sauvegarde des compteurs) |
-| Modbus RTU maître | stub (UART, DE, CRC16) |
-| 1-Wire | stub (reset/présence) |
-| Console USB-C (CDC) | à faire (console sur UART en attendant) |
+| Startup, clocks, tick, watchdog, UART console | done |
+| 10/100 MAC/PHY driver (polling, chained DMA) | done, **to be validated on the board** |
+| DHCP / static IP, DNS, mDNS, SNTP | done |
+| MAC address from 24AA02E48 (fallback: local address derived from the UID) | done |
+| Persistent configuration (SPI flash, A/B) | done |
+| MQTT + Discovery, output commands, restart | done |
+| Web page + API | done |
+| OTA + bootloader + rollback | done, **to be validated on the board** |
+| Short/long button press | done |
+| Inputs: debounce + counting by 1 ms polling | temporary (move to EXTI/timer and save the counters) |
+| Modbus RTU master | stub (UART, DE, CRC16) |
+| 1-Wire | stub (reset/presence) |
+| USB-C console (CDC) | to do (console on UART for now) |
 
-## À vérifier sur le premier proto
+## To check on the first prototype
 
-- Lien Ethernet avec plusieurs switchs : le pilote WCH ajoute une logique
-  d'inversion de polarité P/N (`WCHNET_AccelerateLink`) non reprise ici.
-- Temps d'effacement de la W25Q16 pendant l'upload (bloquant, watchdog nourri).
-- Octets utilisateur SRAM_CODE_MODE réellement à 256K/64K.
-- Diviseur MDC /62 (CR = 001) : absent du SDK, codage Synopsys à confirmer dans le RM.
-- I2C1 avec PCLK1 = 72 MHz : le SDK plafonne le champ FREQ à 60 MHz. À vérifier
-  dans le RM ; sinon passer APB1 à /4 (36 MHz).
+- Ethernet link with several switches: the WCH driver adds P/N polarity
+  inversion logic (`WCHNET_AccelerateLink`) that is not reproduced here.
+- W25Q16 erase time during an upload (blocking, watchdog is fed).
+- SRAM_CODE_MODE user option bytes really set to 256K/64K.
+- MDC divider /62 (CR = 001): missing from the SDK, Synopsys encoding to be
+  confirmed in the reference manual.
+- I2C1 with PCLK1 = 72 MHz: the SDK caps the FREQ field at 60 MHz. Check the
+  reference manual, otherwise set APB1 to /4 (36 MHz).

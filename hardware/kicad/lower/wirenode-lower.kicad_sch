@@ -4,13 +4,13 @@
   (uuid cb02e429-3ba8-5b52-b033-2a3deb1570a4)
   (paper "A3")
   (title_block
-    (title "WireNode v1 — carte basse")
+    (title "WireNode v1 - lower board")
     (date "2026-12-23")
     (rev "0.1")
     (company "WireNode — open hardware")
-    (comment 1 "J1 = IN1..IN4 ; J2 = COM, OUT1, OUT2, GND")
-    (comment 2 "TV+ et VBUS arrivent par J5, +3V3 remonte")
-    (comment 3 "COM_ISO, TINx, Ax : côté terrain (isolé)"))
+    (comment 1 "J1 = IN1..IN4; J2 = COM, OUT1, OUT2, GND")
+    (comment 2 "TV+ and VBUS come in on J5, +3V3 goes back up")
+    (comment 3 "COM_ISO, TINx, Ax: field side (isolated)"))
   (lib_symbols
     (symbol "WireNode:+3V3"
       (power)
@@ -2233,7 +2233,7 @@
             (effects
               (font
                 (size 1.27 1.27))))))))
-  (text "Protection d'entrée"
+  (text "Input protection"
     (at 17.78 22.86 0)
     (effects
       (font
@@ -2445,7 +2445,7 @@
         (path "/cb02e429-3ba8-5b52-b033-2a3deb1570a4"
           (reference "#FLG002")
           (unit 1)))))
-  (text "Buck 5 V / 0,6 A"
+  (text "5 V / 0.6 A buck"
     (at 83.82 22.86 0)
     (effects
       (font
@@ -2878,7 +2878,7 @@
         (path "/cb02e429-3ba8-5b52-b033-2a3deb1570a4"
           (reference "#PWR006")
           (unit 1)))))
-  (text "UVLO ≈ 6,8 V montée / 5,5 V descente"
+  (text "UVLO ≈ 6.8 V rising / 5.5 V falling"
     (at 86.36 86.36 0)
     (effects
       (font
@@ -3113,7 +3113,7 @@
         (size 1.27 1.27))
       (justify left bottom))
     (uuid 62dff0d6-5fc8-54ec-b4a3-628f99551982))
-  (text "Vout = 0,8 x (1 + 115k / 22,1k) = 4,96 V"
+  (text "Vout = 0.8 x (1 + 115k / 22.1k) = 4.96 V"
     (at 157.48 86.36 0)
     (effects
       (font
@@ -3348,7 +3348,7 @@
         (path "/cb02e429-3ba8-5b52-b033-2a3deb1570a4"
           (reference "#FLG011")
           (unit 1)))))
-  (text "OR-ing 5 V / VBUS et LDO 3,3 V"
+  (text "5 V / VBUS OR-ing and 3.3 V LDO"
     (at 269.24 22.86 0)
     (effects
       (font
@@ -3762,14 +3762,14 @@
         (path "/cb02e429-3ba8-5b52-b033-2a3deb1570a4"
           (reference "#PWR016")
           (unit 1)))))
-  (text "+3V3 : ~150 mA max vers la carte haute (J5.4)"
+  (text "+3V3: ~150 mA max to the upper board (J5.4)"
     (at 320.04 86.36 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
     (uuid 912e18d3-045e-544a-a11b-442cd5af3f37))
-  (text "Entrées isolées 5-30 V (comptage d'impulsions)"
+  (text "Isolated inputs 5-30 V (pulse counting)"
     (at 17.78 116.84 0)
     (effects
       (font
@@ -4734,28 +4734,28 @@
         (size 1.27 1.27))
       (justify left bottom))
     (uuid 00718368-7c63-57d2-8dcc-04e6de134eb2))
-  (text "4k7 : 0,8 mA à 5 V, 4,9 mA à 24 V, 0,18 W à 30 V."
+  (text "4k7: 0.8 mA at 5 V, 4.9 mA at 24 V, 0.18 W at 30 V."
     (at 17.78 259.08 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
     (uuid 4defcf25-72e2-5849-97aa-8a7e2053b3e5))
-  (text "Pull-ups 10k vers +3V3 sur la carte haute."
+  (text "10k pull-ups to +3V3 on the upper board."
     (at 17.78 264.16 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
     (uuid c3795673-8e8d-5843-9e7d-b7fe10bf79ad))
-  (text "COM_ISO : commun terrain, sorti sur J2.1, isolé de GND."
+  (text "COM_ISO: field common, on J2.1, isolated from GND."
     (at 17.78 269.24 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
     (uuid 9dae740a-d690-5976-be31-29c661c0f3cb))
-  (text "Vers la carte haute"
+  (text "To the upper board"
     (at 195.58 116.84 0)
     (effects
       (font
@@ -5115,28 +5115,28 @@
         (path "/cb02e429-3ba8-5b52-b033-2a3deb1570a4"
           (reference "#PWR027")
           (unit 1)))))
-  (text "Broche 12 retirée : détrompage."
+  (text "Pin 12 removed: keying."
     (at 187.96 243.84 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
     (uuid d3167c92-87ab-5bc7-bc21-e26fbfe347b3))
-  (text "TV+ : V+ brut du bornier J3 de la carte haute."
+  (text "TV+: raw V+ from terminal block J3 on the upper board."
     (at 187.96 248.92 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
     (uuid b1f4cd34-824f-57e5-a8a1-7e6d61f3df83))
-  (text "VBUS : USB-C de la carte haute."
+  (text "VBUS: USB-C on the upper board."
     (at 187.96 254 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
     (uuid 26994198-f7bd-5ba0-8c0b-6d0484e8ceab))
-  (text "Sorties MOSFET low-side 30 V / 1 A"
+  (text "Low-side MOSFET outputs 30 V / 1 A"
     (at 274.32 116.84 0)
     (effects
       (font
@@ -5768,21 +5768,21 @@
         (path "/cb02e429-3ba8-5b52-b033-2a3deb1570a4"
           (reference "#PWR032")
           (unit 1)))))
-  (text "Roue libre M7 vers VIN_P (avant SS34) : le courant"
+  (text "M7 flyback to VIN_P (before the SS34): the current"
     (at 314.96 233.68 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
     (uuid 4d6d07fe-2234-56a1-a401-7a296cc58b73))
-  (text "retourne à l'alimentation, clampé par la TVS D10."
+  (text "returns to the supply, clamped by TVS D10."
     (at 314.96 238.76 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
     (uuid f96e3014-f9f1-5a83-b798-befe775465a0))
-  (text "Charges sur le même V+ que le WireNode."
+  (text "Power loads from the same V+ as WireNode."
     (at 314.96 243.84 0)
     (effects
       (font

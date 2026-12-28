@@ -4,13 +4,13 @@
   (uuid 58f55d77-2dc8-5684-b894-349f732d9a19)
   (paper "A2")
   (title_block
-    (title "WireNode v1 — carte haute")
+    (title "WireNode v1 - upper board")
     (date "2026-12-23")
     (rev "0.1")
     (company "WireNode — open hardware")
-    (comment 1 "J3 = V+, GND, RS485 A, B ; J4 = GND, 1W 3V3, 1W DQ, GND")
-    (comment 2 "TV+ et VBUS descendent par J6, +3V3 remonte")
-    (comment 3 "Alimentation (PTC, TVS, buck, OR-ing, LDO) : carte basse"))
+    (comment 1 "J3 = V+, GND, RS485 A, B; J4 = GND, 1W 3V3, 1W DQ, GND")
+    (comment 2 "TV+ and VBUS go down through J6, +3V3 comes up")
+    (comment 3 "Power supply (PTC, TVS, buck, OR-ing, LDO): lower board"))
   (lib_symbols
     (symbol "WireNode:+3V3"
       (power)
@@ -4345,7 +4345,7 @@
         (path "/58f55d77-2dc8-5684-b894-349f732d9a19"
           (reference "#PWR001")
           (unit 1)))))
-  (text "Alimentation du MCU : 100 nF par broche VDD / VIO"
+  (text "MCU supply: 100 nF per VDD / VIO pin"
     (at 132.08 22.86 0)
     (effects
       (font
@@ -5383,28 +5383,28 @@
         (path "/58f55d77-2dc8-5684-b894-349f732d9a19"
           (reference "#PWR011")
           (unit 1)))))
-  (text "VBAT relié au +3V3 (C42)."
+  (text "VBAT tied to +3V3 (C42)."
     (at 137.16 68.58 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
     (uuid 2fd612e0-5f4e-5337-b3bc-c82ef8114476))
-  (text "VDD_ETH : 3,2-3,45 V, 1 à 4,7 µF + 100 nF.  VDDK : 1 µF."
+  (text "VDD_ETH: 3.2-3.45 V, 1 to 4.7 µF + 100 nF.  VDDK: 1 µF."
     (at 137.16 73.66 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
     (uuid 6ebad72b-2373-5867-8a32-d565a65e13db))
-  (text "Consommation +3V3 estimée < 200 mA (PHY 100M actif)."
+  (text "Estimated +3V3 load < 200 mA (100M PHY active)."
     (at 137.16 78.74 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
     (uuid 93ca0b5b-2fb4-53dc-b596-e9cca758eb0c))
-  (text "USB-C interne"
+  (text "Internal USB-C"
     (at 15.24 22.86 0)
     (effects
       (font
@@ -5719,7 +5719,7 @@
         (path "/58f55d77-2dc8-5684-b894-349f732d9a19"
           (reference "#PWR014")
           (unit 1)))))
-  (text "Pas d'ESD : connecteur inaccessible boîtier fermé."
+  (text "No ESD part: connector not accessible when enclosure is closed."
     (at 15.24 99.06 0)
     (effects
       (font
@@ -5879,14 +5879,14 @@
         (path "/58f55d77-2dc8-5684-b894-349f732d9a19"
           (reference "#PWR016")
           (unit 1)))))
-  (text "J9 non peuplé : pastilles pour pogo / WCH-LinkE."
+  (text "J9 not populated: pads for pogo pins / WCH-LinkE."
     (at 15.24 144.78 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
     (uuid 606b460e-ed09-5de4-ba77-ba070e59b008))
-  (text "Quartz, reset, boot"
+  (text "Crystal, reset, boot"
     (at 132.08 114.3 0)
     (effects
       (font
@@ -6077,7 +6077,7 @@
         (size 1.27 1.27))
       (justify left bottom))
     (uuid c7bd9938-aff2-5d64-bcd1-96b50de1115c))
-  (text "= 30 pF, à ajuster."
+  (text "= 30 pF, to be tuned."
     (at 137.16 142.24 0)
     (effects
       (font
@@ -6414,14 +6414,14 @@
         (path "/58f55d77-2dc8-5684-b894-349f732d9a19"
           (reference "#PWR021")
           (unit 1)))))
-  (text "NRST : pull-up interne."
+  (text "NRST: internal pull-up."
     (at 127 170.18 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
     (uuid e6027834-1a58-5875-9736-9da46bf9f090))
-  (text "Flash OTA (SPI) et EEPROM EUI-48 (I2C)"
+  (text "OTA flash (SPI) and EUI-48 EEPROM (I2C)"
     (at 15.24 177.8 0)
     (effects
       (font
@@ -7214,7 +7214,7 @@
         (path "/58f55d77-2dc8-5684-b894-349f732d9a19"
           (reference "#PWR030")
           (unit 1)))))
-  (text "Vers la carte basse"
+  (text "To the lower board"
     (at 15.24 289.56 0)
     (effects
       (font
@@ -7908,28 +7908,28 @@
         (path "/58f55d77-2dc8-5684-b894-349f732d9a19"
           (reference "#PWR039")
           (unit 1)))))
-  (text "TV+ : V+ brut de J3, descend vers la protection et le buck."
+  (text "TV+: raw V+ from J3, goes down to the protection and buck."
     (at 15.24 383.54 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
     (uuid 4956f7df-af45-596c-ab1d-b4b8c50e4574))
-  (text "VBUS : USB-C, descend vers l'OR-ing 5 V.  +3V3 : sortie du LDO, remonte."
+  (text "VBUS: USB-C, goes down to the 5 V OR-ing.  +3V3: LDO output, comes up."
     (at 15.24 388.62 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
     (uuid 3c64ce32-86d6-5125-809f-dbec5bf807d5))
-  (text "Alvéole 12 bouchée : détrompage.  Pull-ups 10k des collecteurs d'optos."
+  (text "Position 12 plugged: keying.  10k pull-ups for the opto collectors."
     (at 15.24 393.7 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
     (uuid 016c6288-fd17-5181-bfbd-4689c2b451dc))
-  (text "Ethernet 10/100 : magjack PoE-ready"
+  (text "10/100 Ethernet: PoE-ready magjack"
     (at 381 22.86 0)
     (effects
       (font
@@ -8518,42 +8518,42 @@
         (path "/58f55d77-2dc8-5684-b894-349f732d9a19"
           (reference "#PWR045")
           (unit 1)))))
-  (text "TCT / RCT : chacun à la masse par 1 µF, sans alimentation ni 49,9 R"
+  (text "TCT / RCT: each to ground through 1 µF, no supply, no 49.9 R"
     (at 416.56 96.52 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
     (uuid f8b77aa2-7338-5b7a-a5e1-c3b74de7d3fc))
-  (text "(PHY WCH en mode tension, terminaison 50 R interne, cf. note CH182)."
+  (text "(WCH voltage-mode PHY, internal 50 R termination, see CH182 app note)."
     (at 416.56 101.6 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
     (uuid 8bacc8ce-04ef-5e1e-a4ee-2ac115ebeccc))
-  (text "Transfo 1CT:1CT et terminaison Bob Smith (75 R + 1 nF 2 kV) intégrés à J7."
+  (text "1CT:1CT transformer and Bob Smith termination (75 R + 1 nF 2 kV) inside J7."
     (at 416.56 106.68 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
     (uuid 26f83cb9-24ac-5a43-b699-f3e1b232d2ab))
-  (text "PW+ / PW- : points milieux ligne vers J8 (PD 802.3af non peuplé, v2)."
+  (text "PW+ / PW-: line centre taps to J8 (802.3af PD not populated, v2)."
     (at 416.56 111.76 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
     (uuid 535401a9-2f24-5300-a9f8-a1d7223950d1))
-  (text "LEDs : 11 / 13 = anodes d'après la librairie LCSC, à confirmer à réception."
+  (text "LEDs: 11 / 13 = anodes per the LCSC library, to confirm on receipt."
     (at 416.56 116.84 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
     (uuid 6a1f284b-16ca-57ce-b946-d1684517a567))
-  (text "RS485 (Modbus RTU maître)"
+  (text "RS485 (Modbus RTU master)"
     (at 416.56 132.08 0)
     (effects
       (font
@@ -9208,14 +9208,14 @@
         (path "/58f55d77-2dc8-5684-b894-349f732d9a19"
           (reference "#PWR052")
           (unit 1)))))
-  (text "R61 / R62 (NC) : polarisation du bus si"
+  (text "R61 / R62 (DNP): bus biasing if"
     (at 472.44 190.5 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
     (uuid c90be554-fc3a-53c9-9d4c-525c19ec7aaa))
-  (text "aucun autre équipement ne la fournit."
+  (text "no other device provides it."
     (at 472.44 195.58 0)
     (effects
       (font
@@ -9693,14 +9693,14 @@
         (path "/58f55d77-2dc8-5684-b894-349f732d9a19"
           (reference "#PWR058")
           (unit 1)))))
-  (text "DQ sur PB10 : USART3_TX en half-duplex open-drain."
+  (text "DQ on PB10: USART3_TX in half-duplex open-drain."
     (at 452.12 264.16 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
     (uuid 954b31bf-0450-5ca0-9e15-772393a8f932))
-  (text "Bouton : court = reboot, long = reset réseau"
+  (text "Button: short = reboot, long = network reset"
     (at 406.4 271.78 0)
     (effects
       (font
@@ -9949,7 +9949,7 @@
         (size 1.27 1.27))
       (justify left bottom))
     (uuid dd61bdc8-bc6b-5b76-b7ec-4f373f9c6068))
-  (text "LEDs de face avant"
+  (text "Front panel LEDs"
     (at 350.52 297.18 0)
     (effects
       (font
@@ -10775,14 +10775,14 @@
         (path "/58f55d77-2dc8-5684-b894-349f732d9a19"
           (reference "#PWR062")
           (unit 1)))))
-  (text "LEDs OUT1 / OUT2 prises sur les grilles :"
+  (text "OUT1 / OUT2 LEDs are driven from the gates:"
     (at 431.8 320.04 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
     (uuid 14d96f25-bced-5c8b-a174-66689049d202))
-  (text "elles suivent l'état réel de la commande."
+  (text "they follow the actual drive state."
     (at 431.8 325.12 0)
     (effects
       (font

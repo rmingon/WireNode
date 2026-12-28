@@ -68,10 +68,10 @@ make_ic("PSM712", "D", value="PSM712",
         footprint="Package_TO_SOT_SMD:SOT-23", description="TVS RS485 asymétrique -7/+12 V")
 
 def build(path):
-    s = Sheet("wirenode-upper", "WireNode v1 — carte haute", paper="A2", comments=(
-        "J3 = V+, GND, RS485 A, B ; J4 = GND, 1W 3V3, 1W DQ, GND",
-        "TV+ et VBUS descendent par J6, +3V3 remonte",
-        "Alimentation (PTC, TVS, buck, OR-ing, LDO) : carte basse"))
+    s = Sheet("wirenode-upper", "WireNode v1 - upper board", paper="A2", comments=(
+        "J3 = V+, GND, RS485 A, B; J4 = GND, 1W 3V3, 1W DQ, GND",
+        "TV+ and VBUS go down through J6, +3V3 comes up",
+        "Power supply (PTC, TVS, buck, OR-ing, LDO): lower board"))
 
     # ================================================================ MCU
     mcu = {
@@ -99,7 +99,7 @@ def build(path):
     s.power("GND", (112, 92))
 
     # ============================================= +3V3 du MCU et découplage
-    s.title_("Alimentation du MCU : 100 nF par broche VDD / VIO", (52, 9))
+    s.title_("MCU supply: 100 nF per VDD / VIO pin", (52, 9))
     caps = [("C42", "100n"), ("C30", "100n"), ("C31", "100n"), ("C32", "100n"), ("C33", "100n"), ("C34", "100n"),
             ("C35", "100n"), ("C36", "10u")]
     for i, (ref, val) in enumerate(caps):
@@ -139,12 +139,12 @@ def build(path):
         s.comp(ref, "Device:C", val, "1", (x, y + 1), {"1": net, "2": "GND"}, fp=fp)
         s.wire((x, y), ref + ".1")
         s.power("GND", ref + ".2")
-    s.text("VBAT relié au +3V3 (C42).", (54, 27))
-    s.text("VDD_ETH : 3,2-3,45 V, 1 à 4,7 µF + 100 nF.  VDDK : 1 µF.", (54, 29))
-    s.text("Consommation +3V3 estimée < 200 mA (PHY 100M actif).", (54, 31))
+    s.text("VBAT tied to +3V3 (C42).", (54, 27))
+    s.text("VDD_ETH: 3.2-3.45 V, 1 to 4.7 µF + 100 nF.  VDDK: 1 µF.", (54, 29))
+    s.text("Estimated +3V3 load < 200 mA (100M PHY active).", (54, 31))
 
     # =============================================================== USB-C
-    s.title_("USB-C interne", (6, 9))
+    s.title_("Internal USB-C", (6, 9))
     usb = {"A1": "GND", "A12": "GND", "B1": "GND", "B12": "GND",
            "A4": "VBUS", "A9": "VBUS", "B4": "VBUS", "B9": "VBUS",
            "A5": "USB_CC1", "B5": "USB_CC2", "A6": "USB_DP", "B6": "USB_DP", "A7": "USB_DM", "B7": "USB_DM",
@@ -173,7 +173,7 @@ def build(path):
     s.wire("J2.S1", (9, 31), (12, None))
     s.wire("J2.A1", (12, 32))
     s.power("GND", (12, 32))
-    s.text("Pas d'ESD : connecteur inaccessible boîtier fermé.", (6, 39))
+    s.text("No ESD part: connector not accessible when enclosure is closed.", (6, 39))
 
     # ============================================================== debug
     s.title_("Debug SWD / UART", (6, 45))
@@ -187,10 +187,10 @@ def build(path):
         s.label(net, (48, s.pt("J9." + p)[1]))
     s.wire("J9.6", (44, None), (44, 54))
     s.power("GND", (44, 54))
-    s.text("J9 non peuplé : pastilles pour pogo / WCH-LinkE.", (6, 57))
+    s.text("J9 not populated: pads for pogo pins / WCH-LinkE.", (6, 57))
 
     # ============================================================ horloge
-    s.title_("Quartz, reset, boot", (52, 45))
+    s.title_("Crystal, reset, boot", (52, 45))
     s.comp("Y1", "Device:Crystal", "8MHz 20pF", "1", (84, 54), {"1": "OSC_IN", "2": "OSC_OUT"}, rot=270,
            fp="Crystal:Crystal_SMD_5032-2Pin_5.0x3.2mm", lcsc="C115962")
     s.comp("C43", "Device:C", "30p", "1", (78, 54), {"1": "OSC_IN", "2": "GND"}, rot=270, fp=FP_C0402,
@@ -207,7 +207,7 @@ def build(path):
     s.wire("C44.2", (72, None))
     s.power("GND", (72, 58))
     s.text("CL 20 pF : 2 x (20 - 5 pF)", (54, 54))
-    s.text("= 30 pF, à ajuster.", (54, 56))
+    s.text("= 30 pF, to be tuned.", (54, 56))
 
     # ======================================================= reset / boot
     s.comp("R41", "Device:R", "10k", "1", (84, 66), {"1": "BOOT1", "2": "GND"}, fp=FP_R0402)
@@ -226,10 +226,10 @@ def build(path):
         s.power("GND", ref + ".2")
     s.wire("JP1.1", (58, 62), (58, 61))
     s.power("+3V3", (58, 61))
-    s.text("NRST : pull-up interne.", (50, 67))
+    s.text("NRST: internal pull-up.", (50, 67))
 
     # ============================================================== flash
-    s.title_("Flash OTA (SPI) et EEPROM EUI-48 (I2C)", (6, 70))
+    s.title_("OTA flash (SPI) and EUI-48 EEPROM (I2C)", (6, 70))
     s.comp("U2", "Memory_Flash:W25Q32JVSS", "W25Q16JVSNIQ", "1", (44, 80),
            {"1": "FLASH_CS", "2": "SPI_MISO", "3": "FLASH_WP", "4": "GND", "5": "SPI_MOSI", "6": "SPI_SCK",
             "7": "FLASH_HOLD", "8": "+3V3"}, mirror=True,
@@ -279,7 +279,7 @@ def build(path):
     s.power("GND", "U3.2")
 
     # ============================================= header vers la carte basse
-    s.title_("Vers la carte basse", (6, 114))
+    s.title_("To the lower board", (6, 114))
     s.comp("J6", "Connector_Generic:Conn_02x06_Odd_Even", "Femelle 2x6 H8.5", "1", (27, 131),
            {"1": "TV+", "2": "GND", "3": "VBUS", "4": "+3V3", "5": "IN1", "6": "IN2",
             "7": "IN3", "8": "IN4", "9": "OUT1_G", "10": "OUT2_G", "11": "GND", "12": None},
@@ -317,12 +317,12 @@ def build(path):
     s.flag((10, 141))
     s.wire((10, 141), (10, 142))
     s.power("GND", (10, 142))
-    s.text("TV+ : V+ brut de J3, descend vers la protection et le buck.", (6, 151))
-    s.text("VBUS : USB-C, descend vers l'OR-ing 5 V.  +3V3 : sortie du LDO, remonte.", (6, 153))
-    s.text("Alvéole 12 bouchée : détrompage.  Pull-ups 10k des collecteurs d'optos.", (6, 155))
+    s.text("TV+: raw V+ from J3, goes down to the protection and buck.", (6, 151))
+    s.text("VBUS: USB-C, goes down to the 5 V OR-ing.  +3V3: LDO output, comes up.", (6, 153))
+    s.text("Position 12 plugged: keying.  10k pull-ups for the opto collectors.", (6, 155))
 
     # =========================================================== Ethernet
-    s.title_("Ethernet 10/100 : magjack PoE-ready", (150, 9))
+    s.title_("10/100 Ethernet: PoE-ready magjack", (150, 9))
     s.comp("J7", "WireNode:LPJD1155BDNL", "LPJD1155BDNL", "1", (160, 23),
            {"1": "MDIRP", "2": "MDIRN", "3": "ETH_TCT", "4": "MDITP", "5": "MDITN", "7": "ETH_RCT", "6": "GND",
             "8": None, "9": "POE_VP", "10": "POE_VN", "11": "RJ_LED1_A", "12": "ETH_LED0", "13": "RJ_LED2_A",
@@ -360,14 +360,14 @@ def build(path):
     s.label("POE_VN", (182, 29))
     s.wire("J7.SH", (180, None), (180, 32))
     s.power("GND", (180, 32))
-    s.text("TCT / RCT : chacun à la masse par 1 µF, sans alimentation ni 49,9 R", (164, 38))
-    s.text("(PHY WCH en mode tension, terminaison 50 R interne, cf. note CH182).", (164, 40))
-    s.text("Transfo 1CT:1CT et terminaison Bob Smith (75 R + 1 nF 2 kV) intégrés à J7.", (164, 42))
-    s.text("PW+ / PW- : points milieux ligne vers J8 (PD 802.3af non peuplé, v2).", (164, 44))
-    s.text("LEDs : 11 / 13 = anodes d'après la librairie LCSC, à confirmer à réception.", (164, 46))
+    s.text("TCT / RCT: each to ground through 1 µF, no supply, no 49.9 R", (164, 38))
+    s.text("(WCH voltage-mode PHY, internal 50 R termination, see CH182 app note).", (164, 40))
+    s.text("1CT:1CT transformer and Bob Smith termination (75 R + 1 nF 2 kV) inside J7.", (164, 42))
+    s.text("PW+ / PW-: line centre taps to J8 (802.3af PD not populated, v2).", (164, 44))
+    s.text("LEDs: 11 / 13 = anodes per the LCSC library, to confirm on receipt.", (164, 46))
 
     # ============================================================== RS485
-    s.title_("RS485 (Modbus RTU maître)", (164, 52))
+    s.title_("RS485 (Modbus RTU master)", (164, 52))
     s.comp("U4", "Interface_UART:SP3485EN", "SP3485EN-L/TR", "1", (158, 56),
            {"1": "RS485_RO", "2": "RS485_DE", "3": "RS485_DE", "4": "RS485_DI", "5": "GND",
             "6": "RS485_A", "7": "RS485_B", "8": "+3V3"},
@@ -411,8 +411,8 @@ def build(path):
     s.wire((192, a), (192, 63), "D1.1")
     s.wire((192, bb), (192, 64), "D1.2")
     s.power("GND", "D1.3")
-    s.text("R61 / R62 (NC) : polarisation du bus si", (186, 75))
-    s.text("aucun autre équipement ne la fournit.", (186, 77))
+    s.text("R61 / R62 (DNP): bus biasing if", (186, 75))
+    s.text("no other device provides it.", (186, 77))
 
     s.comp("J3", "Connector:Screw_Terminal_01x04", "ML254-5-V-L (V+, GND, A, B)", "1", (212, 63),
            {"1": "TV+", "2": "GND", "3": "RS485_A", "4": "RS485_B"},
@@ -449,10 +449,10 @@ def build(path):
     s.power("GND", (211, 92), "l")
     s.wire("J4.4", (211, None), (211, 97))
     s.power("GND", (211, 97))
-    s.text("DQ sur PB10 : USART3_TX en half-duplex open-drain.", (178, 104))
+    s.text("DQ on PB10: USART3_TX in half-duplex open-drain.", (178, 104))
 
     # ============================================================= bouton
-    s.title_("Bouton : court = reboot, long = reset réseau", (160, 107))
+    s.title_("Button: short = reboot, long = network reset", (160, 107))
     s.comp("R78", "Device:R", "10k", "2", (150, 109), {"1": "+3V3", "2": "BTN"}, fp=FP_R0402)
     s.comp("C62", "Device:C", "100n", "1", (158, 112), {"1": "BTN", "2": "GND"}, fp=FP_C0402)
     s.comp("SW1", "Switch:SW_Push", "TS-1187A", "1", (166, 111), {"1": "BTN", "2": "GND"},
@@ -467,7 +467,7 @@ def build(path):
     s.label("BTN", (138, 111))
 
     # =============================================================== LEDs
-    s.title_("LEDs de face avant", (138, 117))
+    s.title_("Front panel LEDs", (138, 117))
     leds = (("D5", "LED_STATUS", "Etat", "54"), ("D6", "LED_LINK", "Link", "55"), ("D7", "LED_IN1", "IN1", "56"),
             ("D8", "LED_IN2", "IN2", "57"), ("D9", "LED_IN3", "IN3", "58"), ("D13", "LED_IN4", "IN4", "61"),
             ("D14", "OUT1_G", "OUT1", None), ("D15", "OUT2_G", "OUT2", None))
@@ -489,8 +489,8 @@ def build(path):
     s.wire((64, 144), (64, 124), (98, None), (98, 78), "U1.59")
     s.wire("J6.10", (63, None), (63, 125), (99, None), (99, 79), "U1.60")
     s.wire((63, 135), (63, 148), "R77.1")
-    s.text("LEDs OUT1 / OUT2 prises sur les grilles :", (170, 126))
-    s.text("elles suivent l'état réel de la commande.", (170, 128))
+    s.text("OUT1 / OUT2 LEDs are driven from the gates:", (170, 126))
+    s.text("they follow the actual drive state.", (170, 128))
     s.save(path)
     return s
 

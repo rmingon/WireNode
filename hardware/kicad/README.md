@@ -1,133 +1,133 @@
-# WireNode v1 : schémas KiCad
+# WireNode v1: KiCad schematics and boards
 
-| Carte | Projet | Schéma | PDF |
+| Board | Project | Schematic | PDF |
 |---|---|---|---|
-| Basse (alim 5 V, entrées isolées, sorties MOSFET) | `lower/wirenode-lower.kicad_pro` | `lower/wirenode-lower.kicad_sch` (A3) | `lower/wirenode-lower.pdf` |
-| Haute (CH32V317, Ethernet, RS485, 1-Wire) | `upper/wirenode-upper.kicad_pro` | `upper/wirenode-upper.kicad_sch` (A2) | `upper/wirenode-upper.pdf` |
+| Lower (5 V supply, isolated inputs, MOSFET outputs) | `lower/wirenode-lower.kicad_pro` | `lower/wirenode-lower.kicad_sch` (A3) | `lower/wirenode-lower.pdf` |
+| Upper (CH32V317, Ethernet, RS485, 1-Wire) | `upper/wirenode-upper.kicad_pro` | `upper/wirenode-upper.kicad_sch` (A2) | `upper/wirenode-upper.pdf` |
 
-Format KiCad 7. Les fichiers s'ouvrent aussi dans KiCad 8 et 9. ERC passé avec kicad-cli 9.0 : **0 erreur, 0 avertissement** sur les deux cartes.
+KiCad 7 format. The files also open in KiCad 8 and 9. ERC run with kicad-cli 9.0: **0 errors, 0 warnings** on both boards.
 
-Projets autonomes : tous les symboles sont dans `lib/WireNode.kicad_sym`, déclarée dans le `sym-lib-table` de chaque projet. Les empreintes non standard sont dans `lib/WireNode.pretty`. Le schéma ne dépend donc pas de la version des librairies KiCad installées.
+The projects are self-contained: all symbols are in `lib/WireNode.kicad_sym`, declared in each project's `sym-lib-table`. Non-standard footprints are in `lib/WireNode.pretty`. The schematic therefore does not depend on the installed version of the KiCad libraries.
 
-Les schémas sont câblés avec de vrais fils, bloc par bloc (redessinés le 23/12, netlist inchangée). Chaque net garde une étiquette, qui fixe son nom côté PCB. Seuls les rails (GND, +3V3, +5V) et trois liaisons éloignées passent par symbole ou par nom : COM_ISO vers J2.1 (carte basse), TV+ entre J3 et J6 et VBUS entre J2 et J6 (carte haute). Le symbole du CH32V317 regroupe ses broches par fonction ; les numéros de broche n'ont pas changé.
+The schematics are drawn with real wires, block by block (redrawn on 23 Dec, netlist unchanged). Each net keeps a label, which sets its name on the PCB. Only the power rails (GND, +3V3, +5V) and three distant links are connected by symbol or by name: COM_ISO to J2.1 (lower board), TV+ between J3 and J6, and VBUS between J2 and J6 (upper board). The CH32V317 symbol groups its pins by function; the pin numbers have not changed.
 
-`tools/gen_all.py` dessine les deux feuilles à partir de `gen_lower.py` et `gen_upper.py` (placement et fils) et s'arrête si le dessin ne réalise pas les nets déclarés. **Ne pas le relancer après une édition dans KiCad**, il écraserait les modifications.
+`tools/gen_all.py` draws both sheets from `gen_lower.py` and `gen_upper.py` (placement and wires) and stops if the drawing does not implement the declared nets. **Do not run it again after editing in KiCad**: it would overwrite your changes.
 
-## Répartition des 16 bornes (décision du 07/12/2026)
+## Allocation of the 16 terminals (decided 7 Dec 2026)
 
-La carte basse n'a que 2 borniers (8 bornes), alors que ses fonctions en demandent 10. L'alimentation passe donc sur un bornier de la carte haute :
+The lower board only has 2 terminal blocks (8 terminals), but its functions need 10. The power supply therefore uses a terminal block on the upper board:
 
-| Bornier | Carte | 1 | 2 | 3 | 4 |
+| Block | Board | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|---|
-| J1 | basse | IN1 | IN2 | IN3 | IN4 |
-| J2 | basse | COM (commun isolé) | OUT1 | OUT2 | GND |
-| J3 | haute | V+ 9-30 V | GND | RS485 A | RS485 B |
-| J4 | haute | GND (RS485) | 1-Wire 3V3 | 1-Wire DQ | GND |
+| J1 | lower | IN1 | IN2 | IN3 | IN4 |
+| J2 | lower | COM (isolated common) | OUT1 | OUT2 | GND |
+| J3 | upper | V+ 9-30 V | GND | RS485 A | RS485 B |
+| J4 | upper | GND (RS485) | 1-Wire 3V3 | 1-Wire DQ | GND |
 
-## Header inter-cartes 2×6 (J5 mâle carte basse / J6 femelle carte haute)
+## 2×6 board-to-board header (J5 male on lower board / J6 female on upper board)
 
-Vue de dessus de la carte basse. La broche 12 est retirée sur le mâle et l'alvéole 12 bouchée sur la femelle (détrompage).
+Top view of the lower board. Pin 12 is removed on the male header and position 12 is plugged on the female header (keying).
 
-| Broche | Signal | | Broche | Signal |
+| Pin | Signal | | Pin | Signal |
 |---|---|---|---|---|
-| 1 | TV+ (V+ brut du bornier J3, descend) | | 2 | GND |
-| 3 | VBUS (USB-C, descend) | | 4 | +3V3 (LDO, remonte) |
-| 5 | IN1 (collecteur opto) | | 6 | IN2 |
+| 1 | TV+ (raw V+ from J3, going down) | | 2 | GND |
+| 3 | VBUS (USB-C, going down) | | 4 | +3V3 (LDO, going up) |
+| 5 | IN1 (opto collector) | | 6 | IN2 |
 | 7 | IN3 | | 8 | IN4 |
-| 9 | OUT1_G (grille) | | 10 | OUT2_G |
-| 11 | GND | | 12 | clé (absente) |
+| 9 | OUT1_G (gate) | | 10 | OUT2_G |
+| 11 | GND | | 12 | key (absent) |
 
-- Depuis le 09/12, protection (F10, D10), OR-ing (D2, D3) et LDO (U5) sont sur la carte basse : V+ descend brut (pin 1), VBUS de l'USB-C descend (pin 3), le +3V3 remonte (pin 4).
-- Le courant de roue libre des sorties reste sur la carte basse (VIN_P local) et ne traverse plus le header.
-- L'I²C optionnel a été abandonné faute de broche.
+- Since 9 Dec, protection (F10, D10), OR-ing (D2, D3) and the LDO (U5) are on the lower board: raw V+ goes down (pin 1), VBUS from the USB-C goes down (pin 3), +3V3 comes back up (pin 4).
+- The outputs' flyback current stays on the lower board (local VIN_P) and no longer crosses the header.
+- The optional I²C was dropped because there was no pin left.
 
-## Chaîne d'alimentation
+## Power chain
 
-`J3.V+` (carte haute) → **TV+** → header pin 1 → carte basse : PTC F10 (0,5 A) → **VIN_P** (TVS SMAJ33A D10) → SS34 D11 → VIN → buck LMR51606 (UVLO ≈ 6,8 V, Vout 4,96 V) → **+5V** → B5819W D2 (OR-ing avec VBUS, venu de l'USB-C par header pin 3, via D3) → **+5V_OR** → LDO ME6211 U5 → **+3V3** → header pin 4 → carte haute. Ferrites séparées pour VDDA et VDD_ETH.
+`J3.V+` (upper board) → **TV+** → header pin 1 → lower board: PTC F10 (0.5 A) → **VIN_P** (TVS SMAJ33A D10) → SS34 D11 → VIN → LMR51606 buck (UVLO ≈ 6.8 V, Vout 4.96 V) → **+5V** → B5819W D2 (OR-ing with VBUS, which comes from the USB-C through header pin 3 and D3) → **+5V_OR** → ME6211 LDO U5 → **+3V3** → header pin 4 → upper board. Separate ferrites for VDDA and VDD_ETH.
 
-- En cas d'inversion, la TVS conduit en direct et la PTC déclenche. La SS34 protège le buck.
-- Les diodes de roue libre M7 des sorties vont sur VIN_P, en amont de la SS34. Le courant retourne vers l'alimentation et la TVS le clampe. Les charges doivent être alimentées par le même +V que le WireNode.
+- With reversed polarity, the TVS conducts forward and the PTC trips. The SS34 protects the buck.
+- The outputs' M7 flyback diodes go to VIN_P, upstream of the SS34. The current returns to the supply and the TVS clamps it. Loads must be powered from the same V+ as WireNode.
 
-## Affectation des broches du CH32V317 (QFN-68)
+## Pin assignment of the CH32V317 (QFN-68)
 
-| Fonction | Broches |
+| Function | Pins |
 |---|---|
-| Entrées IN1..IN4 (EXTI 0-3, pull-up 10k) | PC0, PC1, PC2, PC3 |
-| Grilles OUT1 / OUT2 (TIM3_CH1/CH2 remap partiel, PWM possible) | PB4, PB5 |
-| RS485 (USART2) : DI / RO / DE+RE | PA2 / PA3 / PA1 |
+| Inputs IN1..IN4 (EXTI 0-3, 10k pull-up) | PC0, PC1, PC2, PC3 |
+| Gates OUT1 / OUT2 (TIM3_CH1/CH2 partial remap, PWM possible) | PB4, PB5 |
+| RS485 (USART2): DI / RO / DE+RE | PA2 / PA3 / PA1 |
 | 1-Wire (USART3_TX half-duplex) | PB10 |
-| Flash W25Q16 (SPI2) : CS / SCK / MISO / MOSI | PB12 / PB13 / PB14 / PB15 |
-| EEPROM 24AA02E48 (I2C1 remappé) : SCL / SDA | PB8 / PB9 |
-| USB FS (USB-C interne) : DM / DP | PA11 / PA12 |
-| SWD (SDI) : SWDIO / SWCLK | PA13 / PA14 |
-| Console USART1 : TX / RX (pastilles J9) | PA9 / PA10 |
-| LED état / link / IN1..IN4 | PC10 / PC11 / PC12, PD2, PB3, PB6 |
-| LED OUT1/OUT2 | pilotées directement par OUT1_G / OUT2_G |
-| Bouton (court = reboot, long = reset réseau) | PC13 |
-| LEDs RJ45 (PHY) | LED0 / LED1 |
-| HSE 8 MHz | PD0 / PD1 |
-| BOOT0 (10k à la masse, pont JP1 vers 3V3 pour l'ISP USB) / BOOT1 (PB2, 10k à la masse) | |
+| W25Q16 flash (SPI2): CS / SCK / MISO / MOSI | PB12 / PB13 / PB14 / PB15 |
+| 24AA02E48 EEPROM (I2C1 remapped): SCL / SDA | PB8 / PB9 |
+| USB FS (internal USB-C): DM / DP | PA11 / PA12 |
+| SWD (SDI): SWDIO / SWCLK | PA13 / PA14 |
+| USART1 console: TX / RX (J9 pads) | PA9 / PA10 |
+| Status / link / IN1..IN4 LEDs | PC10 / PC11 / PC12, PD2, PB3, PB6 |
+| OUT1/OUT2 LEDs | driven directly by OUT1_G / OUT2_G |
+| Button (short = reboot, long = network reset) | PC13 |
+| RJ45 LEDs (PHY) | LED0 / LED1 |
+| 8 MHz HSE | PD0 / PD1 |
+| BOOT0 (10k to ground, jumper JP1 to 3V3 for USB ISP) / BOOT1 (PB2, 10k to ground) | |
 
-## Écarts avec le BOM du 07/12 (BOM mis à jour)
+## Differences from the 7 Dec BOM (BOM updated)
 
-- F10 (PTC) et D10 (TVS SMAJ33A) sont passés sur la carte haute le 07/12, puis revenus sur la carte basse le 09/12 avec l'OR-ing (D2, D3) et le LDO (U5).
-- Ajout de 4 × 1N4148WS (D20-D23, basic) en antiparallèle des LEDs des optos. Elles empêchent une tension inverse de 24 V aux bornes de la LED (V_R max 6 V).
-- Ajout de 2 ferrites 0603 (FB1, FB2). La terminaison Bob Smith discrète a été retirée le 08/12 : elle est intégrée au magjack (voir plus bas).
-- Repères alignés sur les gabarits PCB : header J5 (bas) / J6 (haut), RJ45 J7.
+- F10 (PTC) and D10 (SMAJ33A TVS) moved to the upper board on 7 Dec, then back to the lower board on 9 Dec with the OR-ing (D2, D3) and the LDO (U5).
+- Added 4 × 1N4148WS (D20-D23, basic part) in antiparallel with the opto LEDs. They prevent a 24 V reverse voltage across the LED (V_R max 6 V).
+- Added 2 × 0603 ferrites (FB1, FB2). The discrete Bob Smith termination was removed on 8 Dec: it is built into the magjack (see below).
+- Reference designators aligned with the PCB templates: header J5 (lower) / J6 (upper), RJ45 J7.
 
-## Points de schéma tranchés (08/12/2026)
+## Settled schematic questions (8 Dec 2026)
 
-1. **Points milieux du PHY** : chacun à la masse par 1 µF, sans alimentation ni 49,9 Ω. Le PHY WCH fonctionne en mode tension avec une terminaison 50 Ω interne. Source : note d'application du CH182 (PHY 10/100 WCH de la même famille) : « 中心抽头分别通过电容接地，不要接任何电源 ». R50/R51 sont supprimées. À confirmer sur l'EVT CH32V317 si WCH le publie.
-2. *(remplacé le 08/12, voir « Magjack et USB-C verticaux »)* **RJ45 C25168874** (Hanxia HX-RJ45 180 5216-1x1 LED) : empreinte `WireNode:RJ45_Hanxia_5216-LED_Vertical`, dessinée d'après le plan constructeur 5216-LED-SC. LED1 jaune à gauche (9 = A, 10 = K), LED2 verte à droite (11 = A, 12 = K). Hauteur 16,65 mm, sous les 19 mm disponibles. La position du corps par rapport aux trous est approximative.
-3. **Pad exposé du QFN-68** : le plan WCH donne 6,2 (+0,3/−1,2) mm. Le pad de 5,2 × 5,2 de l'empreinte KiCad est donc conservé.
-4. **Inductance du buck** : passage à 47 µH SWPA4030S470MT (C54731, même boîtier 4 × 4). Ripple ≈ 0,22 A crête-crête sous 30 V.
-5. *(remplacé le 08/12)* **USB-C C5178539** (Hanxia 16P) : même plan de pastilles que le HRO TYPE-C-31-M-12 (8,65 / 5,78), donc empreinte KiCad HRO conservée.
+1. **PHY centre taps**: each one goes to ground through 1 µF, with no supply and no 49.9 Ω resistors. The WCH PHY works in voltage mode with an internal 50 Ω termination. Source: application note of the CH182 (WCH 10/100 PHY from the same family): "中心抽头分别通过电容接地，不要接任何电源" (connect each centre tap to ground through a capacitor, do not connect any supply). R50/R51 are removed. To be confirmed against the CH32V317 EVT if WCH publishes it.
+2. *(replaced on 8 Dec, see "Vertical magjack and USB-C")* **RJ45 C25168874** (Hanxia HX-RJ45 180 5216-1x1 LED): footprint `WireNode:RJ45_Hanxia_5216-LED_Vertical`, drawn from the manufacturer's drawing 5216-LED-SC. LED1 yellow on the left (9 = A, 10 = K), LED2 green on the right (11 = A, 12 = K). Height 16.65 mm, below the 19 mm available. The position of the body relative to the holes is approximate.
+3. **QFN-68 exposed pad**: the WCH drawing gives 6.2 (+0.3/−1.2) mm. The 5.2 × 5.2 pad of the KiCad footprint is therefore kept.
+4. **Buck inductor**: changed to 47 µH SWPA4030S470MT (C54731, same 4 × 4 package). Ripple ≈ 0.22 A peak-to-peak at 30 V.
+5. *(replaced on 8 Dec)* **USB-C C5178539** (Hanxia 16P): same land pattern as the HRO TYPE-C-31-M-12 (8.65 / 5.78), so the KiCad HRO footprint is kept.
 
-Restent ouverts : l'empreinte TS-1187A (TL3342 en attendant) et les condensateurs du quartz (30 pF, à ajuster).
+Still open: the TS-1187A footprint (TL3342 for now) and the crystal capacitors (30 pF, to be tuned).
 
-## PCB (23/12/2026)
+## PCB (23 Dec 2026)
 
-Gabarit mécanique : `hardware/mechanical` (contour, borniers ML254-5-V-L, header J5/J6). Largeur provisoire **20 mm**, à reprendre après mesure d'un CEM22-H.
+Mechanical template: `hardware/mechanical` (outline, ML254-5-V-L terminal blocks, J5/J6 header). The **20 mm** width is provisional, to be revised after measuring a CEM22-H.
 
-| Carte | Couches | État | DRC kicad-cli 9 |
+| Board | Layers | Status | DRC kicad-cli 9 |
 |---|---|---|---|
-| Basse | 2 (1,0 mm) | routée 100 % le 23/12, tous les composants dessus | 0 erreur électrique, 0 non connecté, parité OK |
-| Haute | 4 : F / In1 GND plein / In2 signaux + GND / B | routée 100 % le 22/12 | 0 erreur électrique, 0 non connecté |
+| Lower | 2 (1.0 mm) | 100% routed on 23 Dec, all components on top | 0 electrical errors, 0 unconnected, parity OK |
+| Upper | 4: F / In1 solid GND / In2 signals + GND / B | 100% routed on 22 Dec | 0 electrical errors, 0 unconnected |
 
-| Règles (dans chaque `.kicad_pro` / `.kicad_dru`) | Basse | Haute |
+| Rules (in each `.kicad_pro` / `.kicad_dru`) | Lower | Upper |
 |---|---|---|
-| Isolement / piste / via par défaut | 0,15 / 0,2 / 0,6-0,3 mm | 0,127 / 0,127 / 0,45-0,25 mm (sans surcoût JLC en 4 couches) |
-| Puissance | 0,5 mm, via 0,8-0,4 | TV+ et VBUS 0,5 mm ; 3,3 V et GND 0,25 mm |
-| Isolement renforcé | `Iso` : 1 mm entre le côté terrain des optos et la logique | `Ligne` : 0,5 mm autour de POE_VP/VN (points milieux côté câble) |
+| Default clearance / track / via | 0.15 / 0.2 / 0.6-0.3 mm | 0.127 / 0.127 / 0.45-0.25 mm (no JLC surcharge on 4 layers) |
+| Power | 0.5 mm, 0.8-0.4 via | TV+ and VBUS 0.5 mm; 3.3 V and GND 0.25 mm |
+| Increased clearance | `Iso`: 1 mm between the field side of the optos and the logic | `Ligne`: 0.5 mm around POE_VP/VN (cable-side centre taps) |
 
-**Correctif du 22/12.** Les versions du 08/12 et du 09/12 de la carte basse ne doivent pas être fabriquées : l'export vers Freerouting perdait les classes de nets et pcbnew vidait celles du `.kicad_pro`. Toutes les pistes étaient en 0,2 mm et COM_ISO passait à 0,25 mm de la masse, sans que le DRC le voie. `route.export_dsn` réécrit maintenant les classes, `make_pcb.rules` les repose après chaque sauvegarde et `finish` affiche les pistes sous la largeur de leur classe.
+**Fix of 22 Dec.** The 8 Dec and 9 Dec versions of the lower board must not be manufactured: the export to Freerouting lost the net classes and pcbnew emptied those in the `.kicad_pro`. All tracks were 0.2 mm wide and COM_ISO ran 0.25 mm from ground, and the DRC did not see it. `route.export_dsn` now rewrites the classes, `make_pcb.rules` restores them after each save and `finish` lists the tracks narrower than their class.
 
-Placement de la carte basse (23/12) : **tous les composants sont sur la face du dessus**, donc un seul passage CMS ; le dessous ne porte que le plan GND, quelques pistes et les picots.
+Lower board placement (23 Dec): **all components are on the top side**, so there is a single SMT pass. The bottom only carries the GND plane, a few tracks and the pins.
 
-- De gauche à droite : J1, les quatre voies opto (resserrées de 4 mm), le buck, le header J5, les MOSFET, J2.
-- Protection au-dessus du header (TV+ J5.1 → F10 → D10 → D11), LDO U5 et OR-ing D2/D3 en dessous (+3V3 vers J5.4).
-- Buck : C15, C10 et C11 contre VIN, nœud SW de 6 mm vers L10, retour FB éloigné du SW.
+- From left to right: J1, the four opto channels (tightened by 4 mm), the buck, the J5 header, the MOSFETs, J2.
+- Protection above the header (TV+ J5.1 → F10 → D10 → D11), LDO U5 and OR-ing D2/D3 below it (+3V3 to J5.4).
+- Buck: C15, C10 and C11 next to VIN, 6 mm SW node to L10, FB return kept away from SW.
 
-Placement de la carte haute :
+Upper board placement:
 
-- Magjack J7 côté J3, MCU U1 dessous juste à droite. RS485 (U4) dessous, sous le magjack, vers J3 ; flash U2 face à SPI2 ; quartz Y1 face aux broches OSC ; ESD D1 et D4 contre leurs borniers.
-- USB-C J2 sur la bande supérieure, bouton SW1 et LEDs sur la bande inférieure (inversé par rapport au 09/12) : à reporter dans la découpe du capot.
-- LEDs et grilles déplacées sur les broches du MCU qui font face au header et aux LEDs (voir l'affectation des broches).
-- **Ethernet en MDI-X** : la paire TX du MCU va sur RD+/RD- du magjack et la paire RX sur TD+/TD-. Les quatre pistes tiennent ainsi sur B.Cu, sans via ni croisement (3 à 10 mm), et l'Auto-MDIX (MCU ou switch) rétablit le sens.
-- Découplage à moins de 3 mm des broches, sauf VDDK (C41, 4,5 mm) et C40 (4,7 µF, 3,7 mm). 9 vias thermiques sous le pad central, vias GND de couture tous les 2,5 mm.
+- Magjack J7 on the J3 side, MCU U1 on the bottom just to its right. RS485 (U4) on the bottom, under the magjack, towards J3; flash U2 facing SPI2; crystal Y1 facing the OSC pins; ESD parts D1 and D4 next to their terminal blocks.
+- USB-C J2 on the top strip, button SW1 and LEDs on the bottom strip (swapped compared with 9 Dec): to be carried over to the cover cutout.
+- LEDs and gates moved to the MCU pins that face the header and the LEDs (see the pin assignment).
+- **Ethernet in MDI-X**: the MCU's TX pair goes to RD+/RD- on the magjack and the RX pair to TD+/TD-. All four tracks therefore fit on B.Cu, with no via or crossing (3 to 10 mm), and Auto-MDIX (MCU or switch) restores the direction.
+- Decoupling within 3 mm of the pins, except VDDK (C41, 4.5 mm) and C40 (4.7 µF, 3.7 mm). 9 thermal vias under the centre pad, GND stitching vias every 2.5 mm.
 
-Écarts DRC connus : `lib_footprint_mismatch` (librairies KiCad 9 contre 7) ; parité « Do not populate » sur J8, J9, R61, R62 et « Exclude from BOM » sur JP1/JP2 (le format KiCad 7 n'a pas l'attribut DNP d'empreinte). `fab.py` lit le DNP dans le schéma et exclut ces pièces du BOM et du CPL.
+Known DRC differences: `lib_footprint_mismatch` (KiCad 9 libraries versus 7); "Do not populate" parity on J8, J9, R61, R62 and "Exclude from BOM" on JP1/JP2 (the KiCad 7 format has no footprint DNP attribute). `fab.py` reads the DNP flag from the schematic and excludes these parts from the BOM and CPL.
 
-### Outillage (`tools/`)
+### Tools (`tools/`)
 
-- `make_pcb.py <lower|upper>` : netlist (kicad-cli 7), placement `gen_<carte>_pcb.py`, export DSN, Freerouting 2.6 (Java 25 en conteneur, réseau coupé), import SES, plans de masse, vias GND, DRC. `NOROUTE=1` s'arrête au placement. `make_pcb.py <carte> finish` réimporte un SES existant. **Écrase le PCB** : ne plus le lancer sur une carte routée à la main.
-- `fab.py <lower|upper>` : `<carte>/fab/` avec Gerbers + perçage (zip), `*-bom-jlc.csv` (Comment, Designator, Footprint, JLCPCB Part #) et `*-cpl-jlc.csv` (Designator, Mid X, Mid Y, Layer, Rotation). Non assemblés par JLC : borniers Euroclamp, J8/J9, cavaliers JP1/JP2 et pièces DNP. Rotations CPL brutes KiCad : à contrôler dans l'aperçu JLC.
-- Réfs LCSC complètes (23/12) : chaque pièce montée porte son code dans le schéma (champ `LCSC`), dans `hardware/bom` et dans les fichiers JLC. Les codes des composants génériques sont dans `tools/lcsc.py`. Diviseur du buck : R30 = C912162 (115k 1 %), R31 = C2960862 (22k1 1 %). LEDs : toutes vertes C12624 (KT-0603G), à la place de C72043 épuisée, en attendant le choix des couleurs. Hors JLC : borniers Euroclamp J1-J4 ; J8/J9, R61/R62 non montés. Les fichiers JLC de la carte haute antérieurs à cette date oubliaient l'USB-C J2.
-- `sync_pcb.py <lower|upper>` : reporte le champ `LCSC` et les exclusions BOM/placement du schéma dans les empreintes du PCB, sans toucher au cuivre. Un export par plugin KiCad donne ainsi les mêmes codes que `fab.py`. Exclus des deux côtés : J1-J4 Euroclamp, JP1/JP2, J8, J9, R61, R62.
+- `make_pcb.py <lower|upper>`: netlist (kicad-cli 7), placement from `gen_<board>_pcb.py`, DSN export, Freerouting 2.6 (Java 25 in a container, network disabled), SES import, ground planes, GND vias, DRC. `NOROUTE=1` stops after placement. `make_pcb.py <board> finish` re-imports an existing SES. **Overwrites the PCB**: do not run it again on a hand-routed board.
+- `fab.py <lower|upper>`: `<board>/fab/` with Gerbers + drill files (zip), `*-bom-jlc.csv` (Comment, Designator, Footprint, JLCPCB Part #) and `*-cpl-jlc.csv` (Designator, Mid X, Mid Y, Layer, Rotation). Not assembled by JLC: Euroclamp terminal blocks, J8/J9, jumpers JP1/JP2 and DNP parts. CPL rotations are raw KiCad values: check them in the JLC preview.
+- Complete LCSC references (23 Dec): each populated part carries its code in the schematic (`LCSC` field), in `hardware/bom` and in the JLC files. Codes for generic components are in `tools/lcsc.py`. Buck divider: R30 = C912162 (115k 1%), R31 = C2960862 (22k1 1%). LEDs: all green C12624 (KT-0603G), replacing C72043 (out of stock), until colours are chosen. Not from JLC: Euroclamp terminal blocks J1-J4; J8/J9 and R61/R62 not populated. JLC files for the upper board older than this date were missing the USB-C J2.
+- `sync_pcb.py <lower|upper>`: copies the `LCSC` field and the BOM/placement exclusions from the schematic to the PCB footprints, without touching the copper. An export through a KiCad plugin therefore gives the same codes as `fab.py`. Excluded on both sides: J1-J4 Euroclamp, JP1/JP2, J8, J9, R61, R62.
 
-## Magjack et USB-C verticaux (décision du 08/12/2026)
+## Vertical magjack and USB-C (decided 8 Dec 2026)
 
-- **J7 = LINK-PP LPJD1155BDNL (C49274797)**, empreinte `WireNode:RJ45_LINKPP_LPJD1155BDNL_Vertical` (implantation de la librairie EasyEDA de LCSC, brochage du plan LP14031316). Broches : 1 TD+, 2 TD-, 3 TCT, 4 RD+, 5 RD-, 6 GND (Bob Smith), 7 RCT, 8 NC, 9 PW+, 10 PW-, 11/12 LED jaune, 13/14 LED verte, blindage SH. Corps 16 × 21,7 mm vu de dessus.
-- PoE-ready : les points milieux côté ligne sortent sur PW+/PW- (P9/P10) et vont vers J8 (2 pastilles non peuplées) pour un PD 802.3af en v2. Le transfo T1 (H1102NLT) et la terminaison Bob Smith discrète (R54-R57, C52-C56) sont supprimés. TCT/RCT restent à la masse par C50/C51 (1 µF).
-- **À vérifier à réception** : hauteur du magjack sous le capot (21 mm), polarité des LEDs (11 et 13 pris comme anodes d'après la librairie LCSC, dont le symbole est incohérent avec l'empreinte), stock LCSC (185 pièces le 08/12).
-- **J2 = USB-C 2.0 vertical CMS Hanxia HX-TYPE-C 16P 180 LT H10.0 (C49261569)**, empreinte `WireNode:USB_C_Receptacle_Hanxia_HX-TYPE-C-16P-180-LT_Vertical` (librairie LCSC, pastilles de blindage agrandies car au même potentiel GND que A1/A12/B1/B12). Hauteur 10 mm.
+- **J7 = LINK-PP LPJD1155BDNL (C49274797)**, footprint `WireNode:RJ45_LINKPP_LPJD1155BDNL_Vertical` (layout from LCSC's EasyEDA library, pinout from drawing LP14031316). Pins: 1 TD+, 2 TD-, 3 TCT, 4 RD+, 5 RD-, 6 GND (Bob Smith), 7 RCT, 8 NC, 9 PW+, 10 PW-, 11/12 yellow LED, 13/14 green LED, shield SH. Body 16 × 21.7 mm seen from above.
+- PoE-ready: the line-side centre taps come out on PW+/PW- (P9/P10) and go to J8 (2 unpopulated pads) for an 802.3af PD in v2. Transformer T1 (H1102NLT) and the discrete Bob Smith termination (R54-R57, C52-C56) are removed. TCT/RCT stay connected to ground through C50/C51 (1 µF).
+- **To check on receipt**: height of the magjack under the cover (21 mm), LED polarity (11 and 13 taken as anodes from the LCSC library, whose symbol is inconsistent with the footprint), LCSC stock (185 parts on 8 Dec).
+- **J2 = vertical SMD USB-C 2.0, Hanxia HX-TYPE-C 16P 180 LT H10.0 (C49261569)**, footprint `WireNode:USB_C_Receptacle_Hanxia_HX-TYPE-C-16P-180-LT_Vertical` (LCSC library, shield pads enlarged because they share the GND potential of A1/A12/B1/B12). Height 10 mm.

@@ -15,14 +15,14 @@ make_ic("LMR51606", "U", value="LMR51606XDBVR",
         description="Buck synchrone 4-65 V 0,6 A, 400 kHz, Vref 0,8 V")
 
 def build(path):
-    s = Sheet("wirenode-lower", "WireNode v1 — carte basse", paper="A3", comments=(
-        "J1 = IN1..IN4 ; J2 = COM, OUT1, OUT2, GND",
-        "TV+ et VBUS arrivent par J5, +3V3 remonte",
-        "COM_ISO, TINx, Ax : côté terrain (isolé)"))
+    s = Sheet("wirenode-lower", "WireNode v1 - lower board", paper="A3", comments=(
+        "J1 = IN1..IN4; J2 = COM, OUT1, OUT2, GND",
+        "TV+ and VBUS come in on J5, +3V3 goes back up",
+        "COM_ISO, TINx, Ax: field side (isolated)"))
 
     # =================== alimentation : TV+ -> VIN_P -> VIN -> +5V -> +5V_OR -> +3V3
     y = 18
-    s.title_("Protection d'entrée", (7, 9))
+    s.title_("Input protection", (7, 9))
     s.comp("F10", "Device:Polyfuse", "mSMD050-33V", "1", (12, y), {"1": "TV+", "2": "VIN_P"}, rot=90,
            fp="Fuse:Fuse_1812_4532Metric", lcsc="C70112")
     s.comp("D10", "Device:D_Zener", "SMAJ33A (TVS)", "1", (18, 21), {"1": "VIN_P", "2": "GND"}, rot=270,
@@ -36,7 +36,7 @@ def build(path):
     s.label("VIN_P", (16, y))
     s.flag((23, y))
 
-    s.title_("Buck 5 V / 0,6 A", (33, 9))
+    s.title_("5 V / 0.6 A buck", (33, 9))
     for ref, val, x, fp, lcsc in (("C15", "100n 50V", 33, FP_C0603, ""), ("C10", "10u 50V", 39, FP_C1206, "C13585"),
                                   ("C11", "10u 50V", 45, FP_C1206, "C13585")):
         s.comp(ref, "Device:C", val, "1", (x, 21), {"1": "VIN", "2": "GND"}, fp=fp, lcsc=lcsc)
@@ -61,7 +61,7 @@ def build(path):
     s.label("EN", (54, 25))
     s.wire("U10.2", (59, None), (59, 25))
     s.power("GND", (59, 25))
-    s.text("UVLO ≈ 6,8 V montée / 5,5 V descente", (34, 34))
+    s.text("UVLO ≈ 6.8 V rising / 5.5 V falling", (34, 34))
     s.comp("C14", "Device:C", "100n 16V", "1", (69, 13), {"1": "CB", "2": "SW"}, rot=90, fp=FP_C0603)
     s.comp("L10", "Device:L", "47u SWPA4030S470MT", "1", (77, 19), {"1": "SW", "2": "+5V"}, rot=90,
            fp="Inductor_SMD:L_Sunlord_SWPA4030S", lcsc="C54731")
@@ -78,7 +78,7 @@ def build(path):
     s.power("GND", (84, 32))
     s.wire("U10.3", (69, None), (69, 26), (84, 26))
     s.label("FB", (75, 26))
-    s.text("Vout = 0,8 x (1 + 115k / 22,1k) = 4,96 V", (62, 34))
+    s.text("Vout = 0.8 x (1 + 115k / 22.1k) = 4.96 V", (62, 34))
     for ref, x in (("C12", 91), ("C13", 98)):
         s.comp(ref, "Device:C", "22u 10V", "1", (x, 21), {"1": "+5V", "2": "GND"}, fp=FP_C0805)
         s.wire((x, 19), ref + ".1")
@@ -88,7 +88,7 @@ def build(path):
     s.power("+5V", (88, 17))
     s.flag((95, 19))
 
-    s.title_("OR-ing 5 V / VBUS et LDO 3,3 V", (106, 9))
+    s.title_("5 V / VBUS OR-ing and 3.3 V LDO", (106, 9))
     s.comp("D2", "Device:D_Schottky", "B5819W", "2", (109, 19), {"1": "+5V_OR", "2": "+5V"}, rot=180,
            fp="Diode_SMD:D_SOD-123", lcsc="C8598")
     s.comp("D3", "Device:D_Schottky", "B5819W", "2", (109, 26), {"1": "+5V_OR", "2": "VBUS"}, rot=180,
@@ -114,10 +114,10 @@ def build(path):
     s.wire("C23.2", (146, 25))
     s.power("GND", (146, 25))
     s.power("+3V3", (152, 17))
-    s.text("+3V3 : ~150 mA max vers la carte haute (J5.4)", (126, 34))
+    s.text("+3V3: ~150 mA max to the upper board (J5.4)", (126, 34))
 
     # ============================================================ entrées isolées
-    s.title_("Entrées isolées 5-30 V (comptage d'impulsions)", (7, 46))
+    s.title_("Isolated inputs 5-30 V (pulse counting)", (7, 46))
     s.comp("J1", "Connector:Screw_Terminal_01x04", "ML254-5-V-L (IN1..IN4)", "1", (11, 69),
            {"1": "TIN1", "2": "TIN2", "3": "TIN3", "4": "TIN4"}, mirror=True,
            bom=False, fp="WireNode:Euroclamp_ML254-5-V-L_1x04_P5.00mm",
@@ -150,12 +150,12 @@ def build(path):
     s.wire("J1.4", (18, None), (18, chan[3]), "R14.1")
     s.wire((22, chan[0] + 7), (22, chan[3] + 7))
     s.label("COM_ISO", (23, chan[3] + 7))
-    s.text("4k7 : 0,8 mA à 5 V, 4,9 mA à 24 V, 0,18 W à 30 V.", (7, 102))
-    s.text("Pull-ups 10k vers +3V3 sur la carte haute.", (7, 104))
-    s.text("COM_ISO : commun terrain, sorti sur J2.1, isolé de GND.", (7, 106))
+    s.text("4k7: 0.8 mA at 5 V, 4.9 mA at 24 V, 0.18 W at 30 V.", (7, 102))
+    s.text("10k pull-ups to +3V3 on the upper board.", (7, 104))
+    s.text("COM_ISO: field common, on J2.1, isolated from GND.", (7, 106))
 
     # ==================================================================== header
-    s.title_("Vers la carte haute", (77, 46))
+    s.title_("To the upper board", (77, 46))
     s.comp("J5", "Connector_Generic:Conn_02x06_Odd_Even", "PZ254-2-06-Z-L13.8", "1", (79, 70),
            {"1": "TV+", "2": "GND", "3": "VBUS", "4": "+3V3", "5": "IN1", "6": "IN2", "7": "IN3", "8": "IN4",
             "9": "OUT1_G", "10": "OUT2_G", "11": "GND", "12": None},
@@ -182,12 +182,12 @@ def build(path):
     s.flag((69, 99))
     s.wire((69, 99), (69, 100))
     s.power("GND", (69, 100))
-    s.text("Broche 12 retirée : détrompage.", (74, 96))
-    s.text("TV+ : V+ brut du bornier J3 de la carte haute.", (74, 98))
-    s.text("VBUS : USB-C de la carte haute.", (74, 100))
+    s.text("Pin 12 removed: keying.", (74, 96))
+    s.text("TV+: raw V+ from terminal block J3 on the upper board.", (74, 98))
+    s.text("VBUS: USB-C on the upper board.", (74, 100))
 
     # =================================================================== sorties
-    s.title_("Sorties MOSFET low-side 30 V / 1 A", (108, 46))
+    s.title_("Low-side MOSFET outputs 30 V / 1 A", (108, 46))
     s.comp("J2", "Connector:Screw_Terminal_01x04", "ML254-5-V-L (COM, OUT1, OUT2, GND)", "1", (152, 71),
            {"1": "COM_ISO", "2": "TOUT1", "3": "TOUT2", "4": "GND"},
            bom=False, fp="WireNode:Euroclamp_ML254-5-V-L_1x04_P5.00mm",
@@ -223,9 +223,9 @@ def build(path):
     s.label("COM_ISO", (147, 71))
     s.wire("J2.4", (151, None), (151, 75))
     s.power("GND", (151, 75))
-    s.text("Roue libre M7 vers VIN_P (avant SS34) : le courant", (124, 92))
-    s.text("retourne à l'alimentation, clampé par la TVS D10.", (124, 94))
-    s.text("Charges sur le même V+ que le WireNode.", (124, 96))
+    s.text("M7 flyback to VIN_P (before the SS34): the current", (124, 92))
+    s.text("returns to the supply, clamped by TVS D10.", (124, 94))
+    s.text("Power loads from the same V+ as WireNode.", (124, 96))
     s.save(path)
     return s
 
