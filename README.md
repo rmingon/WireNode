@@ -62,7 +62,7 @@ If you need something that works today, or want to write your own automations on
 | **Network** | 10/100 Ethernet, vertical RJ45, factory MAC address in EEPROM (24AA02E48) |
 | **Power** | 9–30 V DC on screw terminals, or USB-C on the bench |
 | **Inputs** | 4 × 5–24 V, optically isolated, one shared common |
-| **Outputs** | 2 × low-side MOSFET, 24 V / 1 A, with flyback diodes |
+| **Outputs** | 2 × low-side MOSFET, 24 V / 1 A, each with its own clamp (TVS) for relays and valves |
 | **Buses** | RS485 (Modbus RTU), 1-Wire with 3.3 V supply |
 | **Storage** | 2 MB SPI flash for updates and settings |
 | **Front panel** | 8 LEDs, 1 button |
@@ -81,7 +81,7 @@ If you need something that works today, or want to write your own automations on
 | **J3** | Upper | V+ 9–30 V | GND | RS485 A | RS485 B |
 | **J4** | Upper | GND | 1-Wire 3.3 V | 1-Wire DQ | GND |
 
-Outputs switch to ground. Power their loads from the same V+ as WireNode, so that the flyback diodes can do their job.
+Outputs switch to ground. Connect each load between its supply (30 V DC max) and OUT1 or OUT2. That supply must share its GND with WireNode. Each output clamps the coil kick locally, for on/off switching only: to drive an inductive load with PWM, fit a flyback diode across the load.
 
 ### How it fits together
 

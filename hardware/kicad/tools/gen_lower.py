@@ -15,7 +15,7 @@ make_ic("LMR51606", "U", value="LMR51606XDBVR",
         description="Buck synchrone 4-65 V 0,6 A, 400 kHz, Vref 0,8 V")
 
 def build(path):
-    s = Sheet("wirenode-lower", "WireNode v1 - lower board", paper="A3", comments=(
+    s = Sheet("wirenode-lower", "WireNode v1 - lower board", paper="A3", date="2027-01-02", comments=(
         "J1 = IN1..IN4; J2 = COM, OUT1, OUT2, GND",
         "TV+ and VBUS come in on J5, +3V3 goes back up",
         "COM_ISO, TINx, Ax: field side (isolated)"))
@@ -200,8 +200,8 @@ def build(path):
         s.comp("Q%d" % n, "Device:Q_NMOS_GSD", "WST6066A", "1", (119, g),
                {"1": "G%d" % n, "2": "GND", "3": "TOUT%d" % n}, fp="Package_TO_SOT_SMD:SOT-23", lcsc="C148352",
                ref_at=(2, -0.5, "l"), val_at=(2, 0.5, "l"))
-        s.comp("D%d" % (16 + i), "Device:D", "M7", "2", (131, g - 6), {"1": "VIN_P", "2": "TOUT%d" % n}, rot=270,
-               fp="Diode_SMD:D_SMA", lcsc="C115218")
+        s.comp("D%d" % (16 + i), "Device:D_Zener", "SMAJ33A (TVS)", "1", (131, g - 1), {"1": "TOUT%d" % n, "2": "GND"}, rot=270,
+               fp="Diode_SMD:D_SMA", lcsc="C113966")
         s.wire("R%d.2" % (20 + i), "Q%d.1" % n)
         s.wire((113, g), "R%d.1" % (22 + i))
         s.wire("R%d.2" % (22 + i), (113, g + 6))
@@ -209,23 +209,22 @@ def build(path):
         s.wire("Q%d.2" % n, (122, g + 3))
         s.power("GND", (122, g + 3))
         s.wire("Q%d.3" % n, (122, g - 4), (143, None), (143, 72 + i), "J2.%d" % (2 + i))
-        s.wire((131, g - 4), "D%d.2" % (16 + i))
-        s.wire("D%d.1" % (16 + i), (131, g - 11), (137, None))
+        s.wire((131, g - 4), "D%d.1" % (16 + i))
+        s.wire("D%d.2" % (16 + i), (131, g + 3))
+        s.power("GND", (131, g + 3))
         s.label("G%d" % n, (114, g))
         s.label("TOUT%d" % n, (139, g - 4))
     s.wire("J5.9", (77, None), (77, 80), (98, None), (98, gate[0]), "R20.1")
     s.wire("J5.10", (101, None), (101, gate[1]), "R21.1")
     s.label("OUT1_G", (92, 80))
     s.label("OUT2_G", (92, 74))
-    s.wire((21, y), (21, 40), (137, None), (137, gate[1] - 11))
-    s.label("VIN_P", (132, gate[0] - 11))
     s.wire("J2.1", (147, None))
     s.label("COM_ISO", (147, 71))
     s.wire("J2.4", (151, None), (151, 75))
     s.power("GND", (151, 75))
-    s.text("M7 flyback to VIN_P (before the SS34): the current", (124, 92))
-    s.text("returns to the supply, clamped by TVS D10.", (124, 94))
-    s.text("Power loads from the same V+ as WireNode.", (124, 96))
+    s.text("D16/D17: local clamp, OUT to GND (~42 V at 1 A).", (124, 92))
+    s.text("On/off switching only. PWM on an inductive load needs", (124, 94))
+    s.text("a flyback diode across the load itself.", (124, 96))
     s.save(path)
     return s
 

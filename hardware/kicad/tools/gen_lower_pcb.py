@@ -34,8 +34,8 @@ def build(netfile):
     up, down = ("1", "2") if j2["2"] < j2["3"] else ("2", "1")
     b.place("Q" + up, 125.5, 93.5, 90)
     b.place("Q" + down, 125.5, 106.5, 90)
-    b.place("D16" if up == "1" else "D17", 130.0, 95.5, 90)
-    b.place("D17" if up == "1" else "D16", 130.0, 104.5, 90)
+    b.place("D16" if up == "1" else "D17", 130.0, 95.5, 270)   # cathode côté OUT
+    b.place("D17" if up == "1" else "D16", 130.0, 104.5, 270)
     for ref, x, y, rot in POWER:
         b.place(ref, x, y, rot)
     print("non placés :", [r for r in b.fps if r not in b.placed])

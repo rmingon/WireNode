@@ -27,7 +27,7 @@ BOM files in JLCPCB format: `wirenode-v1-carte-haute-bom-jlcpcb.csv` (upper boar
 | Optos | EL357N(C) ×4 | C42379244 | Ext | 0.055 / 0.033 | CTR 200-400%, 3.75 kV |
 | Input ESD | SD24C ×4 | C502536 | Ext | 0.038 / 0.023 | 24 V standoff. Move to 30-36 V if 24 V +10% must be guaranteed. |
 | Output MOSFETs | WST6066A ×2 | C148352 | Ext | 0.17 / 0.083 | 60 V, 120 mΩ at 2.5 V, driven directly from 3.3 V. AO3400A (basic, 30 V) rejected: too tight for inductive 24 V loads. |
-| Flyback | M7 1 A 1,000 V ×2 | C115218 | Ext | 0.009 / 0.006 | To V_IN. A 40 V Schottky cannot withstand the 53 V clamp. No basic equivalent at JLC. |
+| Output clamp | SMAJ33A ×2 (D16, D17) | C113966 | Ext | 0.042 / 0.024 | 2 Jan 2027: from each OUT to GND, same part as the input TVS. Replaces the M7 diodes to V_IN (C115218), whose current went through the input PTC. On/off loads only. |
 | RS485 | SP3485EN-L/TR | C8963 | **Basic** | 0.23 / 0.11 | |
 | RS485 ESD | PSM712 | C32677 | **Basic** | 0.34 / 0.18 | |
 | 1-Wire | SRV05-4 + 50 mA PTC | C13612 + C20797 | Ext | 0.16 + 0.07 | ESD on DQ and 3V3, current-limited 3V3 output |
@@ -42,7 +42,7 @@ BOM files in JLCPCB format: `wirenode-v1-carte-haute-bom-jlcpcb.csv` (upper boar
 
 1. **[Decided 7 Dec 2026: 5 V on the header; superseded on 9 Dec, see item 5] USB-C OR-ing versus 3.3 V on the header.** If the buck produces 3.3 V on the lower board, it cannot be cleanly OR-ed with 5 V USB on the upper board: a diode drops the 3.3 V below the 3.2 V that VDD_ETH needs. **Proposal:** the buck outputs 5 V, **5 V goes up** through the header (one "3V3" pin becomes "5V"), then OR-ing with 2 × B5819W and a 3.3 V LDO on the upper board. The lower board does not need 3.3 V: the opto pull-ups are on the MCU side and the gates are driven at 3.3 V. The BOM is costed on this option. Variant: keep 3.3 V and add a load switch or an ideal diode on the USB side (about +€0.15, more complex).
 2. **"PoE-ready vertical magjack".** *(Superseded on 8 Dec by the LPJD1155BDNL.)* Nothing in stock at JLC. Proposal: discrete transformer + bare vertical RJ45. This is more PoE-ready than a magjack, because the centre taps can be routed to the unpopulated area. Open point 2 unchanged: check the RJ45 height (13-16 mm) under the cover.
-3. **"Basic parts first".** Achievable for passives, RS485, diodes, crystal and button, but **22 extended references** remain (12 on the lower board, 10 on the upper board, recounted on 23 Dec 2026). The MCU, transformer, EEPROM and flash have no basic equivalent. Cost: $3 per extended reference and per order, i.e. about $66 per batch.
+3. **"Basic parts first".** Achievable for passives, RS485, diodes, crystal and button, but **21 extended references** remain (11 on the lower board, 10 on the upper board, recounted on 2 Jan 2027). The MCU, transformer, EEPROM and flash have no basic equivalent. Cost: $3 per extended reference and per order, i.e. about $63 per batch.
 4. **[Decided 7 Dec 2026: external flash kept] SPI flash.** The design rule requires it, since the CH32V317 has no dual bank. However, a copy-on-boot OTA would fit in internal flash: application ≤ ~220 KB in the fast area and staging image in the slow area, with a bootloader that checks the CRC and resumes the copy after a power cut. Saves €0.57 in volume, at the cost of less room for v2 (ESPHome API + Noise). The flash stays in the BOM.
 5. **[Decided 9 Dec 2026] Protection, OR-ing and LDO on the lower board.** F10 (PTC), D10 (TVS), D2/D3 (buck/VBUS OR-ing), U5 (LDO) and C20/C23 move to the lower board. Header: pin 1 TV+ (raw V+ from J3), pin 3 VBUS (USB-C, going down), pin 4 +3V3 (going up). Cost unchanged, only the split between boards moves (≈ €0.15 from upper to lower).
 
@@ -73,5 +73,5 @@ BOM files in JLCPCB format: `wirenode-v1-carte-haute-bom-jlcpcb.csv` (upper boar
 
 - **Terminal blocks**: ML254-5-V-L costed at the price of the ML254-5-S-LCS (4 poles, same range) at SOS Electronic: €0.69 (4+), €0.56 (100+), €0.52 (600+). The exact price of the V-L variant still has to be requested from SOS or Euroclamp.
 - **Crystal**: 8 MHz (see table). The WCH EVT schematic could not be consulted. The value is based on the datasheet and the Zephyr devicetree of the nanoCH32V317.
-- **PTC, flyback, male header**: LCSC references in the table.
+- **PTC, output clamp, male header**: LCSC references in the table.
 - Still open: the RJ45 height and the usable board width, to be measured on a sample.

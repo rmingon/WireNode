@@ -38,7 +38,7 @@ Top view of the lower board. Pin 12 is removed on the male header and position 1
 | 11 | GND | | 12 | key (absent) |
 
 - Since 9 Dec, protection (F10, D10), OR-ing (D2, D3) and the LDO (U5) are on the lower board: raw V+ goes down (pin 1), VBUS from the USB-C goes down (pin 3), +3V3 comes back up (pin 4).
-- The outputs' flyback current stays on the lower board (local VIN_P) and no longer crosses the header.
+- Since 2 Jan 2027, each output has its own TVS to GND (D16, D17). The coil turn-off current no longer goes through VIN_P, F10 or header pin 1.
 - The optional I²C was dropped because there was no pin left.
 
 ## Power chain
@@ -46,14 +46,17 @@ Top view of the lower board. Pin 12 is removed on the male header and position 1
 `J3.V+` (upper board) → **TV+** → header pin 1 → lower board: PTC F10 (0.5 A) → **VIN_P** (TVS SMAJ33A D10) → SS34 D11 → VIN → LMR51606 buck (UVLO ≈ 6.8 V, Vout 4.96 V) → **+5V** → B5819W D2 (OR-ing with VBUS, which comes from the USB-C through header pin 3 and D3) → **+5V_OR** → ME6211 LDO U5 → **+3V3** → header pin 4 → upper board. Separate ferrites for VDDA and VDD_ETH.
 
 - With reversed polarity, the TVS conducts forward and the PTC trips. The SS34 protects the buck.
-- The outputs' M7 flyback diodes go to VIN_P, upstream of the SS34. The current returns to the supply and the TVS clamps it. Loads must be powered from the same V+ as WireNode.
+- Outputs (changed on 2 Jan 2027, [issue #7](https://github.com/rmingon/WireNode/issues/7)): D16 and D17 are SMAJ33A TVS diodes from each OUT to GND. They replace the M7 diodes to VIN_P, whose current went back to the load through F10, J5 pin 1 and J3 V+.
+  - Clamp: about 42 V at 1 A (interpolated; 53.3 V max at 7.5 A), for 60 V MOSFETs.
+  - No path from a load into VIN_P any more, so a tripped F10 is no longer bypassed through the load. A load may use another supply (30 V max) if GND is common.
+  - On/off switching only. The TVS absorbs the coil energy at each turn-off: about 2.3 × ½LI² at 24 V, 3.5 × at 30 V. As an order of magnitude, stay below 0.4 H at 1 A and 24 V. PWM on an inductive load needs a flyback diode across the load.
 
 ## Pin assignment of the CH32V317 (QFN-68)
 
 | Function | Pins |
 |---|---|
 | Inputs IN1..IN4 (EXTI 0-3, 10k pull-up) | PC0, PC1, PC2, PC3 |
-| Gates OUT1 / OUT2 (TIM3_CH1/CH2 partial remap, PWM possible) | PB4, PB5 |
+| Gates OUT1 / OUT2 (TIM3_CH1/CH2 partial remap; PWM for resistive loads only, or with a flyback diode across the load) | PB4, PB5 |
 | RS485 (USART2): DI / RO / DE+RE | PA2 / PA3 / PA1 |
 | 1-Wire (USART3_TX half-duplex) | PB10 |
 | W25Q16 flash (SPI2): CS / SCK / MISO / MOSI | PB12 / PB13 / PB14 / PB15 |
@@ -85,20 +88,20 @@ Top view of the lower board. Pin 12 is removed on the male header and position 1
 
 Still open: the TS-1187A footprint (TL3342 for now) and the crystal capacitors (30 pF, to be tuned).
 
-## PCB (23 Dec 2026)
+## PCB (2 Jan 2027)
 
 Mechanical template: `hardware/mechanical` (outline, ML254-5-V-L terminal blocks, J5/J6 header). The **20 mm** width is provisional, to be revised after measuring a CEM22-H.
 
 | Board | Layers | Status | DRC kicad-cli 9 |
 |---|---|---|---|
-| Lower | 2 (1.0 mm) | 100% routed on 23 Dec, all components on top | 0 electrical errors, 0 unconnected, parity OK |
+| Lower | 2 (1.0 mm) | 100% routed on 23 Dec, all components on top; D16/D17 changed on 2 Jan | 0 electrical errors, 0 unconnected, parity OK |
 | Upper | 4: F / In1 solid GND / In2 signals + GND / B | 100% routed on 22 Dec | 0 electrical errors, 0 unconnected |
 
 | Rules (in each `.kicad_pro` / `.kicad_dru`) | Lower | Upper |
 |---|---|---|
 | Default clearance / track / via | 0.15 / 0.2 / 0.6-0.3 mm | 0.127 / 0.127 / 0.45-0.25 mm (no JLC surcharge on 4 layers) |
 | Power | 0.5 mm, 0.8-0.4 via | TV+ and VBUS 0.5 mm; 3.3 V and GND 0.25 mm |
-| Increased clearance | `Iso`: 1 mm between the field side of the optos and the logic | `Ligne`: 0.5 mm around POE_VP/VN (cable-side centre taps) |
+| Increased clearance | `Iso`: 1 mm between the field side of the optos and the logic, also enforced by net name in the `.kicad_dru` if the class is lost | `Ligne`: 0.5 mm around POE_VP/VN (cable-side centre taps) |
 
 **Fix of 22 Dec.** The 8 Dec and 9 Dec versions of the lower board must not be manufactured: the export to Freerouting lost the net classes and pcbnew emptied those in the `.kicad_pro`. All tracks were 0.2 mm wide and COM_ISO ran 0.25 mm from ground, and the DRC did not see it. `route.export_dsn` now rewrites the classes, `make_pcb.rules` restores them after each save and `finish` lists the tracks narrower than their class.
 

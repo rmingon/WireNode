@@ -1,6 +1,6 @@
 Comment,Designator,Footprint,JLCPCB Part #,Qty,Type,Unit USD (1+),Unit USD (volume),Note
 "PTC entree mSMD050-33V 0,5A hold / 1A trip, 33V",F10,1812,C70112,1,Ext,0.0557,0.0287,sur carte basse (TV+ du bornier J3 via header pin 1)
-SMAJ33A TVS entree 33V,D10,SMA,C113966,1,Ext,0.0415,0.0235,crowbar + PTC en inversion ; sur carte basse (TV+ du bornier J3 via header pin 1)
+SMAJ33A TVS 33V (entree D10 ; sorties D16/D17),"D10,D16,D17",SMA,C113966,3,Ext,0.0415,0.0235,D10 : crowbar + PTC en inversion ; D16/D17 : ecretage local OUT vers GND (tout ou rien)
 "ME6211C33M5G LDO 3,3V 500mA",U5,SOT-23-5,C82942,1,Ext,0.0541,0.0312,sur carte basse ; +3V3 monte par header pin 4
 B5819W Schottky 40V 1A (OR-ing 5V buck / VBUS),"D2,D3",SOD-123,C8598,2,Basic,0.0236,0.0131,
 "LMR51606XDBVR buck synchrone 4-65V 0,6A -> 5V",U10,SOT-23-6,C21260865,1,Ext,0.7372,0.4096,
@@ -10,7 +10,6 @@ SS34 Schottky 40V 3A inversion polarite (apres VIN_P du header),D11,SMA,C8678,1,
 "EL357N(C) optocoupleur 3,75kV",U11-U14,SOP-4 P2.54,C42379244,4,Ext,0.0546,0.0325,
 SD24C ESD bidir entrees,D12-D15,SOD-323,C502536,4,Ext,0.0381,0.0225,
 "WST6066A N-MOSFET 60V 2,1A 120mR@2,5V","Q1,Q2",SOT-23,C148352,2,Ext,0.1709,0.0831,
-M7 diode roue libre 1A 1000V (vers V_IN),"D16,D17",SMA,C115218,2,Ext,0.0091,0.0055,
 1N4148WS diode antiparallele LED opto (inversion entree),D20-D23,SOD-323,C2128,4,Basic,0.01,0.005,estimation prix
 "Header male 2x6 2,54 PZ254-2-06-Z-L13.8 (pin 12 retiree)",J5,THT 2x6,C3010532,1,Ext,0.1716,0.0964,"insertion ~3,9mm vs 5,1 prevu avec un 15mm absent de JLC"
 22uF 25V X5R 0805 CL21A226MAQNNNE (sortie buck),"C12,C13",0805,C45783,2,Basic,,0.0296,prix LCSC « à partir de » du 23/12/2026

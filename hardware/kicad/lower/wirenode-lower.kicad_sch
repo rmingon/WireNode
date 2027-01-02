@@ -5,7 +5,7 @@
   (paper "A3")
   (title_block
     (title "WireNode v1 - lower board")
-    (date "2026-12-23")
+    (date "2027-01-02")
     (rev "0.1")
     (company "WireNode — open hardware")
     (comment 1 "J1 = IN1..IN4; J2 = COM, OUT1, OUT2, GND")
@@ -2239,7 +2239,7 @@
       (font
         (size 2 2) bold)
       (justify left bottom))
-    (uuid 9b7767a7-2fcd-5f66-a4e2-5d21384e4002))
+    (uuid 53c4c19b-8643-5365-a7f5-b1c7923286f2))
   (symbol
     (lib_id "WireNode:Polyfuse")
     (at 34.29 45.72 90)
@@ -2451,7 +2451,7 @@
       (font
         (size 2 2) bold)
       (justify left bottom))
-    (uuid acabc628-b81d-5113-ac5f-e03e51ea61f5))
+    (uuid 1e966b2c-9de2-52be-af57-4766244a3bc5))
   (symbol
     (lib_id "WireNode:C")
     (at 83.82 57.15 0)
@@ -2884,7 +2884,7 @@
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid f03f96ee-fc28-59d8-bd2e-721d96d07a24))
+    (uuid 8a0d10e3-1964-5b4a-810f-7ba43e00d2ba))
   (symbol
     (lib_id "WireNode:C")
     (at 179.07 33.02 90)
@@ -3119,7 +3119,7 @@
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid 99609d93-64ff-5df5-9f60-40d56f90736e))
+    (uuid d243a993-ef04-5adf-84ce-b9388f1f1cd5))
   (symbol
     (lib_id "WireNode:C")
     (at 231.14 57.15 0)
@@ -3354,7 +3354,7 @@
       (font
         (size 2 2) bold)
       (justify left bottom))
-    (uuid 1b885888-4d6d-5059-b7fd-ff0e309f46b7))
+    (uuid 89a03dcc-4b34-5118-9e12-ec50e844b58c))
   (symbol
     (lib_id "WireNode:D_Schottky")
     (at 280.67 48.26 180)
@@ -3768,14 +3768,14 @@
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid 912e18d3-045e-544a-a11b-442cd5af3f37))
+    (uuid 45bb8852-bbc9-59a0-9663-14b28463cd94))
   (text "Isolated inputs 5-30 V (pulse counting)"
     (at 17.78 116.84 0)
     (effects
       (font
         (size 2 2) bold)
       (justify left bottom))
-    (uuid 48af58ee-fe12-5179-b971-5473ab4cc794))
+    (uuid bac52084-6080-5940-b354-15d5b38be1c9))
   (symbol
     (lib_id "WireNode:Screw_Terminal_01x04")
     (at 22.86 177.8 0)
@@ -4740,28 +4740,28 @@
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid 4defcf25-72e2-5849-97aa-8a7e2053b3e5))
+    (uuid 11f42e4c-89de-5867-a467-6402f431d394))
   (text "10k pull-ups to +3V3 on the upper board."
     (at 17.78 264.16 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid c3795673-8e8d-5843-9e7d-b7fe10bf79ad))
+    (uuid 71df81f3-04eb-558b-92fa-abbc015fe786))
   (text "COM_ISO: field common, on J2.1, isolated from GND."
     (at 17.78 269.24 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid 9dae740a-d690-5976-be31-29c661c0f3cb))
+    (uuid 9e9c4f79-8f49-55c9-a5e3-9ec4542d0ed6))
   (text "To the upper board"
     (at 195.58 116.84 0)
     (effects
       (font
         (size 2 2) bold)
       (justify left bottom))
-    (uuid f8b5b509-c2bd-50e0-b489-72f354f149f2))
+    (uuid 9b5ec39f-7f3b-561a-9bc1-a90347c019fc))
   (symbol
     (lib_id "WireNode:Conn_02x06_Odd_Even")
     (at 205.74 182.88 0)
@@ -5121,28 +5121,28 @@
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid d3167c92-87ab-5bc7-bc21-e26fbfe347b3))
+    (uuid 50a8835e-58eb-5c6e-9f43-052724a0d8fa))
   (text "TV+: raw V+ from terminal block J3 on the upper board."
     (at 187.96 248.92 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid b1f4cd34-824f-57e5-a8a1-7e6d61f3df83))
+    (uuid 31c19c35-a63b-58a2-8645-136bc54811a3))
   (text "VBUS: USB-C on the upper board."
     (at 187.96 254 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid 26994198-f7bd-5ba0-8c0b-6d0484e8ceab))
+    (uuid 393a2caf-85b2-50b3-95dc-ffb866f80c6a))
   (text "Low-side MOSFET outputs 30 V / 1 A"
     (at 274.32 116.84 0)
     (effects
       (font
         (size 2 2) bold)
       (justify left bottom))
-    (uuid f8959557-ac1f-5124-8d2e-cb42b0a79a20))
+    (uuid da2c7309-8351-5096-9483-61985f994c7f))
   (symbol
     (lib_id "WireNode:Screw_Terminal_01x04")
     (at 391.16 182.88 0)
@@ -5318,44 +5318,44 @@
           (reference "Q1")
           (unit 1)))))
   (symbol
-    (lib_id "WireNode:D")
-    (at 332.74 138.43 270)
+    (lib_id "WireNode:D_Zener")
+    (at 332.74 158.75 270)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid 84e6033e-93cb-51b6-9085-5980665c8f71)
+    (uuid 25040a4d-7c63-5b24-9980-318b5945b690)
     (property "Reference" "D16"
-      (at 335.28 137.16 90)
+      (at 335.28 157.48 90)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Value" "M7"
-      (at 335.28 139.7 90)
+    (property "Value" "SMAJ33A (TVS)"
+      (at 335.28 160.02 90)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "Diode_SMD:D_SMA"
-      (at 332.74 138.43 90)
+      (at 332.74 158.75 90)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" "~"
-      (at 332.74 138.43 90)
+      (at 332.74 158.75 90)
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "LCSC" "C115218"
-      (at 332.74 138.43 90)
+    (property "LCSC" "C113966"
+      (at 332.74 158.75 90)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid b4244d32-158c-51ba-baf2-1ceace6c297c))
+      (uuid b71fc9f3-72eb-5d18-bc7d-199b7f3804ed))
     (pin "2"
-      (uuid 2415d731-4e4e-56b5-a93a-ff85de86e16a))
+      (uuid 272223cf-2560-5e10-b7e3-4476fceefac8))
     (instances
       (project "wirenode-lower"
         (path "/cb02e429-3ba8-5b52-b033-2a3deb1570a4"
@@ -5430,6 +5430,41 @@
       (project "wirenode-lower"
         (path "/cb02e429-3ba8-5b52-b033-2a3deb1570a4"
           (reference "#PWR029")
+          (unit 1)))))
+  (symbol
+    (lib_id "WireNode:GND")
+    (at 332.74 165.1 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid e0ae1ed7-2725-5a88-a1f4-e2360eacf5cf)
+    (property "Reference" "#PWR030"
+      (at 332.74 165.1 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 332.74 168.91 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 332.74 165.1 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 332.74 165.1 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid c47bbb72-a782-5288-a2c6-5220cf3ec8c8))
+    (instances
+      (project "wirenode-lower"
+        (path "/cb02e429-3ba8-5b52-b033-2a3deb1570a4"
+          (reference "#PWR030")
           (unit 1)))))
   (label "G1"
     (at 289.56 157.48 0)
@@ -5578,44 +5613,44 @@
           (reference "Q2")
           (unit 1)))))
   (symbol
-    (lib_id "WireNode:D")
-    (at 332.74 199.39 270)
+    (lib_id "WireNode:D_Zener")
+    (at 332.74 219.71 270)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid 79799b23-6132-56d0-9004-077073648be3)
+    (uuid 94e64324-4dc8-5f94-ad84-0f00802d6311)
     (property "Reference" "D17"
-      (at 335.28 198.12 90)
+      (at 335.28 218.44 90)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Value" "M7"
-      (at 335.28 200.66 90)
+    (property "Value" "SMAJ33A (TVS)"
+      (at 335.28 220.98 90)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "Diode_SMD:D_SMA"
-      (at 332.74 199.39 90)
+      (at 332.74 219.71 90)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" "~"
-      (at 332.74 199.39 90)
+      (at 332.74 219.71 90)
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "LCSC" "C115218"
-      (at 332.74 199.39 90)
+    (property "LCSC" "C113966"
+      (at 332.74 219.71 90)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid db00034f-2a86-532c-9065-6408c2601502))
+      (uuid 1fb4008a-2ac6-5b93-8dec-a9e5f319a06a))
     (pin "2"
-      (uuid 8cf379ee-6a04-58f3-9a4d-a9e0f172add7))
+      (uuid b3618890-5d0a-5b10-bdda-6da3dcec3493))
     (instances
       (project "wirenode-lower"
         (path "/cb02e429-3ba8-5b52-b033-2a3deb1570a4"
@@ -5628,8 +5663,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid e0ae1ed7-2725-5a88-a1f4-e2360eacf5cf)
-    (property "Reference" "#PWR030"
+    (uuid f4a3bc0c-1414-55d8-955d-7bac7d96aa05)
+    (property "Reference" "#PWR031"
       (at 287.02 233.68 0)
       (effects
         (font
@@ -5650,11 +5685,11 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid c47bbb72-a782-5288-a2c6-5220cf3ec8c8))
+      (uuid 7ee23541-7a63-5461-8bee-52d7511f4221))
     (instances
       (project "wirenode-lower"
         (path "/cb02e429-3ba8-5b52-b033-2a3deb1570a4"
-          (reference "#PWR030")
+          (reference "#PWR031")
           (unit 1)))))
   (symbol
     (lib_id "WireNode:GND")
@@ -5663,8 +5698,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid f4a3bc0c-1414-55d8-955d-7bac7d96aa05)
-    (property "Reference" "#PWR031"
+    (uuid 4a32cb15-f5f4-5efe-a20e-9f82f7e25a38)
+    (property "Reference" "#PWR032"
       (at 309.88 226.06 0)
       (effects
         (font
@@ -5685,11 +5720,46 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid 7ee23541-7a63-5461-8bee-52d7511f4221))
+      (uuid 626d1461-8883-5b64-8e33-eab4360ec6db))
     (instances
       (project "wirenode-lower"
         (path "/cb02e429-3ba8-5b52-b033-2a3deb1570a4"
-          (reference "#PWR031")
+          (reference "#PWR032")
+          (unit 1)))))
+  (symbol
+    (lib_id "WireNode:GND")
+    (at 332.74 226.06 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid ff6ab6f7-bc73-5b53-94ab-a41e0d26e120)
+    (property "Reference" "#PWR033"
+      (at 332.74 226.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 332.74 229.87 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 332.74 226.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 332.74 226.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid 1072ccbb-9bca-5595-bafa-056440c1cc03))
+    (instances
+      (project "wirenode-lower"
+        (path "/cb02e429-3ba8-5b52-b033-2a3deb1570a4"
+          (reference "#PWR033")
           (unit 1)))))
   (label "G2"
     (at 289.56 218.44 0)
@@ -5719,13 +5789,6 @@
         (size 1.27 1.27))
       (justify left bottom))
     (uuid ac4a8f9e-8c1c-55b9-95cf-55f4b4631b8d))
-  (label "VIN_P"
-    (at 335.28 129.54 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid f62e2f6b-b232-5d31-bf42-7dc2afe58eb6))
   (label "COM_ISO"
     (at 373.38 180.34 0)
     (effects
@@ -5740,8 +5803,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid 4a32cb15-f5f4-5efe-a20e-9f82f7e25a38)
-    (property "Reference" "#PWR032"
+    (uuid fda9166c-4e3a-5624-8eee-35625c51c9f3)
+    (property "Reference" "#PWR034"
       (at 383.54 190.5 0)
       (effects
         (font
@@ -5762,33 +5825,33 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid 626d1461-8883-5b64-8e33-eab4360ec6db))
+      (uuid 208c4421-d1be-51a0-8c56-d2778b383530))
     (instances
       (project "wirenode-lower"
         (path "/cb02e429-3ba8-5b52-b033-2a3deb1570a4"
-          (reference "#PWR032")
+          (reference "#PWR034")
           (unit 1)))))
-  (text "M7 flyback to VIN_P (before the SS34): the current"
+  (text "D16/D17: local clamp, OUT to GND (~42 V at 1 A)."
     (at 314.96 233.68 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid 4d6d07fe-2234-56a1-a401-7a296cc58b73))
-  (text "returns to the supply, clamped by TVS D10."
+    (uuid bcf175e9-42e8-5de1-a874-de4b4d27edd0))
+  (text "On/off switching only. PWM on an inductive load needs"
     (at 314.96 238.76 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid f96e3014-f9f1-5a83-b798-befe775465a0))
-  (text "Power loads from the same V+ as WireNode."
+    (uuid 07f3d88d-bf97-530e-8518-4375188f6b16))
+  (text "a flyback diode across the load itself."
     (at 314.96 243.84 0)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid 1954376d-51d9-5e39-a3db-7b96237f3846))
+    (uuid fc8ab02c-5f74-582b-af5c-e79eead8ae99))
   (wire
     (pts
       (xy 38.1 45.72)
@@ -5800,19 +5863,11 @@
   (wire
     (pts
       (xy 45.72 45.72)
-      (xy 53.34 45.72))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 7e3a0e21-7eb7-5d9c-a07e-2cf10efa4e62))
-  (wire
-    (pts
-      (xy 53.34 45.72)
       (xy 58.42 45.72))
     (stroke
       (width 0)
       (type default))
-    (uuid e66ed934-789b-541d-9f3f-2baa97d1c8ce))
+    (uuid b1c24c84-0d09-5467-a503-e4c7eae154f5))
   (wire
     (pts
       (xy 58.42 45.72)
@@ -7239,28 +7294,20 @@
     (uuid 37a41e10-32ad-5aa4-a146-4cd7641e1523))
   (wire
     (pts
-      (xy 332.74 142.24)
-      (xy 332.74 147.32))
+      (xy 332.74 147.32)
+      (xy 332.74 154.94))
     (stroke
       (width 0)
       (type default))
-    (uuid 574e8156-750f-595d-8712-bdcddd5c5f37))
+    (uuid 7bff28b1-6770-503e-9c5c-c23597e4464d))
   (wire
     (pts
-      (xy 332.74 129.54)
-      (xy 332.74 134.62))
+      (xy 332.74 162.56)
+      (xy 332.74 165.1))
     (stroke
       (width 0)
       (type default))
-    (uuid 0885f7d2-fea0-5376-aa37-60e25980a004))
-  (wire
-    (pts
-      (xy 332.74 129.54)
-      (xy 347.98 129.54))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid a03f1168-05cf-5c5b-ae72-07c07a297d08))
+    (uuid c2ace1c7-6d0e-5be8-ab5d-63d16780be3a))
   (wire
     (pts
       (xy 276.86 218.44)
@@ -7343,28 +7390,20 @@
     (uuid ee0ecbcb-a1c1-514c-b170-a634ab9bb34e))
   (wire
     (pts
-      (xy 332.74 203.2)
-      (xy 332.74 208.28))
+      (xy 332.74 208.28)
+      (xy 332.74 215.9))
     (stroke
       (width 0)
       (type default))
-    (uuid 9b58c596-eff8-57b9-ae87-6c5f7dbba940))
+    (uuid 0fd60b52-6849-50b9-9acf-dec73d36e2c5))
   (wire
     (pts
-      (xy 332.74 190.5)
-      (xy 332.74 195.58))
+      (xy 332.74 223.52)
+      (xy 332.74 226.06))
     (stroke
       (width 0)
       (type default))
-    (uuid ab8a492c-225d-56b4-a9f2-d976a3fd1e27))
-  (wire
-    (pts
-      (xy 332.74 190.5)
-      (xy 347.98 190.5))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid e16f8a78-e4a9-55d2-b0b7-08a8c2a79271))
+    (uuid 313045e6-3983-5a1b-9b83-76d25b64e098))
   (wire
     (pts
       (xy 195.58 187.96)
@@ -7431,38 +7470,6 @@
     (uuid 7bac3849-3011-51ba-a73a-b5c0fa0fddbc))
   (wire
     (pts
-      (xy 53.34 45.72)
-      (xy 53.34 101.6))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 205b2d28-9da3-5389-b10a-8ff3c755d483))
-  (wire
-    (pts
-      (xy 53.34 101.6)
-      (xy 347.98 101.6))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 9708603c-ab9f-5abb-bfe6-b2238ca635ca))
-  (wire
-    (pts
-      (xy 347.98 101.6)
-      (xy 347.98 129.54))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 56daeb77-c1eb-50cd-ad38-f0e5525c1b44))
-  (wire
-    (pts
-      (xy 347.98 129.54)
-      (xy 347.98 190.5))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid d8ed62b0-3d94-5c49-922c-e2b83d971feb))
-  (wire
-    (pts
       (xy 373.38 180.34)
       (xy 386.08 180.34))
     (stroke
@@ -7495,11 +7502,6 @@
     (diameter 0)
     (color 0 0 0 0)
     (uuid 449ce2dc-2252-5456-91c9-690fb4dafaf4))
-  (junction
-    (at 53.34 45.72)
-    (diameter 0)
-    (color 0 0 0 0)
-    (uuid cb944826-9e33-57fd-9d55-4fd1ee11a1db))
   (junction
     (at 55.88 180.34)
     (diameter 0)
@@ -7710,11 +7712,6 @@
     (diameter 0)
     (color 0 0 0 0)
     (uuid 704bb2eb-725a-5626-b634-367fda16f871))
-  (junction
-    (at 347.98 129.54)
-    (diameter 0)
-    (color 0 0 0 0)
-    (uuid 0006352b-d791-5206-8c1b-758eb84545b7))
   (junction
     (at 370.84 48.26)
     (diameter 0)

@@ -64,7 +64,8 @@
 #define BOARD_INPUT_ACTIVE_LOW 1
 
 /* Commandes de grille MOSFET (actives hautes, pull-down 100k carte basse),
- * TIM3_CH1/CH2 par remap partiel (PWM possible), via le header 2x6 */
+ * TIM3_CH1/CH2 par remap partiel (PWM : charge résistive, ou diode
+ * de roue libre sur la charge, car D16/D17 écrêtent vers GND), via le header 2x6 */
 #define BOARD_NUM_OUTPUTS     2
 #define PIN_OUT1              PIN(B, 4)
 #define PIN_OUT2              PIN(B, 5)

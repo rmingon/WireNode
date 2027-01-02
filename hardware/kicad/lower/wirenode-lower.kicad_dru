@@ -3,3 +3,8 @@
 (rule "terrain_interne"
   (condition "A.NetClass == 'Iso' && B.NetClass == 'Iso'")
   (constraint clearance (min 0.2mm)))
+# Même barrière de 1 mm, mais par nom de net : reste active si la classe Iso disparaît du .kicad_pro
+# (cas des versions des 8 et 9 décembre 2026). Nets du terrain : COM_ISO, TIN1-4, A1-4.
+(rule "barriere_iso_par_nom"
+  (condition "(A.NetName == '/COM_ISO' || A.NetName == '/TIN*' || A.NetName == '/A?') && !(B.NetName == '/COM_ISO' || B.NetName == '/TIN*' || B.NetName == '/A?')")
+  (constraint clearance (min 1mm)))
